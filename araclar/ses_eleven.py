@@ -4,6 +4,8 @@ Derslerin sesli anlatımını ElevenLabs ile üretir (ses_uret.py'nin Piper yeri
 
 GitHub Actions'ta çalışır (.github/workflows/ses-eleven.yml); anahtar depo sırrından gelir: ELEVENLABS_API_KEY.
   İstek:  araclar/eleven-istek.json   {"ses": "<voice id>", "ses_adi": "Celil", "dersler": ["ders-id", ...]}
+          İsteğe bağlı: "metin_ses": "<voice id>", "metin_ses_adi": "Barış"  → Risale metnini ayrı bir okuyucu okur,
+          başlıklar, etiketler, açıklama ve örnekler ana seste ("hoca") kalır. Ana sesin paragrafları önbellekten gelir.
   Çıktı:  ses/<ders>-tam.mp3, ses/<ders>-ozet.mp3, ses/<ders>.json, ses/liste.js (ses_uret.py ile aynı biçim)
 
 - Okuma kuralları ses_uret.py ile aynı (parantez içleri okunmaz...); sadece â, î, û korunur.
@@ -209,13 +211,26 @@ def main():
     isler = {d['id']: ders_isleri(d) for d in dersler}
     model, dil = model_sec(cfg['ses'])
     ayar = {'ses': cfg['ses'], 'model': model, 'dil': dil}
+    ayar_metin = dict(ayar, ses=cfg['metin_ses']) if cfg.get('metin_ses') else None
+
+    def metin_paralari(kipler):
+        """Risale metninin kendi paragrafları (başlık ve "Metin." etiketi hariç)."""
+        return {p for _, tur, paras in kipler.get('tam', []) if tur == 'metin' for pi, p in paras if pi is not None}
+
+    def ayar_al(p, metinler):
+        return ayar_metin if (ayar_metin and p in metinler) else ayar
 
     # kredi denetimi (önbellekte olanlar sayılmaz)
-    def onbellekte(p, ob):
-        k = hashlib.sha1(json.dumps([ayar['ses'], ayar['model'], ayar['dil'], p, ob[0], ob[1]]).encode()).hexdigest()
+    def onbellekte(a, p, ob):
+        k = hashlib.sha1(json.dumps([a['ses'], a['model'], a['dil'], p, ob[0], ob[1]]).encode()).hexdigest()
         return os.path.exists(os.path.join(ONBELLEK, k + '.json'))
-    gerek = sum(len(p) for _, (_, iss) in isler.items() for p, ob in iss.items() if not onbellekte(p, ob))
+    gerek = 0
+    for _, (kp, iss) in isler.items():
+        mt = metin_paralari(kp)
+        gerek += sum(len(p) for p, ob in iss.items() if not onbellekte(ayar_al(p, mt), p, ob))
     print('Seslendirilecek harf: %d' % gerek)
+    if cfg.get('en_fazla') and gerek > cfg['en_fazla']:
+        sys.exit('Beklenenden fazla harf (%d > %d): önbellek eksik olabilir, durdum.' % (gerek, cfg['en_fazla']))
     if not SAHTE:
         try:
             ab = istek('/user/subscription')
@@ -228,10 +243,11 @@ def main():
 
     for d in dersler:
         kipler, iss = isler[d['id']]
-        print('== %s: %d paragraf' % (d['id'], len(iss)), flush=True)
+        mt = metin_paralari(kipler)
+        print('== %s: %d paragraf (%d tanesi okuyucuda)' % (d['id'], len(iss), len(mt) if ayar_metin else 0), flush=True)
         sesler, harcanan = {}, 0
         with cf.ThreadPoolExecutor(max_workers=3) as hav:
-            gelecek = {hav.submit(seslendir, ayar, p, ob[0], ob[1]): p for p, ob in iss.items()}
+            gelecek = {hav.submit(seslendir, ayar_al(p, mt), p, ob[0], ob[1]): p for p, ob in iss.items()}
             for n, f in enumerate(cf.as_completed(gelecek), 1):
                 p = gelecek[f]
                 sesler[p] = f.result()
@@ -239,7 +255,8 @@ def main():
                     harcanan += sesler[p]['harf']
                 if n % 20 == 0 or n == len(gelecek):
                     print('  %d/%d paragraf hazır' % (n, len(gelecek)), flush=True)
-        sonuc = {'ses': 'elevenlabs:' + cfg.get('ses_adi', cfg['ses']), 'kipler': {}}
+        ad = cfg.get('ses_adi', cfg['ses']) + (' + ' + cfg.get('metin_ses_adi', 'okuyucu') if ayar_metin else '')
+        sonuc = {'ses': 'elevenlabs:' + ad, 'kipler': {}}
         for kip in kipler:
             if kip == 'ozet' and len(kipler[kip]) <= 1:      # açıklaması olmayan ders (sohbet hazırlığı): özet kipi yok
                 continue
