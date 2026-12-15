@@ -309,7 +309,7 @@
   // 5. Pekiştirme oturumu: dersin bütün etkinlikleri arka arkaya
   // =========================================================
   function oturum(d) {
-    document.title = 'Pekiştir · ' + d.baslik + ' · Risale Sohbet';
+    document.title = 'Pekiştir · ' + d.baslik + ' · Hikmetin Dönüşü';
     K.ustCiz('<a class="geri" href="#/' + esc(d.id) + '">‹ Derse dön</a>');
     var tum = dersEtkinlikleri(d), govde = K.govde;
     if (!tum.length) { govde.innerHTML = '<div class="ana"><h1>Pekiştir</h1><p>Bu derse henüz etkinlik eklenmedi.</p></div>'; return; }
@@ -369,7 +369,7 @@
   }
 
   function kart(d) {
-    document.title = 'Kart modu · ' + d.baslik + ' · Risale Sohbet';
+    document.title = 'Kart modu · ' + d.baslik + ' · Hikmetin Dönüşü';
     var liste = kartlar(d), govde = K.govde;
     if (!liste.length) {
       K.ustCiz('<a class="geri" href="#/' + esc(d.id) + '">‹ Derse dön</a>');
@@ -462,7 +462,7 @@
 
   var tekrarDers = '';
   function tekrar() {
-    document.title = 'Kelime tekrarı · Risale Sohbet';
+    document.title = 'Kelime tekrarı · Hikmetin Dönüşü';
     K.ustCiz('<a class="geri" href="#/">‹ Dersler</a>');
     var govde = K.govde;
     var secenek = '<option value="">Bütün dersler</option>' + R.sira.filter(function (id) { return R.dersler[id] && !(K.kilitli && K.kilitli(R.dersler[id])); }).map(function (id) {

@@ -132,7 +132,7 @@
     document.body.classList.remove('oyun', 'oyun-bitti');
   }
   function sayfaAc(baslik, geri) {
-    document.title = baslik + ' · Risale Sohbet';
+    document.title = baslik + ' · Hikmetin Dönüşü';
     K.ustCiz(geri);
     K.cubuk.hidden = true;
     document.body.classList.add('oyun');
@@ -748,7 +748,7 @@
       if (!d) return '';
       var n = bulmacaSayisi(d);
       if (!n) return '';
-      if (K.kilitli && K.kilitli(d)) return '<div class="oy-ders kilitli"><b>' + esc(d.baslik) + '</b><a class="kilit-rozet" href="#/' + esc(d.id) + '">' + K.KILIT_SVG + 'Kilitli · Mecit kardeş üzerinde çalışıyor</a></div>';
+      if (K.kilitli && K.kilitli(d)) return '';
       return '<div class="oy-ders"><b>' + esc(d.baslik) + '</b><div class="bm-sec">' + Array.apply(null, Array(n)).map(function (_, i) {
         var x = bmDurumu(d, i + 1);
         toplam++; if (x.durum === 'bitti') cozulen++;

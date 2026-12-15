@@ -1,7 +1,7 @@
 {
-  "name": "Risale Sohbet",
-  "short_name": "Risale",
-  "description": "Sohbet hazırlığı: metin, kelime anlamları, açıklama ve günlük hayattan örnekler.",
+  "name": "Hikmetin Dönüşü",
+  "short_name": "Hikmet",
+  "description": "Âlimlerin eserlerinden dersler: metin, sesli dinleme, açıklama ve günlük hayattan örnekler.",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",
