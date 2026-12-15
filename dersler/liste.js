@@ -19,4 +19,6 @@ RISALE.liste([
   'onuncu-soz-1',
   'dilin-afetleri-0',
   'dilin-afetleri-1',
+  'fethur-rabbani-1',
+  'fethur-rabbani-2',
 ]);
