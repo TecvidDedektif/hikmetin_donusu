@@ -1,5 +1,5 @@
 /* ============================================================
-   Risale Sohbet: uygulama
+   Hikmetin Dönüşü: uygulama
 
    Ders dosyaları (dersler/ klasörü) RISALE.dersEkle(...) ile eklenir.
    Ortak kelimeler dersler/lugat.js içinde RISALE.lugatEkle(...) ile.
@@ -204,8 +204,9 @@ window.RISALE = {
   var KILIT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.3" r="1.3"/></svg>';
 
   function kilitSayfasi(d) {
-    document.title = d.baslik + ' · Risale Sohbet';
-    ustCiz('<a class="geri" href="#/">‹ Dersler</a>');
+    document.title = d.baslik + ' · Hikmetin Dönüşü';
+    var dEser = eserBul(d);
+    ustCiz(dEser ? '<a class="geri" href="#/eser/' + esc(dEser.id) + '">‹ ' + esc(dEser.ad) + '</a>' : '<a class="geri" href="#/">‹ Ana sayfa</a>');
     cubuk.hidden = true;
     govde.innerHTML = '<div class="ana kilit-sayfa"><div class="kilit-kart">' +
       '<div class="kilit-ikon">' + KILIT_SVG + '</div>' +
@@ -286,56 +287,135 @@ window.RISALE = {
     return hatalar.length ? '<div class="hata"><b>Ders dosyalarında düzeltilecek yerler:</b><br>' + hatalar.map(esc).join('<br>') + '</div>' : '';
   }
 
+  // ---------- Âlim ve eser sayfaları ----------
+  function alimSayfasi(id) {
+    var a = (R.alimler || []).filter(function (x) { return x.id === id; })[0];
+    if (!a) return anaSayfa();
+    document.title = a.ad + ' · Hikmetin Dönüşü';
+    ustCiz('<a class="geri" href="#/">‹ Ana sayfa</a>');
+    cubuk.hidden = true;
+    var eserHtml = a.eserler.map(function (e) {
+      var ids = eserDersleri(e); if (!ids.length) return '';
+      var dk = dkToplam(ids);
+      return '<a class="eser-kart" href="#/eser/' + esc(e.id) + '"><span class="eser-ad">' + esc(e.ad) + '</span>' +
+        (e.alt ? '<small>' + esc(e.alt) + '</small>' : '') + '<p>' + esc(e.tanit || '') + '</p>' +
+        '<span class="eser-alt">' + ids.length + ' ders' + (dk ? ' · ' + Math.round(dk / 60) + ' dk dinleme' : '') + '</span></a>';
+    }).join('');
+    govde.innerHTML = '<div class="ana alim-sayfa"><header class="alim-bas" style="--alim:' + esc(a.renk) + '">' +
+      '<span class="alim-ar" lang="ar" dir="rtl">' + esc(a.ar) + '</span><h1>' + esc(a.ad) + '</h1>' +
+      '<p class="alim-lakap">' + esc(a.lakap) + ' · ' + esc(a.omur) + '</p><p class="alim-tanit">' + esc(a.tanit) + '</p></header>' +
+      '<section class="dersler"><h2>Eserleri</h2><div class="eser-liste">' + eserHtml + '</div></section></div>';
+  }
+  function eserSayfasi(id) {
+    var e = null, a = null;
+    (R.alimler || []).forEach(function (x) { x.eserler.forEach(function (y) { if (y.id === id) { e = y; a = x; } }); });
+    if (!e) return anaSayfa();
+    document.title = e.ad + ' · Hikmetin Dönüşü';
+    ustCiz('<a class="geri" href="#/alim/' + esc(a.id) + '">‹ ' + esc(a.ad) + '</a>');
+    cubuk.hidden = true;
+    var ids = eserDersleri(e);
+    govde.innerHTML = '<div class="ana eser-sayfa"><header class="eser-bas" style="--alim:' + esc(a.renk) + '"><small>' + esc(a.ad) + '</small>' +
+      '<h1>' + esc(e.ad) + '</h1>' + (e.alt ? '<p class="eser-altbas">' + esc(e.alt) + '</p>' : '') + '<p>' + esc(e.tanit || '') + '</p></header>' +
+      '<section class="dersler"><h2>Dersler <small>' + ids.length + '</small></h2><div class="ders-liste">' + ids.map(dersKarti).join('') + '</div></section></div>';
+  }
+
   // ---------- Ana sayfa ----------
   function dakika(sn) { return sn ? Math.max(1, Math.round(sn / 60)) + ' dk dinleme' : ''; }
 
+  // ---------- Âlimler, eserler ----------
+  function eserDersleri(e) {
+    return R.sira.filter(function (id) {
+      var d = R.dersler[id];
+      if (!d || kilitli(d)) return false;
+      return e.grup ? d.grup === e.grup : (d.kitap === e.kitap && !(d.grup && eserBul(d) !== e));
+    });
+  }
+  function eserBul(d) {
+    var A = R.alimler || [], bulunan = null;
+    A.forEach(function (a) { a.eserler.forEach(function (e) { if (!bulunan && e.grup && d.grup === e.grup) bulunan = e; }); });
+    if (!bulunan) A.forEach(function (a) { a.eserler.forEach(function (e) { if (!bulunan && !e.grup && d.kitap === e.kitap) bulunan = e; }); });
+    return bulunan;
+  }
+  function alimBul(eser) {
+    var A = R.alimler || [];
+    for (var i = 0; i < A.length; i++) if (A[i].eserler.indexOf(eser) >= 0) return A[i];
+    return null;
+  }
+  function alimDersSayisi(a) { return a.eserler.reduce(function (t, e) { return t + eserDersleri(e).length; }, 0); }
+  function dkToplam(ids) {
+    if (!(R.ses && R.ses.sure)) return 0;
+    return ids.reduce(function (t, id) { return t + (R.ses.sure(id) || 0); }, 0);
+  }
+  function dersKarti(id) {
+    var d = R.dersler[id];
+    if (!d || kilitli(d)) return '';
+    var sure = R.ses && R.ses.sure ? dakika(R.ses.sure(d.id)) : '';
+    return '<a class="ders-kart" href="#/' + esc(d.id) + '"><span class="kart-ust"><small>' + esc(d.kitap) + '</small>' +
+      (kilitVar(d) ? '<span class="kilit-rozet acik">Sadece sende açık</span>' : sure ? '<small class="kart-sure">' + sure + '</small>' : '') + '</span>' +
+      '<h3>' + esc(d.baslik) + '</h3><p>' + esc(d.ozet) + '</p>' + (R.pekistir ? R.pekistir.kartIlerleme(d) : '') + '</a>';
+  }
+
   function anaSayfa() {
-    document.title = 'Risale Sohbet';
-    ustCiz('<a class="marka" href="#/">' + MARKA_SVG + '<span>Risale Sohbet</span></a>');
+    document.title = 'Hikmetin Dönüşü';
+    ustCiz('<a class="marka" href="#/">' + MARKA_SVG + '<span>Hikmetin Dönüşü</span></a>');
     cubuk.hidden = true;
     var acik = R.sira.filter(function (id) { return R.dersler[id] && !kilitli(R.dersler[id]); });
     var son = oku('risale-son', {}), sonD = son.id && R.dersler[son.id] && !kilitli(R.dersler[son.id]) ? R.dersler[son.id] : null;
     var hedef = sonD || R.dersler[acik[0]];
     var kapak = '<section class="kapak" aria-labelledby="kapak-bas"><div class="kapak-ic">' +
-      '<h1 id="kapak-bas">Risale Sohbet</h1>' +
-      '<p>Her Cuma birlikte okuduğumuz dersler. Metni oku, sesli dinle, kelimeleri pekiştir.</p>' +
+      '<h1 id="kapak-bas">Hikmetin Dönüşü</h1>' +
+      '<p>Âlimlerin eserlerinden dersler. Metni oku, sesli dinle, günlük hayata taşı.</p>' +
       (hedef ? '<a class="kapak-dugme" href="#/' + esc(hedef.id) + '"><b>' + (sonD ? 'Kaldığın dersten devam et' : 'Okumaya başla') + '</b><span>' + esc(hedef.baslik) + '</span></a>' : '') +
       '</div></section>';
-    function kart(id) {
-      var d = R.dersler[id];
-      if (!d) return '';
-      if (kilitli(d)) {
-        return '<a class="ders-kart kilitli" href="#/' + esc(d.id) + '"><span class="kart-ust"><small>' + esc(d.kitap) + '</small>' +
-          '<span class="kilit-rozet">' + KILIT_SVG + 'Kilitli</span></span>' +
-          '<h3>' + esc(d.baslik) + '</h3><p class="kilit-not">' + esc(d.kilit.not || 'Bu ders şimdilik kilitli.') + '</p></a>';
-      }
-      var sure = R.ses && R.ses.sure ? dakika(R.ses.sure(d.id)) : '';
-      return '<a class="ders-kart" href="#/' + esc(d.id) + '"><span class="kart-ust"><small>' + esc(d.kitap) + '</small>' +
-        (kilitVar(d) ? '<span class="kilit-rozet acik">Sadece sende açık</span>' : sure ? '<small class="kart-sure">' + sure + '</small>' : '') + '</span>' +
-        '<h3>' + esc(d.baslik) + '</h3><p>' + esc(d.ozet) + '</p>' + (R.pekistir ? R.pekistir.kartIlerleme(d) : '') + '</a>';
-    }
-    // Ders dosyasında grup alanı olanlar (sohbet hazırlıkları gibi) ayrı başlık altında durur
-    var anaDersler = R.sira.filter(function (id) { return R.dersler[id] && !R.dersler[id].grup; });
-    var kartlar = anaDersler.map(kart).join('');
-    var gruplar = [];
-    R.sira.forEach(function (id) { var g = R.dersler[id] && R.dersler[id].grup; if (g && gruplar.indexOf(g) === -1) gruplar.push(g); });
-    var grupHtml = gruplar.map(function (g, gi) {
-      var ids = R.sira.filter(function (id) { return R.dersler[id] && R.dersler[id].grup === g; });
-      return '<section class="dersler grup" aria-labelledby="grup-bas-' + gi + '"><h2 id="grup-bas-' + gi + '">' + esc(g) + ' <small>' + ids.length + '</small></h2>' +
-        '<div class="ders-liste">' + ids.map(kart).join('') + '</div></section>';
+    // Âlim kartları
+    var alimHtml = (R.alimler || []).filter(function (a) { return alimDersSayisi(a) > 0; }).map(function (a) {
+      var n = alimDersSayisi(a), eserAd = a.eserler.filter(function (e) { return eserDersleri(e).length; }).map(function (e) { return e.ad; }).join(' · ');
+      return '<a class="alim-kart" href="#/alim/' + esc(a.id) + '" style="--alim:' + esc(a.renk) + '">' +
+        '<span class="alim-ar" lang="ar" dir="rtl">' + esc(a.ar) + '</span>' +
+        '<span class="alim-ad">' + esc(a.ad) + '</span><span class="alim-lakap">' + esc(a.lakap) + '</span>' +
+        '<span class="alim-alt">' + esc(eserAd) + ' · ' + n + ' ders</span></a>';
     }).join('');
+    // Yeni eklenenler: listenin sonundaki açık dersler
+    var yeniler = acik.filter(function (id) { return eserBul(R.dersler[id]); }).slice(-4).reverse();
+    var rafHtml = yeniler.map(function (id) {
+      var d = R.dersler[id], e = eserBul(d), a = alimBul(e);
+      return '<a class="raf-kart" href="#/' + esc(d.id) + '" style="--alim:' + esc(a ? a.renk : '#1f4a40') + '"><small>' + esc(a ? a.ad : '') + '</small>' +
+        '<b>' + esc(d.baslik) + '</b><span>' + esc(e ? e.ad : d.kitap) + '</span></a>';
+    }).join('');
+    // Hiçbir esere bağlanmayan, kodla açılmış hazırlıklar
+    var digerIds = acik.filter(function (id) { return !eserBul(R.dersler[id]); });
+    var digerHtml = digerIds.length ? '<section class="dersler grup" aria-labelledby="diger-bas"><h2 id="diger-bas">Sohbet hazırlıklarım <small>' + digerIds.length + '</small></h2>' +
+      '<div class="ders-liste">' + digerIds.map(dersKarti).join('') + '</div></section>' : '';
     var bugun = (R.pekistir ? R.pekistir.anaKutu() : '') + (R.oyun ? R.oyun.anaKutu() : '');
     var notSayisi = Object.keys(notlar).length;
     govde.innerHTML = '<div class="ana ana-sayfa">' + kapak + hataKutusu() +
+      (rafHtml ? '<section class="raf" aria-labelledby="raf-bas"><h2 id="raf-bas">Yeni eklenenler</h2><div class="raf-liste">' + rafHtml + '</div></section>' : '') +
+      '<section class="alimler" aria-labelledby="alim-bas"><h2 id="alim-bas">Âlimler</h2><div class="alim-liste">' + alimHtml + '</div></section>' +
       (bugun ? '<div class="bugun">' + bugun + '</div>' : '') +
-      '<section class="dersler" aria-labelledby="dersler-bas"><h2 id="dersler-bas">Dersler <small>' + anaDersler.length + '</small></h2>' +
-      '<div class="ders-liste">' + kartlar + '</div></section>' + grupHtml +
+      digerHtml +
       '<section class="yedek"><h2>Notlarım</h2>' +
       '<p>' + (notSayisi ? notSayisi + ' notun var.' : 'Henüz notun yok.') + ' Notlar sadece bu telefonda durur. Telefon değiştirmeden ya da tarayıcıyı temizlemeden önce yedek al.</p>' +
       '<div class="yedek-dugmeler"><button type="button" class="dugme" id="yedek-al"' + (notSayisi ? '' : ' disabled') + '>Yedek al</button>' +
       '<label class="dugme">Yedekten yükle<input type="file" id="yedek-yukle" accept=".json,application/json" hidden></label></div>' +
-      '<p class="durum" id="yedek-durum" role="status"></p></section></div>';
+      '<p class="durum" id="yedek-durum" role="status"></p></section>' +
+      (R.sira.some(function (id) { return kilitVar(R.dersler[id]); }) ?
+        '<details class="kod-gir"><summary>Kodun var mı?</summary>' +
+        '<form id="kod-gir-form" autocomplete="off" novalidate><label for="kod-gir-kutu">Sana verilen 4 haneli kodu yaz; o kodla açılan dersler burada görünür.</label>' +
+        '<div class="kod-gir-satir"><input id="kod-gir-kutu" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" spellcheck="false">' +
+        '<button type="submit" class="dugme">Aç</button></div><p class="durum" id="kod-gir-durum" role="status"></p></form></details>' : '') +
+      '</div>';
 
+    var kodForm = document.getElementById('kod-gir-form');
+    if (kodForm) kodForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var kod = document.getElementById('kod-gir-kutu').value.trim(), acilan = 0;
+      R.sira.forEach(function (id) {
+        var d = R.dersler[id];
+        if (kilitli(d) && kilitOzeti(d.id, kod) === d.kilit.kod) { acikKilitler[d.id] = d.kilit.kod; acilan++; }
+      });
+      if (acilan) { yaz('risale-kilit', acikKilitler); anaSayfa(); }
+      else document.getElementById('kod-gir-durum').textContent = 'Bu kodla açılan ders yok.';
+    });
     document.getElementById('yedek-al').addEventListener('click', function () {
       var blob = new Blob([JSON.stringify(notlar, null, 2)], { type: 'application/json' });
       var a = document.createElement('a');
@@ -370,8 +450,9 @@ window.RISALE = {
   }
 
   function dersSayfasi(d) {
-    document.title = d.baslik + ' · Risale Sohbet';
-    ustCiz('<a class="geri" href="#/">‹ Dersler</a>');
+    document.title = d.baslik + ' · Hikmetin Dönüşü';
+    var dEser = eserBul(d);
+    ustCiz(dEser ? '<a class="geri" href="#/eser/' + esc(dEser.id) + '">‹ ' + esc(dEser.ad) + '</a>' : '<a class="geri" href="#/">‹ Ana sayfa</a>');
     cubuk.hidden = false;
     yaz('risale-son', { id: d.id });
 
@@ -528,8 +609,8 @@ window.RISALE = {
   }
 
   function lugatSayfasi() {
-    document.title = 'Lügat · Risale Sohbet';
-    ustCiz('<a class="geri" href="#/">‹ Dersler</a>');
+    document.title = 'Lügat · Hikmetin Dönüşü';
+    ustCiz('<a class="geri" href="#/">‹ Ana sayfa</a>');
     cubuk.hidden = true;
     var liste = lugatListesi();
     govde.innerHTML = '<div class="ana"><h1>Lügat</h1><p>' + liste.length + ' kelime. Derslerdeki anlamlardan kendiliğinden oluşur.</p>' +
@@ -552,8 +633,8 @@ window.RISALE = {
 
   // ---------- Kelime tekrarı ----------
   function tekrarSayfasi() {
-    document.title = 'Kelime tekrarı · Risale Sohbet';
-    ustCiz('<a class="geri" href="#/">‹ Dersler</a>');
+    document.title = 'Kelime tekrarı · Hikmetin Dönüşü';
+    ustCiz('<a class="geri" href="#/">‹ Ana sayfa</a>');
     cubuk.hidden = true;
     var deste = lugatListesi().sort(function () { return Math.random() - 0.5; });
     var toplam = deste.length, bilinen = 0;
@@ -584,8 +665,8 @@ window.RISALE = {
 
   // ---------- Arama ----------
   function araSayfasi() {
-    document.title = 'Ara · Risale Sohbet';
-    ustCiz('<a class="geri" href="#/">‹ Dersler</a>');
+    document.title = 'Ara · Hikmetin Dönüşü';
+    ustCiz('<a class="geri" href="#/">‹ Ana sayfa</a>');
     cubuk.hidden = true;
     govde.innerHTML = '<div class="ana"><h1>Ara</h1><p>Bütün derslerin metninde, açıklamasında ve örneklerinde arar. Şapka ve Türkçe harf farkı önemli değil.</p>' +
       '<input type="search" class="arama-kutu" id="ara-kutu" placeholder="Örneğin: berzah" aria-label="Ara">' +
@@ -674,6 +755,8 @@ window.RISALE = {
       if (p[1] === 'lugat') lugatSayfasi();
       else if (p[1] === 'tekrar') { cubuk.hidden = true; if (R.pekistir) R.pekistir.tekrar(); else tekrarSayfasi(); }
       else if (p[1] === 'ara') araSayfasi();
+      else if (p[1] === 'alim') alimSayfasi(p[2]);
+      else if (p[1] === 'eser') eserSayfasi(p[2]);
       else if (p[1] === 'oyun' && R.oyun) R.oyun.sayfa();
       else if (p[1] === 'kelime' && R.oyun) R.oyun.kelime();
       else anaSayfa();
