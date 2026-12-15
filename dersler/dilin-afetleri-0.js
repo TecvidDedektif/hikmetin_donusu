@@ -16,10 +16,6 @@ RISALE.dersEkle({
  "baski": "sayfalar Dâru’l-Ma’rife baskısına göre (3. cilt)",
  "baslik": "Dilin Âfetleri 0: Giriş ve Susmanın Fazileti",
  "ozet": "Cüssesi küçük, günahı ve sevabı büyük bir uzuv: dil. Gazâlî’nin girişi, yirmi âfetin listesi, susmanın fazileti ve sözün dört çeşidi.",
- "kilit": {
-  "kod": "1mrntpc56d7",
-  "not": "Mecit kardeşin Gazâlî hazırlığı. Önce kendisi okuyacak; kıvamına gelince açılacak inşallah."
- },
  "bolumler": [
   {
    "baslik": "Bu derste ne var?",

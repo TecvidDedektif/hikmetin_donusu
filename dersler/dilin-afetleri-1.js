@@ -16,10 +16,6 @@ RISALE.dersEkle({
  "baski": "sayfalar Dâru’l-Ma’rife baskısına göre (3. cilt)",
  "baslik": "Dilin Âfetleri 1: Seni İlgilendirmeyen Söz (Mâlâyânî)",
  "ozet": "Günah olmayan ama sermayeyi eriten söz. Hazineyi bırakıp kerpiç almak, “Oruçlu musun?” sorusunun tehlikesi, Lokman ile Dâvûd’un zırhı, sebebi ve ilacı.",
- "kilit": {
-  "kod": "bh93t3e84e",
-  "not": "Mecit kardeşin Gazâlî hazırlığı. Önce kendisi okuyacak; kıvamına gelince açılacak inşallah."
- },
  "okunus": {
   "مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ": "Min husni islâmi’l-mer’i terkuhû mâ lâ ya’nîh."
  },
