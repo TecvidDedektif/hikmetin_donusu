@@ -32,5 +32,17 @@ RISALE.alimler = [
     eserler: [
       { id: 'dilin-afetleri', ad: 'Dilin Âfetleri', alt: 'İhyâü Ulûmi’d-Dîn’den', grup: 'Gazâlî – Dilin Âfetleri', tanit: 'Boş sözden gıybete, dilin yirmi tehlikesi. Arapça aslından kendi çevirimiz.' }
     ]
+  },
+  {
+    id: 'geylani',
+    ad: 'Abdülkâdir Geylânî',
+    ar: 'عَبْدُ الْقَادِرِ الْجِيلَانِيُّ',
+    lakap: 'Gavs-ı Âzam',
+    omur: '1078 – 1166',
+    renk: '#2b3d63',
+    tanit: 'Bağdat’ta yıllarca vaaz ve ders veren büyük fakih ve mürşid. Sohbetleri doğrudan kalbe konuşur: “Ey oğul!” diye başlar; sabrı, tevekkülü ve ihlâsı anlatır.',
+    eserler: [
+      { id: 'fethur-rabbani', ad: 'Fethu’r-Rabbânî', alt: 'Bağdat sohbetleri', grup: 'Geylânî – Fethu’r-Rabbânî', tanit: 'Şeyh’in Bağdat’ta yaptığı 62 sohbet. Arapça aslından kendi çevirimiz.' }
+    ]
   }
 ];
