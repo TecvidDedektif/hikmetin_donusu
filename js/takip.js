@@ -6,7 +6,8 @@
    durdur / devam, yavaşlat, hızlandır, kapat. Hız telefonda saklanır.
    Takip açıkken bir kelimeye dokunmak, takibi o kelimeden sürdürür.
    Elle kaydırmak takibi durdurur; ▶ ile kalınan kelimeden devam edilir.
-   Ekranda görünen her şey sırayla sararır (Arapça, okunuş, kelime anlamı dahil);
+   İki kelimelik sarı bir işaret satırda yana doğru yumuşakça kayar.
+   Ekranda görünen her şey sırayla okunur (Arapça, okunuş, kelime anlamı dahil);
    okunan satır ekranda hep aynı yükseklikte kalır, sayfa satır satır kayar.
    ============================================================ */
 (function () {
@@ -17,7 +18,6 @@
 
   var panel = null, el = {}, kelimeler = [], sira = -1, calisiyor = false, zaman = 0, parEl = null;
   var ekranKilidi = null, anim = 0, acik = false;
-  var destekli = !!(window.CSS && CSS.highlights && window.Highlight);
   var SVG_DUR = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>';
   var SVG_OYNAT = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
 
@@ -116,22 +116,60 @@
 
   // ---------- Gösterme ve kaydırma ----------
   function temizle() {
-    if (destekli) CSS.highlights.delete('takip');
+    if (isaret) { isaret.hidden = true; isaretKutu = null; }
     if (parEl) { parEl.classList.remove('takip-par'); parEl = null; }
+  }
+
+  // Kayan işaret: iki kelimelik sarı bir şerit satırda yana doğru yumuşakça kayar.
+  // Her kelimenin süresi boyunca bir sonraki kelimeye doğru akar; satır sonunda bekler, sonra alt satırın başına geçer.
+  var isaret = null, isaretKutu = null;
+  function kutu(w) {
+    if (!w) return null;
+    var r = document.createRange();
+    try { r.setStart(w.n, w.s); r.setEnd(w.n, w.e); } catch (e) { return null; }
+    var rs = r.getClientRects(), b = rs.length ? rs[0] : r.getBoundingClientRect();
+    return { x: b.left + window.pageXOffset, y: b.top + window.pageYOffset, w: b.width, h: b.height, r: b };
+  }
+  function ayniSatir(a, b) { return !!(a && b && Math.abs(a.y - b.y) < Math.max(a.h, b.h) * 0.5); }
+  function pencere(i) {                  // i. kelime ve (aynı satırdaysa) ardındaki kelime
+    var w = kelimeler[i], a = kutu(w);
+    if (!a) return null;
+    var w2 = kelimeler[i + 1], b = w2 && w2.p === w.p ? kutu(w2) : null;
+    if (b && ayniSatir(a, b)) {
+      var x1 = Math.min(a.x, b.x), x2 = Math.max(a.x + a.w, b.x + b.w);
+      return { x: x1, y: Math.min(a.y, b.y), w: x2 - x1, h: Math.max(a.h, b.h), r: a.r };
+    }
+    return a;
+  }
+  function isaretKoy(k, ms) {
+    if (!isaret) { isaret = document.createElement('div'); isaret.className = 'takip-isaret'; isaret.setAttribute('aria-hidden', 'true'); document.body.appendChild(isaret); }
+    isaret.style.transition = ms ? 'transform ' + ms + 'ms linear, width ' + ms + 'ms linear' : 'none';
+    isaret.style.width = (k.w + 8) + 'px';
+    isaret.style.height = (k.h + 4) + 'px';
+    isaret.style.transform = 'translate(' + (k.x - 4) + 'px,' + (k.y - 2) + 'px)';
+    isaret.hidden = false;
+    isaretKutu = k;
+  }
+  function isaretDondur() {              // durunca işaret olduğu yerde kalsın
+    if (!isaret || isaret.hidden) return;
+    var cs = getComputedStyle(isaret);
+    isaret.style.transition = 'none';
+    isaret.style.transform = cs.transform; isaret.style.width = cs.width;
+    isaretKutu = null;
   }
   function goster(hemen) {
     var w = kelimeler[sira];
     if (!w) return;
     if (!w.n.isConnected) { yenidenTopla(); w = kelimeler[sira]; if (!w) return; }
     if (parEl !== w.p) { if (parEl) parEl.classList.remove('takip-par'); parEl = w.p; parEl.classList.add('takip-par'); }
-    var rect;
-    if (destekli) {
-      var r = document.createRange();
-      try { r.setStart(w.n, w.s); r.setEnd(w.n, w.e); } catch (e) { return; }
-      CSS.highlights.set('takip', new Highlight(r));
-      rect = r.getBoundingClientRect();
-    } else rect = w.p.getBoundingClientRect();
-    kaydir(rect, hemen);
+    var k = pencere(sira);
+    if (!k) return;
+    // işaret zaten buraya akmıştı; değilse (ilk kelime, satır başı, atlama) oraya hemen konur
+    if (!isaretKutu || !ayniSatir(isaretKutu, k) || Math.abs(isaretKutu.x - k.x) > 2) { isaretKoy(k, 0); void isaret.offsetWidth; }
+    // bu kelimenin süresi boyunca bir sonrakine doğru ak (aynı satırdaysa)
+    var s = pencere(sira + 1);
+    if (calisiyor && s && kelimeler[sira + 1].p === w.p && ayniSatir(k, s)) isaretKoy(s, Math.round(sure(w)));
+    kaydir(k.r, hemen);
   }
   function altBosluk() { return panel && !panel.hidden ? panel.getBoundingClientRect().height + 24 : 0; }
   // Okunan satır ekranda hep aynı yükseklikte durur: satır değişince sayfa tam bir satır kayar.
@@ -195,7 +233,7 @@
     zaman = setTimeout(adim, sure(kelimeler[sira]));
   }
   function durdur() {
-    calisiyor = false; clearTimeout(zaman); dugmeYaz(); ekranBirak();
+    calisiyor = false; clearTimeout(zaman); dugmeYaz(); ekranBirak(); isaretDondur();
   }
   function bitti() {
     durdur(); sira = -1;

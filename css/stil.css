@@ -931,3 +931,9 @@ body.sohbet .takip-panel { bottom:calc(16px + env(safe-area-inset-bottom,0px)) }
 body.sohbet:not(.takip-acik) .takip-sabit { display:block; position:fixed; top:calc(10px + env(safe-area-inset-top,0px)); left:10px; z-index:20; font:600 13px var(--f-ui); background:var(--kart); color:var(--soluk); border:1px solid var(--cizgi); border-radius:999px; padding:8px 14px; cursor:pointer; opacity:.85 }
 body.takip-acik .buradan { display:none !important }
 @media (prefers-reduced-motion: reduce) { p.takip-par { transition:none } }
+
+/* Kayan takip işareti */
+.takip-isaret { position:absolute; left:0; top:0; z-index:5; pointer-events:none; border-radius:6px; background:#ffd84d; mix-blend-mode:multiply; will-change:transform, width }
+.takip-isaret[hidden] { display:none }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .takip-isaret { background:rgba(255,200,60,.34); mix-blend-mode:normal } }
+:root[data-theme="dark"] .takip-isaret { background:rgba(255,200,60,.34); mix-blend-mode:normal }
