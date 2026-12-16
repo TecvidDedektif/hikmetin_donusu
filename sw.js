@@ -6,7 +6,7 @@
    son hali açılır.
    ============================================================ */
 
-var ONBELLEK = 'risale-v20';
+var ONBELLEK = 'risale-v21';
 var TEMEL = [
   './', 'index.html', 'css/stil.css', 'js/risale.js', 'js/sekiller.js', 'js/pekistir.js', 'js/ses.js', 'js/takip.js', 'js/oyunlar.js', 'oyun/kelimeler.js', 'ses/liste.js', 'dersler/alimler.js', 'dersler/liste.js', 'dersler/lugat.js',
   'manifest.webmanifest', 'ikon/ikon-192.png',
