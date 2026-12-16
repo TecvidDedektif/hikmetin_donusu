@@ -6,8 +6,8 @@
    durdur / devam, yavaşlat, hızlandır, kapat. Hız telefonda saklanır.
    Takip açıkken bir kelimeye dokunmak, takibi o kelimeden sürdürür.
    Elle kaydırmak takibi durdurur; ▶ ile kalınan kelimeden devam edilir.
-   Arapça satırlar, Latin okunuşları ve kelime anlamları atlanır
-   (âyet/ibare meali okunur).
+   Ekranda görünen her şey sırayla sararır (Arapça, okunuş, kelime anlamı dahil);
+   okunan satır ekranda hep aynı yükseklikte kalır, sayfa satır satır kayar.
    ============================================================ */
 (function () {
   var R = window.RISALE;
@@ -60,7 +60,7 @@
       var i = dokunulanKelime(e);
       if (i < 0) return;
       e.stopPropagation(); e.preventDefault();
-      sira = i; goster(true); if (!calisiyor) baslat(); else { clearTimeout(zaman); zaman = setTimeout(adim, sure(kelimeler[sira])); }
+      sira = i; sonSatir = null; goster(false); if (!calisiyor) baslat(); else { clearTimeout(zaman); zaman = setTimeout(adim, sure(kelimeler[sira])); }
     }, true);
     window.addEventListener('hashchange', function () { if (acik) kapat(); });
     document.addEventListener('visibilitychange', function () {
@@ -82,12 +82,6 @@
 
   // ---------- Kelimeler ----------
   function gorunur(p) { return !!(p.offsetParent || p.getClientRects().length); }
-  // Arapçanın hemen ardındaki anlam (âyet meali) okunur; öteki kelime anlamları okunmaz
-  function mealMi(an) {
-    var s = an.previousSibling;
-    while (s && ((s.nodeType === 3 && !/\S/.test(s.nodeValue)) || (s.nodeType === 1 && s.classList.contains('ar-okunus')))) s = s.previousSibling;
-    return !!(s && s.nodeType === 1 && s.classList.contains('ar'));
-  }
   function topla() {
     var out = [];
     var pler = document.querySelectorAll('#govde .bolum .metin p, #govde .bolum .aciklama > p, #govde .bolum .ornek > p');
@@ -96,13 +90,11 @@
       var w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, null), n, ilk = out.length;
       while ((n = w.nextNode())) {
         var ust = n.parentElement;
-        if (!ust || ust.closest('.ar, .ar-okunus, .kaynak-satir')) continue;
-        var an = ust.closest('.anlam');
-        if (an && !mealMi(an)) continue;
-        if (!gorunur(ust)) continue;
+        if (!ust || ust.closest('.kaynak-satir')) continue;
+        if (!gorunur(ust)) continue;                        // gizli olan (ör. kapalı kelime anlamı) atlanır
         var t = n.nodeValue, m, re = /\S+/g;
         while ((m = re.exec(t))) {
-          if (!/[0-9A-Za-zÀ-ɏ]/.test(m[0])) continue;      // sadece işaret: atla
+          if (!/[0-9A-Za-zÀ-ɏ\u0600-\u06FF]/.test(m[0])) continue;      // sadece işaret: atla
           out.push({ n: n, s: m.index, e: m.index + m[0].length, k: m[0], p: p, son: false });
         }
       }
@@ -114,7 +106,7 @@
   // Bir kelimenin süresi: hız, kelimenin uzunluğu ve ardından gelen noktalama
   function sure(w) {
     var taban = 60000 / kayit.hiz;
-    var harf = w.k.replace(/[^0-9A-Za-zÀ-ɏ]/g, '').length;
+    var harf = w.k.replace(/[^0-9A-Za-zÀ-ɏ\u0600-\u06FF]/g, '').length;
     var d = taban * Math.max(0.6, Math.min(1.9, (harf + 2) / 8));
     if (/[.!?…]["”’»)]*$/.test(w.k)) d += taban * 1.1;
     else if (/[,;:]["”’»)]*$/.test(w.k)) d += taban * 0.45;
@@ -142,19 +134,28 @@
     kaydir(rect, hemen);
   }
   function altBosluk() { return panel && !panel.hidden ? panel.getBoundingClientRect().height + 24 : 0; }
+  // Okunan satır ekranda hep aynı yükseklikte durur: satır değişince sayfa tam bir satır kayar.
+  var sonSatir = null;
+  function hedefY() {
+    var ust = document.getElementById('ust'), ustAlt = ust ? Math.max(0, ust.getBoundingClientRect().bottom) : 0;
+    var h = window.innerHeight - altBosluk();
+    return ustAlt + 0.34 * (h - ustAlt);
+  }
   function kaydir(rect, hemen) {
     if (!rect) return;
-    var ust = document.getElementById('ust'), ustAlt = ust ? Math.max(0, ust.getBoundingClientRect().bottom) : 0;
-    var h = window.innerHeight - altBosluk(), y = rect.top;
-    if (y >= ustAlt + 0.18 * h && rect.bottom <= 0.62 * h) return;   // görünür bantta: kaydırma yok
-    git(y - (ustAlt + 0.32 * (h - ustAlt)), hemen);
+    var y = rect.top + window.pageYOffset;                          // satırın sayfadaki yeri
+    if (!hemen && sonSatir !== null && Math.abs(y - sonSatir) < 3) return;   // aynı satır: kaydırma yok
+    sonSatir = y;
+    var fark = rect.top - hedefY();
+    if (Math.abs(fark) < 2) return;
+    git(fark, hemen || Math.abs(fark) > window.innerHeight * 0.6);
   }
   function git(fark, hemen) {
     var y0 = window.pageYOffset, y1 = Math.max(0, y0 + fark), t0 = null;
     if (anim) { cancelAnimationFrame(anim); anim = 0; }
     var az = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (hemen || az || Math.abs(fark) > window.innerHeight * 1.5) { window.scrollTo(0, y1); return; }
-    var ms = 450;
+    var ms = 380;
     function kare(t) {
       if (t0 === null) t0 = t;
       var x = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - x, 3);
@@ -189,7 +190,7 @@
     if (!kelimeler.length) return;
     if (sira < 0 || sira >= kelimeler.length) sira = ekrandakiIlk();
     calisiyor = true; dugmeYaz(); ekranIste();
-    goster(false);
+    sonSatir = null; goster(false);
     clearTimeout(zaman);
     zaman = setTimeout(adim, sure(kelimeler[sira]));
   }
