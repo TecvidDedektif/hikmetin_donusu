@@ -43,10 +43,29 @@
       var b = e.target.closest('button'); if (!b) return;
       var t = b.dataset.t;
       if (t === 'oynat') { if (calisiyor) durdur(); else baslat(); }
-      else if (t === 'yavas') hizDegis(-ADIM);
-      else if (t === 'hizli') hizDegis(ADIM);
+      else if ((t === 'yavas' || t === 'hizli') && e.detail === 0) hizDegis(t === 'hizli' ? ADIM : -ADIM);   // klavye
       else if (t === 'kapat') kapat();
     });
+    // − / + : bir dokunuş 10 değiştirir; basılı tutunca hız kendiliğinden, gittikçe daha çabuk değişir
+    var basili = 0, basiliSay = 0;
+    function basiliBitir() { clearTimeout(basili); basili = 0; }
+    function basiliTekrar(yon) {
+      basiliSay++;
+      hizDegis(yon * 5);
+      var ara = Math.max(55, 170 - basiliSay * 12);
+      if ((yon > 0 && kayit.hiz < HIZ_EN_COK) || (yon < 0 && kayit.hiz > HIZ_EN_AZ)) basili = setTimeout(function () { basiliTekrar(yon); }, ara);
+    }
+    panel.addEventListener('pointerdown', function (e) {
+      var b = e.target.closest('[data-t="yavas"], [data-t="hizli"]'); if (!b) return;
+      e.preventDefault();
+      var yon = b.dataset.t === 'hizli' ? 1 : -1;
+      basiliBitir(); basiliSay = 0;
+      hizDegis(yon * ADIM);
+      basili = setTimeout(function () { basiliTekrar(yon); }, 450);
+      try { b.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (ad) { panel.addEventListener(ad, basiliBitir); });
+    panel.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     // Elle kaydırınca dur (panel dışında)
     var elle = function (e) { if (calisiyor && !(e.target.closest && e.target.closest('.takip-panel'))) { if (anim) { cancelAnimationFrame(anim); anim = 0; } durdur(); } };
     window.addEventListener('touchmove', elle, { passive: true });
