@@ -16,7 +16,12 @@ window.RISALE = {
   dersler: {},
   sira: [],
   ekLugat: {},
-  dersEkle: function (d) { this.dersler[d.id] = d; },
+  asil: {},          // derslerin Türkçe asılları
+  ceviri: {},        // Hollandaca çeviriler: dersler/nl/<ders>.js
+  nlSira: [],
+  dersEkle: function (d) { this.dersler[d.id] = d; this.asil[d.id] = d; },
+  ceviriEkle: function (c) { this.ceviri[c.id] = c; },
+  nlListe: function (l) { this.nlSira = l; },
   liste: function (l) { this.sira = l; },
   lugatEkle: function (o) { Object.assign(this.ekLugat, o); },
 };
@@ -28,6 +33,55 @@ window.RISALE = {
   var cubuk = document.getElementById('cubuk');
   var sohbetCik = document.getElementById('sohbet-cik');
   var hatalar = [];
+
+  // =========================================================
+  // 0. Dil: TR | NL
+  // Sitenin sabit yazıları SOZLUK'ten, derslerin Hollandacası dersler/nl/ klasöründen gelir.
+  // Çevirisi olmayan ders NL'de Türkçe açılır.
+  // =========================================================
+  var dil = 'tr';
+  try { dil = localStorage.getItem('risale-dil') === 'nl' ? 'nl' : 'tr'; } catch (e) {}
+  var SOZLUK = {
+    'Ana sayfa': 'Startpagina', 'Ara': 'Zoek', 'Lügat': 'Woorden', 'Tekrar': 'Herhaal', 'Oyun': 'Spel',
+    'Âlimlerin eserlerinden dersler. Metni oku, sesli dinle, günlük hayata taşı.': 'Lessen uit de werken van geleerden. Lees de tekst, luister en neem het mee in je dagelijks leven.',
+    'Kaldığın dersten devam et': 'Ga verder waar je gebleven was', 'Okumaya başla': 'Begin met lezen',
+    'Yeni eklenenler': 'Nieuw toegevoegd', 'Âlimler': 'Geleerden', 'ders': 'lessen', 'Eserleri': 'Werken', 'Dersler': 'Lessen',
+    'dk dinleme': 'min luisteren', 'Sohbet hazırlıklarım': 'Mijn voorbereidingen', 'Notlarım': 'Mijn notities',
+    'notun var.': 'notities.', 'Henüz notun yok.': 'Je hebt nog geen notities.',
+    'Notlar sadece bu telefonda durur. Telefon değiştirmeden ya da tarayıcıyı temizlemeden önce yedek al.': 'Notities staan alleen op deze telefoon. Maak een back-up voordat je van telefoon wisselt of je browser leegmaakt.',
+    'Yedek al': 'Back-up maken', 'Yedekten yükle': 'Back-up terugzetten', 'Kodun var mı?': 'Heb je een code?',
+    'Sana verilen 4 haneli kodu yaz; o kodla açılan dersler burada görünür.': 'Typ de 4-cijferige code die je gekregen hebt; de lessen die ermee opengaan, verschijnen hier.',
+    'Aç': 'Openen', 'Bu kodla açılan ders yok.': 'Met deze code gaat geen les open.',
+    'Sadece sende açık': 'Alleen voor jou open', 'Önce kısaca': 'Eerst in het kort', 'Açıklama': 'Uitleg', 'Günlük hayattan': 'Uit het dagelijks leven',
+    'Not yaz': 'Notitie', 'Paylaş': 'Delen', 'Sohbet için sorular': 'Vragen voor het gesprek', 'Bu derste faydalanılan sohbetler': 'Bronnen van deze les',
+    'Kelime anlamları ve açıklamalar sohbet hazırlığı içindir; asıl metin esastır.': 'De woordverklaringen en uitleg zijn een hulp; de oorspronkelijke tekst is leidend.',
+    'Sohbet modu': 'Voorleesmodus', 'Sohbet modundan çık': 'Voorleesmodus sluiten', 'Takip': 'Meelezen',
+    'Anlam': 'Betekenis', 'Örnek': 'Voorbeeld', 'Yazıyı küçült': 'Tekst kleiner', 'Yazıyı büyüt': 'Tekst groter',
+    'Bu ders arkadaşlara kilitli, bu telefonda açık.': 'Deze les is op slot voor anderen, op deze telefoon open.', 'Tekrar kilitle': 'Weer op slot',
+    'Bu dersin Hollandacası henüz hazır değil; aşağıda Türkçesi var.': 'Deze les is nog niet in het Nederlands vertaald; hieronder staat de Turkse tekst.',
+    'kelime / dk': 'woorden / min', 'Durdur': 'Pauze', 'Devam et': 'Verder', 'Yavaşlat': 'Langzamer', 'Hızlandır': 'Sneller', 'Takibi kapat': 'Meelezen sluiten', 'Baştan başla': 'Opnieuw beginnen',
+  };
+  function T(s) { return dil === 'nl' && SOZLUK[s] || s; }
+  function L(o, k) { return dil === 'nl' && o && o.nl && o.nl[k] || (o ? o[k] : ''); }   // âlim/eser alanı
+  // Ders nesnesi: NL'de çevirisi varsa asılla birleştirilir (bölümler sırayla)
+  function birlestir(a, c) {
+    var d = Object.assign({}, a, c, { id: a.id, kilit: a.kilit, grup: a.grup, dil: 'nl' });
+    if (c.bolumler) d.bolumler = a.bolumler.map(function (b, i) { return Object.assign({}, b, c.bolumler[i] || {}); });
+    return d;
+  }
+  function dilUygula() {
+    document.documentElement.lang = dil;
+    Object.keys(R.asil).forEach(function (id) {
+      R.dersler[id] = dil === 'nl' && R.ceviri[id] ? birlestir(R.asil[id], R.ceviri[id]) : R.asil[id];
+    });
+    document.querySelectorAll('[data-ceviri]').forEach(function (e) {
+      if (!e.dataset.tr) e.dataset.tr = e.textContent;
+      e.textContent = T(e.dataset.tr);
+    });
+    document.querySelectorAll('[data-ceviri-aria]').forEach(function (e) { e.setAttribute('aria-label', T(e.dataset.ceviriAria)); });
+  }
+  R.dil = function () { return dil; };
+  R.T = T;
 
   // =========================================================
   // 1. Yardımcılar
@@ -206,7 +260,7 @@ window.RISALE = {
   function kilitSayfasi(d) {
     document.title = d.baslik + ' · Hikmetin Dönüşü';
     var dEser = eserBul(d);
-    ustCiz(dEser ? '<a class="geri" href="#/eser/' + esc(dEser.id) + '">‹ ' + esc(dEser.ad) + '</a>' : '<a class="geri" href="#/">‹ Ana sayfa</a>');
+    ustCiz(dEser ? '<a class="geri" href="#/eser/' + esc(dEser.id) + '">‹ ' + esc(L(dEser, 'ad')) + '</a>' : '<a class="geri" href="#/">‹ Ana sayfa</a>');
     cubuk.hidden = true;
     govde.innerHTML = '<div class="ana kilit-sayfa"><div class="kilit-kart">' +
       '<div class="kilit-ikon">' + KILIT_SVG + '</div>' +
@@ -281,7 +335,17 @@ window.RISALE = {
     }
     ust.innerHTML = '<div class="kap">' + sol +
       '<nav class="ust-baglanti" aria-label="Sayfalar">' +
-      bag('#/ara', 'ara', 'Ara') + bag('#/lugat', 'lugat', 'Lügat') + bag('#/tekrar', 'tekrar', 'Tekrar') + (R.oyun ? bag('#/oyun', 'oyun', 'Oyun') : '') + '</nav></div>';
+      bag('#/ara', 'ara', T('Ara')) + bag('#/lugat', 'lugat', T('Lügat')) + bag('#/tekrar', 'tekrar', T('Tekrar')) + (R.oyun ? bag('#/oyun', 'oyun', T('Oyun')) : '') +
+      '<button type="button" class="dil-dugme" id="dil-degis" lang="' + (dil === 'nl' ? 'tr' : 'nl') + '" aria-label="' + (dil === 'nl' ? 'Türkçe' : 'Nederlands') + '" title="' + (dil === 'nl' ? 'Türkçe' : 'Nederlands') + '">' +
+      (dil === 'nl' ? 'TR' : 'NL') + '</button></nav></div>';
+    document.getElementById('dil-degis').addEventListener('click', function () {
+      dil = dil === 'nl' ? 'tr' : 'nl';
+      try { localStorage.setItem('risale-dil', dil); } catch (e) {}
+      if (R.takip && R.takip.acikMi()) R.takip.kapat();
+      var y = window.pageYOffset;
+      dilUygula(); acikDers = null; yonlendir();
+      window.scrollTo(0, y);
+    });
   }
   function hataKutusu() {
     return hatalar.length ? '<div class="hata"><b>Ders dosyalarında düzeltilecek yerler:</b><br>' + hatalar.map(esc).join('<br>') + '</div>' : '';
@@ -297,30 +361,30 @@ window.RISALE = {
     var eserHtml = a.eserler.map(function (e) {
       var ids = eserDersleri(e); if (!ids.length) return '';
       var dk = dkToplam(ids);
-      return '<a class="eser-kart" href="#/eser/' + esc(e.id) + '"><span class="eser-ad">' + esc(e.ad) + '</span>' +
-        (e.alt ? '<small>' + esc(e.alt) + '</small>' : '') + '<p>' + esc(e.tanit || '') + '</p>' +
-        '<span class="eser-alt">' + ids.length + ' ders' + (dk ? ' · ' + Math.round(dk / 60) + ' dk dinleme' : '') + '</span></a>';
+      return '<a class="eser-kart" href="#/eser/' + esc(e.id) + '"><span class="eser-ad">' + esc(L(e, 'ad')) + '</span>' +
+        (L(e, 'alt') ? '<small>' + esc(L(e, 'alt')) + '</small>' : '') + '<p>' + esc(L(e, 'tanit') || '') + '</p>' +
+        '<span class="eser-alt">' + ids.length + ' ' + T('ders') + (dk ? ' · ' + Math.round(dk / 60) + ' ' + T('dk dinleme') : '') + '</span></a>';
     }).join('');
     govde.innerHTML = '<div class="ana alim-sayfa"><header class="alim-bas" style="--alim:' + esc(a.renk) + '">' +
       '<span class="alim-ar" lang="ar" dir="rtl">' + esc(a.ar) + '</span><h1>' + esc(a.ad) + '</h1>' +
-      '<p class="alim-lakap">' + esc(a.lakap) + ' · ' + esc(a.omur) + '</p><p class="alim-tanit">' + esc(a.tanit) + '</p></header>' +
-      '<section class="dersler"><h2>Eserleri</h2><div class="eser-liste">' + eserHtml + '</div></section></div>';
+      '<p class="alim-lakap">' + esc(L(a, 'lakap')) + ' · ' + esc(a.omur) + '</p><p class="alim-tanit">' + esc(L(a, 'tanit')) + '</p></header>' +
+      '<section class="dersler"><h2>' + T('Eserleri') + '</h2><div class="eser-liste">' + eserHtml + '</div></section></div>';
   }
   function eserSayfasi(id) {
     var e = null, a = null;
     (R.alimler || []).forEach(function (x) { x.eserler.forEach(function (y) { if (y.id === id) { e = y; a = x; } }); });
     if (!e) return anaSayfa();
-    document.title = e.ad + ' · Hikmetin Dönüşü';
+    document.title = L(e, 'ad') + ' · Hikmetin Dönüşü';
     ustCiz('<a class="geri" href="#/alim/' + esc(a.id) + '">‹ ' + esc(a.ad) + '</a>');
     cubuk.hidden = true;
     var ids = eserDersleri(e);
     govde.innerHTML = '<div class="ana eser-sayfa"><header class="eser-bas" style="--alim:' + esc(a.renk) + '"><small>' + esc(a.ad) + '</small>' +
-      '<h1>' + esc(e.ad) + '</h1>' + (e.alt ? '<p class="eser-altbas">' + esc(e.alt) + '</p>' : '') + '<p>' + esc(e.tanit || '') + '</p></header>' +
-      '<section class="dersler"><h2>Dersler <small>' + ids.length + '</small></h2><div class="ders-liste">' + ids.map(dersKarti).join('') + '</div></section></div>';
+      '<h1>' + esc(L(e, 'ad')) + '</h1>' + (L(e, 'alt') ? '<p class="eser-altbas">' + esc(L(e, 'alt')) + '</p>' : '') + '<p>' + esc(L(e, 'tanit') || '') + '</p></header>' +
+      '<section class="dersler"><h2>' + T('Dersler') + ' <small>' + ids.length + '</small></h2><div class="ders-liste">' + ids.map(dersKarti).join('') + '</div></section></div>';
   }
 
   // ---------- Ana sayfa ----------
-  function dakika(sn) { return sn ? Math.max(1, Math.round(sn / 60)) + ' dk dinleme' : ''; }
+  function dakika(sn) { return sn ? Math.max(1, Math.round(sn / 60)) + ' ' + T('dk dinleme') : ''; }
 
   // ---------- Âlimler, eserler ----------
   function eserDersleri(e) {
@@ -351,7 +415,7 @@ window.RISALE = {
     if (!d || kilitli(d)) return '';
     var sure = R.ses && R.ses.sure ? dakika(R.ses.sure(d.id)) : '';
     return '<a class="ders-kart" href="#/' + esc(d.id) + '"><span class="kart-ust"><small>' + esc(d.kitap) + '</small>' +
-      (kilitVar(d) ? '<span class="kilit-rozet acik">Sadece sende açık</span>' : sure ? '<small class="kart-sure">' + sure + '</small>' : '') + '</span>' +
+      (kilitVar(d) ? '<span class="kilit-rozet acik">' + T('Sadece sende açık') + '</span>' : sure ? '<small class="kart-sure">' + sure + '</small>' : '') + '</span>' +
       '<h3>' + esc(d.baslik) + '</h3><p>' + esc(d.ozet) + '</p>' + (R.pekistir ? R.pekistir.kartIlerleme(d) : '') + '</a>';
   }
 
@@ -364,45 +428,45 @@ window.RISALE = {
     var hedef = sonD || R.dersler[acik[0]];
     var kapak = '<section class="kapak" aria-labelledby="kapak-bas"><div class="kapak-ic">' +
       '<h1 id="kapak-bas">Hikmetin Dönüşü</h1>' +
-      '<p>Âlimlerin eserlerinden dersler. Metni oku, sesli dinle, günlük hayata taşı.</p>' +
-      (hedef ? '<a class="kapak-dugme" href="#/' + esc(hedef.id) + '"><b>' + (sonD ? 'Kaldığın dersten devam et' : 'Okumaya başla') + '</b><span>' + esc(hedef.baslik) + '</span></a>' : '') +
+      '<p>' + T('Âlimlerin eserlerinden dersler. Metni oku, sesli dinle, günlük hayata taşı.') + '</p>' +
+      (hedef ? '<a class="kapak-dugme" href="#/' + esc(hedef.id) + '"><b>' + T(sonD ? 'Kaldığın dersten devam et' : 'Okumaya başla') + '</b><span>' + esc(hedef.baslik) + '</span></a>' : '') +
       '</div></section>';
     // Âlim kartları
     var alimHtml = (R.alimler || []).filter(function (a) { return alimDersSayisi(a) > 0; }).map(function (a) {
-      var n = alimDersSayisi(a), eserAd = a.eserler.filter(function (e) { return eserDersleri(e).length; }).map(function (e) { return e.ad; }).join(' · ');
+      var n = alimDersSayisi(a), eserAd = a.eserler.filter(function (e) { return eserDersleri(e).length; }).map(function (e) { return L(e, 'ad'); }).join(' · ');
       return '<a class="alim-kart" href="#/alim/' + esc(a.id) + '" style="--alim:' + esc(a.renk) + '">' +
         '<span class="alim-ar" lang="ar" dir="rtl">' + esc(a.ar) + '</span>' +
-        '<span class="alim-ad">' + esc(a.ad) + '</span><span class="alim-lakap">' + esc(a.lakap) + '</span>' +
-        '<span class="alim-alt">' + esc(eserAd) + ' · ' + n + ' ders</span></a>';
+        '<span class="alim-ad">' + esc(a.ad) + '</span><span class="alim-lakap">' + esc(L(a, 'lakap')) + '</span>' +
+        '<span class="alim-alt">' + esc(eserAd) + ' · ' + n + ' ' + T('ders') + '</span></a>';
     }).join('');
     // Yeni eklenenler: listenin sonundaki açık dersler
     var yeniler = acik.filter(function (id) { return eserBul(R.dersler[id]); }).slice(-4).reverse();
     var rafHtml = yeniler.map(function (id) {
       var d = R.dersler[id], e = eserBul(d), a = alimBul(e);
       return '<a class="raf-kart" href="#/' + esc(d.id) + '" style="--alim:' + esc(a ? a.renk : '#1f4a40') + '"><small>' + esc(a ? a.ad : '') + '</small>' +
-        '<b>' + esc(d.baslik) + '</b><span>' + esc(e ? e.ad : d.kitap) + '</span></a>';
+        '<b>' + esc(d.baslik) + '</b><span>' + esc(e ? L(e, 'ad') : d.kitap) + '</span></a>';
     }).join('');
     // Hiçbir esere bağlanmayan, kodla açılmış hazırlıklar
     var digerIds = acik.filter(function (id) { return !eserBul(R.dersler[id]); });
-    var digerHtml = digerIds.length ? '<section class="dersler grup" aria-labelledby="diger-bas"><h2 id="diger-bas">Sohbet hazırlıklarım <small>' + digerIds.length + '</small></h2>' +
+    var digerHtml = digerIds.length ? '<section class="dersler grup" aria-labelledby="diger-bas"><h2 id="diger-bas">' + T('Sohbet hazırlıklarım') + ' <small>' + digerIds.length + '</small></h2>' +
       '<div class="ders-liste">' + digerIds.map(dersKarti).join('') + '</div></section>' : '';
     var bugun = (R.pekistir ? R.pekistir.anaKutu() : '') + (R.oyun ? R.oyun.anaKutu() : '');
     var notSayisi = Object.keys(notlar).length;
     govde.innerHTML = '<div class="ana ana-sayfa">' + kapak + hataKutusu() +
-      (rafHtml ? '<section class="raf" aria-labelledby="raf-bas"><h2 id="raf-bas">Yeni eklenenler</h2><div class="raf-liste">' + rafHtml + '</div></section>' : '') +
-      '<section class="alimler" aria-labelledby="alim-bas"><h2 id="alim-bas">Âlimler</h2><div class="alim-liste">' + alimHtml + '</div></section>' +
+      (rafHtml ? '<section class="raf" aria-labelledby="raf-bas"><h2 id="raf-bas">' + T('Yeni eklenenler') + '</h2><div class="raf-liste">' + rafHtml + '</div></section>' : '') +
+      '<section class="alimler" aria-labelledby="alim-bas"><h2 id="alim-bas">' + T('Âlimler') + '</h2><div class="alim-liste">' + alimHtml + '</div></section>' +
       (bugun ? '<div class="bugun">' + bugun + '</div>' : '') +
       digerHtml +
-      '<section class="yedek"><h2>Notlarım</h2>' +
-      '<p>' + (notSayisi ? notSayisi + ' notun var.' : 'Henüz notun yok.') + ' Notlar sadece bu telefonda durur. Telefon değiştirmeden ya da tarayıcıyı temizlemeden önce yedek al.</p>' +
-      '<div class="yedek-dugmeler"><button type="button" class="dugme" id="yedek-al"' + (notSayisi ? '' : ' disabled') + '>Yedek al</button>' +
-      '<label class="dugme">Yedekten yükle<input type="file" id="yedek-yukle" accept=".json,application/json" hidden></label></div>' +
+      '<section class="yedek"><h2>' + T('Notlarım') + '</h2>' +
+      '<p>' + (notSayisi ? notSayisi + ' ' + T('notun var.') : T('Henüz notun yok.')) + ' ' + T('Notlar sadece bu telefonda durur. Telefon değiştirmeden ya da tarayıcıyı temizlemeden önce yedek al.') + '</p>' +
+      '<div class="yedek-dugmeler"><button type="button" class="dugme" id="yedek-al"' + (notSayisi ? '' : ' disabled') + '>' + T('Yedek al') + '</button>' +
+      '<label class="dugme">' + T('Yedekten yükle') + '<input type="file" id="yedek-yukle" accept=".json,application/json" hidden></label></div>' +
       '<p class="durum" id="yedek-durum" role="status"></p></section>' +
       (R.sira.some(function (id) { return kilitVar(R.dersler[id]); }) ?
-        '<details class="kod-gir"><summary>Kodun var mı?</summary>' +
-        '<form id="kod-gir-form" autocomplete="off" novalidate><label for="kod-gir-kutu">Sana verilen 4 haneli kodu yaz; o kodla açılan dersler burada görünür.</label>' +
+        '<details class="kod-gir"><summary>' + T('Kodun var mı?') + '</summary>' +
+        '<form id="kod-gir-form" autocomplete="off" novalidate><label for="kod-gir-kutu">' + T('Sana verilen 4 haneli kodu yaz; o kodla açılan dersler burada görünür.') + '</label>' +
         '<div class="kod-gir-satir"><input id="kod-gir-kutu" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" spellcheck="false">' +
-        '<button type="submit" class="dugme">Aç</button></div><p class="durum" id="kod-gir-durum" role="status"></p></form></details>' : '') +
+        '<button type="submit" class="dugme">' + T('Aç') + '</button></div><p class="durum" id="kod-gir-durum" role="status"></p></form></details>' : '') +
       '</div>';
 
     var kodForm = document.getElementById('kod-gir-form');
@@ -414,7 +478,7 @@ window.RISALE = {
         if (kilitli(d) && kilitOzeti(d.id, kod) === d.kilit.kod) { acikKilitler[d.id] = d.kilit.kod; acilan++; }
       });
       if (acilan) { yaz('risale-kilit', acikKilitler); anaSayfa(); }
-      else document.getElementById('kod-gir-durum').textContent = 'Bu kodla açılan ders yok.';
+      else document.getElementById('kod-gir-durum').textContent = T('Bu kodla açılan ders yok.');
     });
     document.getElementById('yedek-al').addEventListener('click', function () {
       var blob = new Blob([JSON.stringify(notlar, null, 2)], { type: 'application/json' });
@@ -452,7 +516,7 @@ window.RISALE = {
   function dersSayfasi(d) {
     document.title = d.baslik + ' · Hikmetin Dönüşü';
     var dEser = eserBul(d);
-    ustCiz(dEser ? '<a class="geri" href="#/eser/' + esc(dEser.id) + '">‹ ' + esc(dEser.ad) + '</a>' : '<a class="geri" href="#/">‹ Ana sayfa</a>');
+    ustCiz(dEser ? '<a class="geri" href="#/eser/' + esc(dEser.id) + '">‹ ' + esc(L(dEser, 'ad')) + '</a>' : '<a class="geri" href="#/">‹ Ana sayfa</a>');
     cubuk.hidden = false;
     yaz('risale-son', { id: d.id });
 
@@ -472,13 +536,13 @@ window.RISALE = {
         '<section class="bolum' + (b.alt ? ' alt' : '') + (b.giris ? ' giris' : '') + (b.parca ? ' parca' : '') + '" id="b' + bi + '">' +
         (b.parca ? '' : '<h2>' + esc(b.baslik) + '</h2>') +
         (metin ? '<div class="metin">' + metin + '</div>' : '') +
-        (b.aciklama ? '<div class="aciklama' + (b.giris ? ' giris-ozet' : '') + '"><span class="etiket">' + (b.giris ? 'Önce kısaca' : 'Açıklama') + '</span>' + b.aciklama.map(function (p) { return '<p>' + kaynakSatiri(arapca(esc(p))) + '</p>'; }).join('') + '</div>' : '') +
+        (b.aciklama ? '<div class="aciklama' + (b.giris ? ' giris-ozet' : '') + '"><span class="etiket">' + T(b.giris ? 'Önce kısaca' : 'Açıklama') + '</span>' + b.aciklama.map(function (p) { return '<p>' + kaynakSatiri(arapca(esc(p))) + '</p>'; }).join('') + '</div>' : '') +
         (R.sekil && b.sekil ? R.sekil.ciz(b.sekil) : '') +
-        (b.ornek ? '<div class="ornek"><span class="etiket">Günlük hayattan</span>' + b.ornek.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' : '') +
+        (b.ornek ? '<div class="ornek"><span class="etiket">' + T('Günlük hayattan') + '</span>' + b.ornek.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' : '') +
         (R.pekistir ? R.pekistir.bolumKutusu(d, b, bi) : '') +
         '<div class="bolum-araclar">' +
-          '<button type="button" class="kucuk" data-not-yaz="' + bi + '">Not yaz</button>' +
-          '<button type="button" class="kucuk" data-paylas="' + bi + '">Paylaş</button>' +
+          '<button type="button" class="kucuk" data-not-yaz="' + bi + '">' + T('Not yaz') + '</button>' +
+          '<button type="button" class="kucuk" data-paylas="' + bi + '">' + T('Paylaş') + '</button>' +
         '</div>' +
         '</section>';
     }).join('');
@@ -524,20 +588,22 @@ window.RISALE = {
 
     // Faydalanılan sohbetler (hocaların adı, başlık); sesli okunmaz
     var kaynaklar = d.kaynaklar && d.kaynaklar.length
-      ? '<aside class="kaynaklar"><b>Bu derste faydalanılan sohbetler</b>' + d.kaynaklar.map(function (k) { return '<div>' + esc(k) + '</div>'; }).join('') + '</aside>'
+      ? '<aside class="kaynaklar"><b>' + T('Bu derste faydalanılan sohbetler') + '</b>' + d.kaynaklar.map(function (k) { return '<div>' + esc(k) + '</div>'; }).join('') + '</aside>'
       : '';
     var sorular = d.sorular && d.sorular.length
-      ? '<section class="sorular"><h2>Sohbet için sorular</h2><ol>' + d.sorular.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></section>'
+      ? '<section class="sorular"><h2>' + T('Sohbet için sorular') + '</h2><ol>' + d.sorular.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></section>'
       : '';
 
-    var sohbetDugme = (R.takip ? R.takip.dugme() : '') + '<button type="button" class="dugme" id="sohbet-ac">Sohbet modu</button>';
+    var sohbetDugme = (R.takip ? R.takip.dugme() : '') + '<button type="button" class="dugme" id="sohbet-ac">' + T('Sohbet modu') + '</button>';
     var islem = R.pekistir ? R.pekistir.islemSatiri(d, sohbetDugme) : '<div class="ders-islem">' + sohbetDugme + '</div>';
+    govde.lang = d.dil === 'nl' ? 'nl' : 'tr';
     govde.innerHTML = '<header class="ders-bas"><div class="ders-bant"><small>' + esc(d.kitap) + (d.baski ? '<span>' + esc(d.baski) + '</span>' : '') + '</small><h1>' + esc(d.baslik) + '</h1>' +
       islem + '</div>' +
       '<nav class="icindekiler-kap" aria-label="Bölümler"><ul class="icindekiler">' + icindekiler + '</ul></nav></header>' +
-      (kilitVar(d) ? '<div class="kilit-serit">' + KILIT_SVG + '<span>Bu ders arkadaşlara kilitli, bu telefonda açık.</span><button type="button" class="kucuk" id="tekrar-kilitle">Tekrar kilitle</button></div>' : '') +
+      (kilitVar(d) ? '<div class="kilit-serit">' + KILIT_SVG + '<span>' + T('Bu ders arkadaşlara kilitli, bu telefonda açık.') + '</span><button type="button" class="kucuk" id="tekrar-kilitle">' + T('Tekrar kilitle') + '</button></div>' : '') +
+      (dil === 'nl' && d.dil !== 'nl' ? '<p class="cevrilmedi" lang="nl">' + T('Bu dersin Hollandacası henüz hazır değil; aşağıda Türkçesi var.') + '</p>' : '') +
       hataKutusu() + plan + gencler + bolumler + sorular + kaynaklar +
-      '<p class="alt-not">Kelime anlamları ve açıklamalar sohbet hazırlığı içindir; asıl metin esastır.</p>';
+      '<p class="alt-not">' + T('Kelime anlamları ve açıklamalar sohbet hazırlığı içindir; asıl metin esastır.') + '</p>';
 
     if (R.pekistir) R.pekistir.bagla(govde, d);
     govde.querySelectorAll('[data-genc-dil]').forEach(function (b) {
@@ -780,17 +846,18 @@ window.RISALE = {
   });
 
   document.addEventListener('DOMContentLoaded', function () {
-    var dosyalar = ['lugat'].concat(R.sira);
+    var dosyalar = ['lugat'].concat(R.sira, R.nlSira.map(function (id) { return 'nl/' + id; }));
     Promise.all(dosyalar.map(function (id) {
       return new Promise(function (bitti) {
         var s = document.createElement('script');
         s.src = 'dersler/' + id + '.js';
-        s.onload = function () { if (id !== 'lugat' && !R.dersler[id]) hatalar.push('dersler/' + id + '.js içinde id, dosya adıyla aynı olmalı.'); bitti(); };
+        s.onload = function () { if (id !== 'lugat' && id.indexOf('nl/') !== 0 && !R.dersler[id]) hatalar.push('dersler/' + id + '.js içinde id, dosya adıyla aynı olmalı.'); bitti(); };
         s.onerror = function () { hatalar.push('dersler/' + id + '.js bulunamadı.'); bitti(); };
         document.head.appendChild(s);
       });
     })).then(function () {
       lugatKur();
+      dilUygula();
       ayarUygula();
       yonlendir();
       // İnternetsiz çalışma: ders dosyalarını da telefona kaydet

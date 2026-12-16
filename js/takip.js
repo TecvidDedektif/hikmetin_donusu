@@ -21,6 +21,7 @@
   var SVG_DUR = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>';
   var SVG_OYNAT = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
 
+  function T(x) { return R.T ? R.T(x) : x; }
   function kaydet() { try { localStorage.setItem('risale-takip', JSON.stringify(kayit)); } catch (e) {} }
 
   // ---------- Panel ----------
@@ -30,11 +31,11 @@
     panel.className = 'takip-panel'; panel.hidden = true;
     panel.setAttribute('role', 'group'); panel.setAttribute('aria-label', 'Takip');
     panel.innerHTML =
-      '<button type="button" class="takip-oynat" data-t="oynat" aria-label="Durdur">' + SVG_DUR + '</button>' +
-      '<button type="button" class="takip-adim" data-t="yavas" aria-label="Yavaşlat">−</button>' +
-      '<span class="takip-hiz" aria-live="polite"><b id="takip-hiz-say"></b><small>kelime / dk</small></span>' +
-      '<button type="button" class="takip-adim" data-t="hizli" aria-label="Hızlandır">+</button>' +
-      '<button type="button" class="takip-kapat" data-t="kapat" aria-label="Takibi kapat">✕</button>';
+      '<button type="button" class="takip-oynat" data-t="oynat" aria-label="' + T('Durdur') + '">' + SVG_DUR + '</button>' +
+      '<button type="button" class="takip-adim" data-t="yavas" aria-label="' + T('Yavaşlat') + '">−</button>' +
+      '<span class="takip-hiz" aria-live="polite"><b id="takip-hiz-say"></b><small id="takip-birim"></small></span>' +
+      '<button type="button" class="takip-adim" data-t="hizli" aria-label="' + T('Hızlandır') + '">+</button>' +
+      '<button type="button" class="takip-kapat" data-t="kapat" aria-label="' + T('Takibi kapat') + '">✕</button>';
     document.body.appendChild(panel);
     el.oynat = panel.querySelector('[data-t="oynat"]');
     el.hiz = panel.querySelector('#takip-hiz-say');
@@ -69,7 +70,7 @@
     });
   }
 
-  function hizYaz() { if (el.hiz) el.hiz.textContent = kayit.hiz; }
+  function hizYaz() { if (el.hiz) el.hiz.textContent = kayit.hiz; var b = document.getElementById('takip-birim'); if (b) b.textContent = T('kelime / dk'); }
   function hizDegis(f) {
     kayit.hiz = Math.max(HIZ_EN_AZ, Math.min(HIZ_EN_COK, kayit.hiz + f));
     kaydet(); hizYaz();
@@ -77,7 +78,7 @@
   function dugmeYaz() {
     if (!el.oynat) return;
     el.oynat.innerHTML = calisiyor ? SVG_DUR : SVG_OYNAT;
-    el.oynat.setAttribute('aria-label', calisiyor ? 'Durdur' : 'Devam et');
+    el.oynat.setAttribute('aria-label', T(calisiyor ? 'Durdur' : 'Devam et'));
   }
 
   // ---------- Kelimeler ----------
@@ -237,7 +238,7 @@
   }
   function bitti() {
     durdur(); sira = -1;
-    if (el.oynat) el.oynat.setAttribute('aria-label', 'Baştan başla');
+    if (el.oynat) el.oynat.setAttribute('aria-label', T('Baştan başla'));
   }
   // Ekranda görünen ilk kelime (sayfanın ortasından başlamak için)
   function ekrandakiIlk() {
@@ -299,7 +300,7 @@
     ac: ac, kapat: kapat,
     acikMi: function () { return acik; },
     dugme: function () {
-      return '<button type="button" class="dugme takip-dugme" data-takip-ac><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg> Takip</button>';
+      return '<button type="button" class="dugme takip-dugme" data-takip-ac><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg> ' + T('Takip') + '</button>';
     }
   };
   document.addEventListener('click', function (e) {
