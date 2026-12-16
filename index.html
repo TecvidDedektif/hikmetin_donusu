@@ -25,21 +25,21 @@
 <nav class="cubuk" id="cubuk" hidden aria-label="Okuma ayarları">
   <div class="kap">
     <div class="anahtarlar">
-      <button type="button" data-anahtar="anlam" aria-pressed="true">Anlam</button>
-      <button type="button" data-anahtar="aciklama" aria-pressed="true">Açıklama</button>
-      <button type="button" data-anahtar="ornek" aria-pressed="true">Örnek</button>
+      <button type="button" data-anahtar="anlam" aria-pressed="true" data-ceviri>Anlam</button>
+      <button type="button" data-anahtar="aciklama" aria-pressed="true" data-ceviri>Açıklama</button>
+      <button type="button" data-anahtar="ornek" aria-pressed="true" data-ceviri>Örnek</button>
     </div>
     <div class="boyutlar">
-      <button type="button" data-boyut="-1" aria-label="Yazıyı küçült">A−</button>
-      <button type="button" data-boyut="1" aria-label="Yazıyı büyüt">A+</button>
+      <button type="button" data-boyut="-1" aria-label="Yazıyı küçült" data-ceviri-aria="Yazıyı küçült">A−</button>
+      <button type="button" data-boyut="1" aria-label="Yazıyı büyüt" data-ceviri-aria="Yazıyı büyüt">A+</button>
     </div>
   </div>
 </nav>
 
 <!-- Sohbet modundan çıkış düğmesi -->
-<button type="button" class="sohbet-cik" id="sohbet-cik" hidden>Sohbet modundan çık</button>
+<button type="button" class="sohbet-cik" id="sohbet-cik" hidden data-ceviri>Sohbet modundan çık</button>
 <!-- Sohbet modunda takip düğmesi (ders düğmeleri gizlenince) -->
-<button type="button" class="takip-sabit" data-takip-ac>Takip</button>
+<button type="button" class="takip-sabit" data-takip-ac data-ceviri>Takip</button>
 
 <noscript><p class="kap">Bu sayfa için JavaScript açık olmalı.</p></noscript>
 
@@ -54,5 +54,6 @@
 <script src="ses/liste.js"></script>
 <script src="dersler/alimler.js"></script>
 <script src="dersler/liste.js"></script>
+<script src="dersler/nl/liste.js"></script>
 </body>
 </html>

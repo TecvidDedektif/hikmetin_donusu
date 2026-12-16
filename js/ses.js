@@ -709,7 +709,7 @@
   function cipGizle() { if (cip && !cip.hidden) cip.hidden = true; cipHedef = null; clearTimeout(cipZamani); }
   function dokunulan(e) {
     var m = location.hash.match(/^#\/([^/]+)(?:\/\d+)?$/), dersId = m && m[1];
-    if (!dersId || !veri[dersId] || !R.dersler[dersId] || !e.target.closest) return null;
+    if (!dersId || !veri[dersId] || !R.dersler[dersId] || R.dersler[dersId].dil === 'nl' || !e.target.closest) return null;
     if (e.target.closest('a, button, input, textarea, select, label, summary, .not, .not-kutu, .pekistir, .bolum-araclar')) return null;
     var sel = window.getSelection && window.getSelection();
     if (sel && !sel.isCollapsed && String(sel).trim()) return null;
@@ -802,7 +802,7 @@
   });
 
   R.ses = {
-    var: function (dersId) { return !!veri[dersId]; },
+    var: function (dersId) { return !!veri[dersId] && !(R.dersler[dersId] && R.dersler[dersId].dil === 'nl'); },
     sure: function (dersId) { return veri[dersId] ? veri[dersId].kipler.tam ? veri[dersId].kipler.tam.sure : 0 : 0; },
     ac: ac,
     duraklat: function () { if (!ses.paused) ses.pause(); },
