@@ -806,5 +806,6 @@
     sure: function (dersId) { return veri[dersId] ? veri[dersId].kipler.tam ? veri[dersId].kipler.tam.sure : 0 : 0; },
     ac: ac,
     duraklat: function () { if (!ses.paused) ses.pause(); },
+    kapat: function () { kapat(); },   // oynatıcıyı kapatır, sarı vurguyu temizler
   };
 })();

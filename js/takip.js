@@ -224,7 +224,8 @@
     sira = i;
   }
   function baslat() {
-    if (R.ses && R.ses.duraklat) R.ses.duraklat();
+    // sesli dinleme açıksa kapanır; iki ayrı sarı vurgu üst üste binmesin
+    if (R.ses && R.ses.kapat) R.ses.kapat(); else if (R.ses && R.ses.duraklat) R.ses.duraklat();
     yenidenTopla();
     if (!kelimeler.length) return;
     if (sira < 0 || sira >= kelimeler.length) sira = ekrandakiIlk();
