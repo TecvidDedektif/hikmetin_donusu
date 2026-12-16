@@ -954,3 +954,11 @@ body.takip-acik .buradan { display:none !important }
 
 /* Takip: basılı tutarken metin seçimi / büyüteç menüsü açılmasın */
 .takip-panel, .takip-panel button { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; touch-action:manipulation }
+
+/* Üst şeritte Takip: ders sayfasında her yerden açılır, açıkken altın yanar */
+.ust-takip { display:flex; flex-direction:column; align-items:center; gap:2px; min-width:46px; padding:5px 5px 4px; border-radius:12px; border:0; background:none; cursor:pointer; color:var(--varak-yazi, #8a6a22); font:650 11.5px/1.1 var(--f-ui); -webkit-tap-highlight-color:transparent }
+.ust-takip svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round }
+.ust-takip:hover { background:var(--zemin) }
+.ust-takip[aria-pressed=true] { background:var(--varak, #c8a04e); color:#1d1606 }
+.ust-takip:focus-visible { outline:2px solid var(--varak, #c8a04e); outline-offset:2px }
+@media (max-width:420px) { .ust-takip { min-width:0; padding:5px 4px 4px; font-size:10.5px } }

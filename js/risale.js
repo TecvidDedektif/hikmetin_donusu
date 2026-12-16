@@ -327,7 +327,7 @@ window.RISALE = {
   // Marka: cilt yeşili üstünde varak yıldız
   var MARKA_SVG = '<svg class="marka-isaret" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/>' +
     '<path d="M16 6.5l2.8 2.8h3.9v3.9l2.8 2.8-2.8 2.8v3.9h-3.9L16 25.5l-2.8-2.8H9.3v-3.9L6.5 16l2.8-2.8V9.3h3.9z"/><circle cx="16" cy="16" r="2.2"/></svg>';
-  function ustCiz(sol) {
+  function ustCiz(sol, takipli) {
     var hash = location.hash;
     function bag(h, ad, yazi) {
       var simdi = hash.indexOf(h) === 0 ? ' aria-current="page"' : '';
@@ -335,6 +335,7 @@ window.RISALE = {
     }
     ust.innerHTML = '<div class="kap">' + sol +
       '<nav class="ust-baglanti" aria-label="Sayfalar">' +
+      (takipli && R.takip ? R.takip.ustDugme() : '') +
       bag('#/ara', 'ara', T('Ara')) + bag('#/lugat', 'lugat', T('Lügat')) + bag('#/tekrar', 'tekrar', T('Tekrar')) + (R.oyun ? bag('#/oyun', 'oyun', T('Oyun')) : '') +
       '<button type="button" class="dil-dugme" id="dil-degis" lang="' + (dil === 'nl' ? 'tr' : 'nl') + '" aria-label="' + (dil === 'nl' ? 'Türkçe' : 'Nederlands') + '" title="' + (dil === 'nl' ? 'Türkçe' : 'Nederlands') + '">' +
       (dil === 'nl' ? 'TR' : 'NL') + '</button></nav></div>';
@@ -519,7 +520,7 @@ window.RISALE = {
   function dersSayfasi(d) {
     document.title = d.baslik + ' · Hikmetin Dönüşü';
     var dEser = eserBul(d);
-    ustCiz(dEser ? '<a class="geri" href="#/eser/' + esc(dEser.id) + '">‹ ' + esc(L(dEser, 'ad')) + '</a>' : '<a class="geri" href="#/">‹ Ana sayfa</a>');
+    ustCiz(dEser ? '<a class="geri" href="#/eser/' + esc(dEser.id) + '">‹ ' + esc(L(dEser, 'ad')) + '</a>' : '<a class="geri" href="#/">‹ Ana sayfa</a>', true);
     cubuk.hidden = false;
     yaz('risale-son', { id: d.id });
 

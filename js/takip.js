@@ -306,6 +306,7 @@
     kur(); hizYaz();
     acik = true; panel.hidden = false;
     document.body.classList.add('takip-acik');
+    ustYaz();
     sira = -1;
     baslat();
   }
@@ -314,11 +315,24 @@
     if (anim) { cancelAnimationFrame(anim); anim = 0; }
     if (panel) panel.hidden = true;
     document.body.classList.remove('takip-acik');
+    ustYaz();
+  }
+  // Üst şeritteki Takip düğmesi: açıkken altın renkli yanar, basınca kapatır
+  function ustYaz() {
+    var b = document.querySelectorAll('.ust-takip');
+    for (var i = 0; i < b.length; i++) {
+      b[i].setAttribute('aria-pressed', acik ? 'true' : 'false');
+      b[i].setAttribute('aria-label', acik ? T('Takibi kapat') : T('Takip'));
+    }
   }
 
   R.takip = {
     ac: ac, kapat: kapat,
     acikMi: function () { return acik; },
+    ustDugme: function () {
+      return '<button type="button" class="ust-takip" data-takip-ac aria-pressed="' + (acik ? 'true' : 'false') + '" aria-label="' + (acik ? T('Takibi kapat') : T('Takip')) + '">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h10M4 17h13"/></svg><span>' + T('Takip') + '</span></button>';
+    },
     dugme: function () {
       return '<button type="button" class="dugme takip-dugme" data-takip-ac><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg> ' + T('Takip') + '</button>';
     }
