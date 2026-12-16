@@ -912,3 +912,22 @@ body.aciklama-gizli .aciklama.giris-ozet { display:block }
 .raf-liste { scrollbar-width:none }
 .raf-liste::-webkit-scrollbar { display:none }
 .alim-bas + .dersler, .eser-bas + .dersler { margin-top:26px }
+
+/* ---------- Takip (kelimeler sırayla sararır) ---------- */
+::highlight(takip) { background-color:var(--okunan-zemin); color:var(--okunan-yazi) }
+p.takip-par { background:var(--okunan-par); box-shadow:0 0 0 6px var(--okunan-par); border-radius:4px; transition:background-color .2s }
+.takip-panel { position:fixed; left:50%; transform:translateX(-50%); bottom:calc(74px + env(safe-area-inset-bottom,0px)); z-index:15;
+  display:flex; align-items:center; gap:6px; padding:6px; border-radius:999px; background:var(--kart); border:1px solid var(--cizgi);
+  box-shadow:0 10px 30px rgba(0,0,0,.18) }
+.takip-panel[hidden] { display:none }
+body.sohbet .takip-panel { bottom:calc(16px + env(safe-area-inset-bottom,0px)) }
+.takip-panel button { display:grid; place-items:center; width:46px; height:46px; border-radius:50%; border:1.5px solid var(--cizgi); background:var(--kart); color:var(--metin); font:600 24px/1 var(--f-ui); cursor:pointer; padding:0 }
+.takip-panel .takip-oynat { background:var(--okunan-zemin); border-color:var(--okunan-zemin); color:var(--okunan-yazi) }
+.takip-panel .takip-kapat { font-size:17px; color:var(--soluk); border-color:transparent }
+.takip-hiz { display:flex; flex-direction:column; align-items:center; min-width:64px; font-family:var(--f-ui); line-height:1.05 }
+.takip-hiz b { font-size:20px; font-variant-numeric:tabular-nums }
+.takip-hiz small { font-size:11px; color:var(--soluk) }
+.takip-sabit { display:none }
+body.sohbet:not(.takip-acik) .takip-sabit { display:block; position:fixed; top:calc(10px + env(safe-area-inset-top,0px)); left:10px; z-index:20; font:600 13px var(--f-ui); background:var(--kart); color:var(--soluk); border:1px solid var(--cizgi); border-radius:999px; padding:8px 14px; cursor:pointer; opacity:.85 }
+body.takip-acik .buradan { display:none !important }
+@media (prefers-reduced-motion: reduce) { p.takip-par { transition:none } }
