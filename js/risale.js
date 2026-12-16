@@ -530,7 +530,7 @@ window.RISALE = {
       ? '<section class="sorular"><h2>Sohbet için sorular</h2><ol>' + d.sorular.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></section>'
       : '';
 
-    var sohbetDugme = '<button type="button" class="dugme" id="sohbet-ac">Sohbet modu</button>';
+    var sohbetDugme = (R.takip ? R.takip.dugme() : '') + '<button type="button" class="dugme" id="sohbet-ac">Sohbet modu</button>';
     var islem = R.pekistir ? R.pekistir.islemSatiri(d, sohbetDugme) : '<div class="ders-islem">' + sohbetDugme + '</div>';
     govde.innerHTML = '<header class="ders-bas"><div class="ders-bant"><small>' + esc(d.kitap) + (d.baski ? '<span>' + esc(d.baski) + '</span>' : '') + '</small><h1>' + esc(d.baslik) + '</h1>' +
       islem + '</div>' +
