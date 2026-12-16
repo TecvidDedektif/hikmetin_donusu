@@ -342,9 +342,12 @@ window.RISALE = {
       dil = dil === 'nl' ? 'tr' : 'nl';
       try { localStorage.setItem('risale-dil', dil); } catch (e) {}
       if (R.takip && R.takip.acikMi()) R.takip.kapat();
-      var y = window.pageYOffset;
+      // derste okunan bölüm dil değişince de ekranda aynı yerde kalsın
+      var y = window.pageYOffset, bl = document.querySelectorAll('#govde .bolum'), bi = -1, ofs = 0;
+      for (var i = 0; i < bl.length; i++) { var r = bl[i].getBoundingClientRect(); if (r.bottom > 90) { bi = i; ofs = r.top; break; } }
       dilUygula(); acikDers = null; yonlendir();
-      window.scrollTo(0, y);
+      var yeni = bi >= 0 ? document.querySelectorAll('#govde .bolum')[bi] : null;
+      window.scrollTo(0, yeni ? yeni.getBoundingClientRect().top + window.pageYOffset - ofs : y);
     });
   }
   function hataKutusu() {
