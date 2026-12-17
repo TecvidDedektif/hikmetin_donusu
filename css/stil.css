@@ -962,3 +962,14 @@ body.takip-acik .buradan { display:none !important }
 .ust-takip[aria-pressed=true] { background:var(--varak, #c8a04e); color:#1d1606 }
 .ust-takip:focus-visible { outline:2px solid var(--varak, #c8a04e); outline-offset:2px }
 @media (max-width:420px) { .ust-takip { min-width:0; padding:5px 4px 4px; font-size:10.5px } }
+
+/* Fon müziği düğmesi: dil düğmesinin yanında küçük yuvarlak; çalarken altın yanar */
+.fon-dugme { flex:none; align-self:center; display:grid; place-items:center; width:34px; height:32px; margin-left:4px; padding:0; border-radius:999px; border:1.5px solid var(--cizgi-2, var(--cizgi)); background:var(--kart); cursor:pointer; color:var(--soluk); -webkit-tap-highlight-color:transparent }
+.fon-dugme svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
+.fon-dugme[aria-pressed=true] { background:var(--varak, #c8a04e); border-color:var(--varak, #c8a04e); color:#1d1606 }
+.fon-dugme[aria-pressed=true] svg { animation:fon-nabiz 2.4s ease-in-out infinite }
+.fon-dugme[data-bekliyor] { border-color:var(--varak, #c8a04e); color:var(--varak-yazi, #8a6a22) }
+.fon-dugme:focus-visible { outline:2px solid var(--varak, #c8a04e); outline-offset:2px }
+@keyframes fon-nabiz { 50% { transform:scale(1.12) } }
+@media (prefers-reduced-motion:reduce) { .fon-dugme[aria-pressed=true] svg { animation:none } }
+@media (max-width:420px) { .fon-dugme { width:30px; margin-left:2px } }

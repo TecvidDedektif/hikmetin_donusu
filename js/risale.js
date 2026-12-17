@@ -59,7 +59,7 @@ window.RISALE = {
     'Anlam': 'Betekenis', 'Örnek': 'Voorbeeld', 'Yazıyı küçült': 'Tekst kleiner', 'Yazıyı büyüt': 'Tekst groter',
     'Bu ders arkadaşlara kilitli, bu telefonda açık.': 'Deze les is op slot voor anderen, op deze telefoon open.', 'Tekrar kilitle': 'Weer op slot',
     'Bu dersin Hollandacası henüz hazır değil; aşağıda Türkçesi var.': 'Deze les is nog niet in het Nederlands vertaald; hieronder staat de Turkse tekst.',
-    'kelime / dk': 'woorden / min', 'Durdur': 'Pauze', 'Devam et': 'Verder', 'Yavaşlat': 'Langzamer', 'Hızlandır': 'Sneller', 'Takibi kapat': 'Meelezen sluiten', 'Baştan başla': 'Opnieuw beginnen',
+    'kelime / dk': 'woorden / min', 'Durdur': 'Pauze', 'Devam et': 'Verder', 'Yavaşlat': 'Langzamer', 'Hızlandır': 'Sneller', 'Takibi kapat': 'Meelezen sluiten', 'Fon müziğini aç': 'Achtergrondmuziek aan', 'Fon müziğini kapat': 'Achtergrondmuziek uit', 'Baştan başla': 'Opnieuw beginnen',
   };
   function T(s) { return dil === 'nl' && SOZLUK[s] || s; }
   function L(o, k) { return dil === 'nl' && o && o.nl && o.nl[k] || (o ? o[k] : ''); }   // âlim/eser alanı
@@ -337,6 +337,7 @@ window.RISALE = {
       '<nav class="ust-baglanti" aria-label="Sayfalar">' +
       (takipli && R.takip ? R.takip.ustDugme() : '') +
       bag('#/ara', 'ara', T('Ara')) + bag('#/lugat', 'lugat', T('Lügat')) + bag('#/tekrar', 'tekrar', T('Tekrar')) + (R.oyun ? bag('#/oyun', 'oyun', T('Oyun')) : '') +
+      (R.fon ? R.fon.dugme() : '') +
       '<button type="button" class="dil-dugme" id="dil-degis" lang="' + (dil === 'nl' ? 'tr' : 'nl') + '" aria-label="' + (dil === 'nl' ? 'Türkçe' : 'Nederlands') + '" title="' + (dil === 'nl' ? 'Türkçe' : 'Nederlands') + '">' +
       (dil === 'nl' ? 'TR' : 'NL') + '</button></nav></div>';
     document.getElementById('dil-degis').addEventListener('click', function () {
