@@ -16,10 +16,6 @@ RISALE.dersEkle({
  "baski": "Arapça aslı: thk. es-Sâyih – Vehbe, Kahire",
  "baslik": "Fethu’r-Rabbânî 1: Takdire İtiraz Etmemek",
  "ozet": "Geylânî’nin Bağdat’taki ilk meclisi: Takdire itiraz dinin ölümüdür. Kafesteki kuş, kader oluğu, dört düşman ve “Derde sabır eliyle, devaya şükür eliyle.”",
- "kilit": {
-  "kod": "qozgl7cstz",
-  "not": "Mecit kardeşin Geylânî hazırlığı. Önce kendisi okuyacak; kıvamına gelince açılacak inşallah."
- },
  "okunus": {
   "يَا غُلَامُ، إِذَا جَاءَكَ الدَّاءُ فَاسْتَقْبِلْهُ بِيَدِ الصَّبْرِ، وَاسْكُنْ حَتَّى يَجِيءَ الدَّوَاءُ، فَإِذَا جَاءَ الدَّوَاءُ فَاسْتَقْبِلْهُ بِيَدِ الشُّكْرِ": "Yâ gulâm, izâ câeke’d-dâu fe’stakbilhu bi-yedi’s-sabr, ve’skun hattâ yecîe’d-devâ’, fe-izâ câe’d-devâu fe’stakbilhu bi-yedi’ş-şükr."
  },
