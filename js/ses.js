@@ -142,9 +142,10 @@
     el.ara.addEventListener('change', function () { git(el.ara.value / 1000 * sureToplam()); surukleme = false; });
 
     ses.addEventListener('timeupdate', guncelle);
-    ses.addEventListener('play', function () { durumYaz(); kareBaslat(); ekranIste(); });
-    ses.addEventListener('pause', function () { durumYaz(); if (!ses.ended) konumKaydet(true); takipGuncelle(); ekranBirak(); });
-    ses.addEventListener('ended', function () { if (id) { kayit.konum[id + ':' + kip] = 0; K.yaz('risale-ses', kayit); } durumYaz(); ekranBirak(); });
+    function fonaHaber(c) { try { document.dispatchEvent(new CustomEvent('risale-ders-sesi', { detail: { caliyor: c } })); } catch (e) {} }
+    ses.addEventListener('play', function () { fonaHaber(true); durumYaz(); kareBaslat(); ekranIste(); });
+    ses.addEventListener('pause', function () { fonaHaber(false); durumYaz(); if (!ses.ended) konumKaydet(true); takipGuncelle(); ekranBirak(); });
+    ses.addEventListener('ended', function () { fonaHaber(false); if (id) { kayit.konum[id + ':' + kip] = 0; K.yaz('risale-ses', kayit); } durumYaz(); ekranBirak(); });
     ses.addEventListener('seeked', function () { takipGuncelle(); });
     document.addEventListener('visibilitychange', function () { if (!document.hidden) { kareBaslat(); ekranIste(); } });
     // Sayfayı kendin kaydırırsan takip, son dokunuştan BEKLE ms sonra kendiliğinden geri döner
