@@ -23,4 +23,5 @@ RISALE.liste([
   'fethur-rabbani-2',
   'siyer-1',
   'siyer-2',
+  'siyer-3',
 ]);
