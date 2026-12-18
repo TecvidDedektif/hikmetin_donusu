@@ -9,6 +9,19 @@
 
 RISALE.alimler = [
   {
+    id: 'peygamberimiz',
+    ad: 'Peygamber Efendimiz',
+    ar: 'مُحَمَّدٌ رَسُولُ اللّٰهِ',
+    lakap: 'Âlemlere Rahmet',
+    omur: '571 – 632',
+    renk: '#7a5418',
+    tanit: 'Allah’ın son peygamberi Hz. Muhammed (s.a.v.). Mekke’deki doğumundan Medine’deki vefatına kadar hayatını, sahih hadis ve ilk siyer kaynaklarından adım adım okuyoruz.',
+    nl: { ad: 'De Profeet', lakap: 'Barmhartigheid voor de werelden', tanit: 'De laatste profeet van Allah, Mohammed (vrede zij met hem). We lezen zijn leven stap voor stap, van zijn geboorte in Mekka tot zijn overlijden in Medina, uit authentieke hadith en de eerste biografieën.' },
+    eserler: [
+      { id: 'efendimizin-hayati', ad: 'Efendimiz’in Hayatı', alt: 'Siyer', grup: 'Siyer – Efendimiz’in Hayatı', tanit: 'Sohbette okuduğumuz sırayla, Kur’ân, sahih hadis ve İbn Hişâm’dan kendi anlatımımız.', nl: { ad: 'Het leven van de Profeet', alt: 'Sira', tanit: 'In de volgorde van onze bijeenkomsten: onze eigen vertelling uit de Koran, authentieke hadith en Ibn Hisham.' } }
+    ]
+  },
+  {
     id: 'bediuzzaman',
     ad: 'Bediüzzaman Said Nursî',
     ar: 'بَدِيعُ الزَّمَانِ',
