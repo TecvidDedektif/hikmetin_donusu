@@ -56,7 +56,7 @@ RISALE.dersEkle({
    "aciklama": [
     "Kureyş Sûresi’ni namazlarda sık okuruz, ama içindeki hikâyeyi pek düşünmeyiz. Sûre Kureyş’e şunu söylüyor: Sizi doyuran, kervanlarınızı güvende tutan Allah’tır. O hâlde putlara değil, bu Evin Rabbine ibadet edin. Bu sûre, nimetin sahibini hatırlatan bir ihtardır.",
     "Hâşim’in sözündeki “Allah’ın misafirleri” ifadesi çok güzeldir. İslâm geldikten sonra da hacılara ve umrecilere “Allah’ın misafirleri” denmeye devam etmiştir.",
-    "Hâşim’in Medine’de evlenmesi, ilerideki bir olayın hazırlığı gibidir. Efendimiz’in babasının annesi, yani babaannesi Medineli oldu. Yıllar sonra Efendimiz hicret ettiğinde Medine’de akrabalarının yanına gidecekti."
+    "Hâşim’in Medine’de evlenmesi, ilerideki bir olayın hazırlığı gibidir. Efendimiz’in dedesi Abdülmuttalib’in annesi, yani babasının babaannesi Medineli oldu. Yıllar sonra Efendimiz hicret ettiğinde Medine’de akrabalarının yanına gidecekti."
    ],
    "ornek": [
     "Bir mahallede ekonomik sıkıntı yaşayan aileler olur. Biri öncülük eder, herkesten gücü kadar toplar, yardım kolileri hazırlar. Hâşim’in “Malım yetseydi sizi zahmete sokmazdım” sözü, öncülük edenin önce kendi cebinden vermesi gerektiğini de hatırlatır.",
