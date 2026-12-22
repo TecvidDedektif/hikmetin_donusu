@@ -6,7 +6,7 @@
    ses_kipleri: ['ozet'] → Risale metnini Mecit okur; Celil sadece açıklamaları, örnekleri ve şekilleri okur.
    gencler: { tr, nl } → sayfadaki "Gençler için" kartı (Türkçe / Felemenkçe); sesli okunmaz.
    parca: true → başlığı görünmeyen, okunmayan devam parçası (bkz. yirmi-altinci-mektup-4-2.js).
-   Hoca sözleri aynen alınmadı; düzeltilip kendi cümlelerimizle yazıldı, hoca adı kaynaklarda.
+   Ders kayıtlarından faydalanıldı; metinde hoca adı ve “hoca diyor ki” geçmez, her şey kendi cümlelerimizle.
    Haşiyeler (şimendifer ve Altıncı Suret haşiyeleri) metne konmadı.
    ============================================================ */
 
@@ -100,8 +100,8 @@ RISALE.dersEkle({
    "giris": true,
    "aciklama": [
     "Bugün Risale-i Nur’un en meşhur risalelerinden birine başlıyoruz: Onuncu Söz, yani Haşir Risalesi. Haşir, öldükten sonra dirilmek ve ahiret demektir.",
-    "Ali Osman Apaydın hoca derse başlarken şunu hatırlatıyor: Kur’an’ın ana konuları tevhid, peygamberlik, haşir ve ibadettir; yani haşir Kur’an’ın neredeyse dörtte biridir. Kur’an bu meseleyi sayfa sayfa tekrar eder. Demek ki insanın buna çok ihtiyacı var.",
-    "Hoca bir de şunu anlatıyor: İbn Sînâ gibi büyük bir filozof, öldükten sonra dirilmeyi akılla ispat edilemez, sadece haber ile kabul edilir saymış. Üstad ise haşri kâinata bakarak, aklı da ikna ederek anlatıyor. Talebelerinin naklettiğine göre Üstad bu risaleyi on bin defa okumuş.",
+    "Kur’an’ın ana konuları tevhid, peygamberlik, haşir ve ibadettir; yani haşir Kur’an’ın neredeyse dörtte biridir. Kur’an bu meseleyi sayfa sayfa tekrar eder. Demek ki insanın buna çok ihtiyacı var.",
+    "İbn Sînâ gibi büyük bir filozof, öldükten sonra dirilmeyi akılla ispat edilemez, sadece haber ile kabul edilir saymış. Üstad ise haşri kâinata bakarak, aklı da ikna ederek anlatıyor. Talebelerinin naklettiğine göre Üstad bu risaleyi on bin defa okumuş.",
     "Ahirete hepimiz inanıyoruz. Ama çoğu zaman inandığımız gibi yaşamıyoruz. Bu risale, taklidî imanı tahkikî imana çevirmek için yazılmış.",
     "Bu hafta önce kısa bir uyarı, sonra bir âyet, sonra iki adamın hikâyesi, sonra da ahireti gösteren on iki suretten ilk altısını okuyacağız."
    ]
@@ -127,7 +127,7 @@ RISALE.dersEkle({
    ],
    "aciklama": [
     "Risale bir âyetle başlıyor: Rûm Sûresi’nin ellinci âyeti. Anlamı şöyle: Allah’ın rahmetinin eserlerine bak; ölümünden sonra yeryüzünü nasıl diriltiyor! Şüphesiz O, ölüleri de diriltecektir. O her şeye gücü yetendir.",
-    "Ali Osman Apaydın hoca anlatıyor: Üstad Barla’dayken bu âyeti tekrar tekrar okurmuş. Bu âyet ona Kur’an’daki bütün haşir âyetlerinin kapısını açmış. Bütün risale aslında bu bir âyetin tefsiri gibi.",
+    "Üstad Barla’dayken bu âyeti tekrar tekrar okurmuş. Bu âyet ona Kur’an’daki bütün haşir âyetlerinin kapısını açmış. Bütün risale aslında bu bir âyetin tefsiri gibi.",
     "Âyetin mantığı çok sade: Kışın toprak ölüdür, ağaçlar kupkuru odun gibidir. Bahar gelince yüz binlerce çeşit bitki, milyarlarca fert yeniden dirilir. Her bahar gözümüzün önünde küçük bir kıyamet ve küçük bir haşir yaşanıyor. Bunu her sene yapan, insanı da diriltmeye elbette kâdirdir.",
     "Üstad da “Gel, beraber bakalım” diyor; ama “sana” demeden önce “nefsimle beraber” diyor. Yani bu dersi önce kendine veriyor."
    ],
@@ -153,8 +153,8 @@ RISALE.dersEkle({
    ],
    "aciklama": [
     "Memleket dünyamızdır; Üstad bunu parantez içinde kendisi söylüyor. Her şey açık, her şey bol, kimse karışmıyor. İşte imtihanın sırrı burada: Sahibi görünmüyor.",
-    "Mustafa Kaplan hoca, Üstad’ın Mukaddime’de söylediğini hatırlatıyor: Bu iki adamın üç hakikati var. Sersem adam nefs-i emmâredir, felsefeye takılıp kalanlardır, inkâr edenlerdir. Emin arkadaş ise kalptir, Kur’an talebeleridir, İslâm ümmetidir.",
-    "Ali Osman Apaydın hoca da şöyle diyor: O sersem adam başkası değil, bizim nefsimiz. Emin arkadaş da Peygamber Efendimiz ve onun yolundan giden âlimlerdir.",
+    "Bu iki adamın üç hakikati var. Sersem adam nefs-i emmâredir, felsefeye takılıp kalanlardır, inkâr edenlerdir. Emin arkadaş ise kalptir, Kur’an talebeleridir, İslâm ümmetidir.",
+    "O sersem adam başkası değil, bizim nefsimiz. Emin arkadaş da Peygamber Efendimiz ve onun yolundan giden âlimlerdir.",
     "Emin arkadaşın ilk sözüne dikkat: “Beni de belâya sokacaksın.” Toplumda biri yanlış yapınca, zarar sadece ona dokunmaz. Bir de şu söz: “Padişahın her yerde telefonu var.” Ahali karışmıyor ama her şey kayda geçiyor."
    ],
    "ornek": [
@@ -192,9 +192,9 @@ RISALE.dersEkle({
     "Sonra arkadaşı ona cevaben: “Bir köy muhtarsız olmaz. Bir iğne ustasız olmaz, sahipsiz olamaz. Bir harf kâtipsiz ((yazıcısız)) olamaz, biliyorsun. Nasıl oluyor ki, nihayet ((son)) derecede muntazam ((düzenli)) şu memleket hâkimsiz olur? Ve bu kadar çok servet—ki, her saatte bir şimendifer ((tren)) gaipten ((görünmeyen bir yerden)) gelir gibi, kıymettar ((değerli)), musannâ ((sanatlı)) mallarla dolu gelir, burada dökülüyor, gidiyor—nasıl sahipsiz olur? Ve her yerde görünen ilânnameler ((duyurular)) ve beyannameler ((bildiriler)) ve her mal üstünde görünen turra ((padişah imzası)) ve sikkeler ((mühürler)), damgalar ve her köşesinde sallanan bayraklar nasıl mâliksiz ((sahipsiz)) olabilir? Sen, anlaşılıyor ki, bir parça firengî ((Avrupa yazısı, maddeci bakış)) okumuşsun. Bu İslâm yazılarını okuyamıyorsun. Hem de bilenden sormuyorsun. İşte, gel, en büyük fermanı ((padişahın emrini)) sana okuyacağım.”"
    ],
    "aciklama": [
-    "Emin arkadaşın cevabı herkesin bildiği bir kurala dayanıyor: Eser varsa ustası, yazı varsa yazanı, iş varsa yapanı vardır. Ali Osman Apaydın hoca şöyle diyor: Bugünkü inkârcılar eseri kabul ediyor ama ustayı kabul etmiyor; yağmuru görüyor ama yağdıranı görmüyor.",
-    "“Her saat gaipten gelen şimendifer” ne? Hoca bunu baharla açıklıyor: Her bahar, nimetlerle dolu bir vagon gibi gelir; meyveler, sebzeler, çiçekler dökülür, sonra gider. Hem de her şey tam mevsiminde, tam ihtiyaç olduğu zaman.",
-    "Bir de “her mal üstündeki damgalar” var. Hocanın güzel bir örneği var: Her insanın parmak izi ayrıdır, yüz milyarlarca insanda iki tane aynısı yok. Fabrikalar ürünlerine nasıl seri numarası vurursa, Yaratıcı da her esere kendine has bir mühür vurmuş.",
+    "Emin arkadaşın cevabı herkesin bildiği bir kurala dayanıyor: Eser varsa ustası, yazı varsa yazanı, iş varsa yapanı vardır. Bugünkü inkârcılar eseri kabul ediyor ama ustayı kabul etmiyor; yağmuru görüyor ama yağdıranı görmüyor.",
+    "“Her saat gaipten gelen şimendifer” ne? Her bahar, nimetlerle dolu bir vagon gibi gelir; meyveler, sebzeler, çiçekler dökülür, sonra gider. Hem de her şey tam mevsiminde, tam ihtiyaç olduğu zaman.",
+    "Bir de “her mal üstündeki damgalar” var. Her insanın parmak izi ayrıdır, yüz milyarlarca insanda iki tane aynısı yok. Fabrikalar ürünlerine nasıl seri numarası vurursa, Yaratıcı da her esere kendine has bir mühür vurmuş.",
     "Son cümleye de dikkat: “Bu yazıları okuyamıyorsun, bilenden de sormuyorsun.” Kâinat bir kitap; ama okumayı bilmeyene sadece karalama görünür."
    ],
    "ornek": [
@@ -222,7 +222,7 @@ RISALE.dersEkle({
    ],
    "aciklama": [
     "Sersem birinci soruda yenildi; padişahı kabul etti. Ama şimdi ikinci savunmaya geçiyor: “Benim küçük faydalanmam ona ne zarar verir? Hem burada ceza da görünmüyor.” Bu bugünün çok yaygın düşüncesi: “Kimseye zararım yok, kime ne?”",
-    "Emin arkadaş üç cevap veriyor. Birincisi: Burası bir manevra meydanı, yani imtihan yeri. Ali Osman Apaydın hocanın misaliyle: Sınavda öğretmen öğrenciye karışmaz; sen yanlış yazarken bile susar. Bu, notun olmadığını değil, sınavın sürdüğünü gösterir.",
+    "Emin arkadaş üç cevap veriyor. Birincisi: Burası bir manevra meydanı, yani imtihan yeri. Sınavda öğretmen öğrenciye karışmaz; sen yanlış yazarken bile susar. Bu, notun olmadığını değil, sınavın sürdüğünü gösterir.",
     "İkincisi: Burası padişahın sanatlarının sergisi. Sergiye gelen, eserleri seyretmeye gelmiştir; tabakları cebine doldurmaya değil.",
     "Üçüncüsü: Burası geçici bir misafirhane. Her gün bir kafile geliyor, bir kafile gidiyor; yani her gün doğanlar ve ölenler var. Daima dolup boşalan bir yer, ebedi kalınacak yer olamaz. Asıl hesap başka bir memlekette görülecek."
    ],
@@ -353,7 +353,7 @@ RISALE.dersEkle({
    ],
    "aciklama": [
     "Beşinci suret şefkatle başlıyor. Her derde düşenin imdadına yetişen, her isteğe cevap veren bir şefkat. Üstad’ın misali çok güzel: Bir çobanın bir koyununun ayağı incinse, padişah merhem ya da veteriner gönderiyor. Yani en küçük ihtiyaç bile unutulmuyor.",
-    "Sonra bir adaya, büyük bir toplantıya gidiyoruz. Ali Osman Apaydın hoca bunu Arap Yarımadası diye açıklıyor. Büyük nişanı taşıyan, en şerefli yâver, Peygamber Efendimizdir. Nişanı peygamberlik mührü ve mucizeleridir. Bütün ahali de onun duasına “Evet, biz de istiyoruz” diyor."
+    "Sonra bir adaya, büyük bir toplantıya gidiyoruz: Arap Yarımadası. Büyük nişanı taşıyan, en şerefli yâver, Peygamber Efendimizdir. Nişanı peygamberlik mührü ve mucizeleridir. Bütün ahali de onun duasına “Evet, biz de istiyoruz” diyor."
    ]
   },
   {
@@ -366,9 +366,9 @@ RISALE.dersEkle({
     "Demek bu meydan-ı imtihanda ((imtihan meydanında)) olanlar başıboş değiller. Saadet sarayları ve zindanlar onları bekliyorlar."
    ],
    "aciklama": [
-    "Bu, Peygamber Efendimizin bütün ümmeti adına yaptığı büyük duadır: “Bize tattırdığın nimetlerin asıllarını göster. Bizi huzuruna al. Bizi yok olmakla azap etme.” Ali Osman Apaydın hocanın dediği gibi, ümmet de bu duaya her namazda, her duada âmin diyor.",
+    "Bu, Peygamber Efendimizin bütün ümmeti adına yaptığı büyük duadır: “Bize tattırdığın nimetlerin asıllarını göster. Bizi huzuruna al. Bizi yok olmakla azap etme.” Ümmet de bu duaya her namazda, her duada âmin diyor.",
     "Sonra Üstad soruyor: Bir koyunun ayağını düşünen şefkatli padişah, en sevgilisinin, bütün halkın âmin dediği duayı reddeder mi? Hele bu dua, hem padişahın rızası, hem merhametinin ve adaletinin gereği, hem de ona hiç ağır değilken?",
-    "Ve son cümle: Beş altı günlük bir sergi için bu kadar masraf eden, bu dünyayı kuran, asıl hazinelerini göstereceği yeri elbette açacak. Hoca bunu şöyle söylüyor: Her bahar bu dünyayı yeniden kuran için, ahireti kurmak daha zor değil."
+    "Ve son cümle: Beş altı günlük bir sergi için bu kadar masraf eden, bu dünyayı kuran, asıl hazinelerini göstereceği yeri elbette açacak. Her bahar bu dünyayı yeniden kuran için, ahireti kurmak daha zor değil."
    ],
    "ornek": [
     "Bir babayı düşünün: Çocuğunun düşüp dizinin kanadığını görse koşar, yarabandı yapıştırır. Aynı çocuk ağlayarak “Baba, beni bırakma” dese, o baba çocuğunu sonsuza dek kapı dışarı eder mi? Küçük ihtiyacı görmezden gelmeyen, büyük ihtiyacı hiç görmezden gelmez."
@@ -386,9 +386,9 @@ RISALE.dersEkle({
     "İşte bu hal, şu vaziyet kat’î ((kesin)) gösteriyor ki, şu misafirhane ve şu meydan ve şu meşherlerin arkasında daimî saraylar, müstemir ((devamlı)) meskenler ((evler)), şu nümunelerin ve suretlerin halis ((saf)) ve yüksek asıllarıyla dolu bağ ve hazineler vardır. Demek burada çabalamak onlar içindir. Şurada çalıştırır, orada ücret verir. Herkesin istidadına ((kabiliyetine)) göre orada bir saadeti var."
    ],
    "aciklama": [
-    "Altıncı suret saltanatın büyüklüğüne bakıyor. Ali Osman Apaydın hoca, Üstad’ın burada bir haşiyede anlattığı güzel bir manzarayı aktarıyor: Baharda dikenli bitkiler, “süngü tak” emri almış bir ordu gibi silahlanır. Bayramda da “resmî elbiselerinizi giyin, nişanlarınızı takın” emri gelmiş gibi, bütün ağaçlar çiçeklerini ve meyvelerini takar. Yeryüzü, muhteşem bir resmigeçit alanına döner.",
+    "Altıncı suret saltanatın büyüklüğüne bakıyor. Baharda dikenli bitkiler, “süngü tak” emri almış bir ordu gibi silahlanır. Bayramda da “resmî elbiselerinizi giyin, nişanlarınızı takın” emri gelmiş gibi, bütün ağaçlar çiçeklerini ve meyvelerini takar. Yeryüzü, muhteşem bir resmigeçit alanına döner.",
     "Böyle büyük bir saltanat, kendisine lâyık, devamlı bir halk ister. Ama bütün halk geçici bir misafirhanede; her gün dolup boşalan bir yerde. İmtihan meydanı her saat değişiyor, sergi her dakika başka bir hâle giriyor. Giden gelmiyor, gelen gidiyor.",
-    "Demek ki bütün bunların arkasında daimî saraylar, asıl hazineler var. Bu suretin son cümlesi bütün dersin özeti gibi: “Burada çalıştırır, orada ücret verir.” Hoca bir de şunu ekliyor: Biz ise çoğu zaman burası için çalışıp burası için kazanıyoruz; kazandığımızı da çoğu zaman yiyemeden gidiyoruz."
+    "Demek ki bütün bunların arkasında daimî saraylar, asıl hazineler var. Bu suretin son cümlesi bütün dersin özeti gibi: “Burada çalıştırır, orada ücret verir.” Biz ise çoğu zaman burası için çalışıp burası için kazanıyoruz; kazandığımızı da çoğu zaman yiyemeden gidiyoruz."
    ],
    "ornek": [
     "Bir şirkette stajyer olduğunuzu düşünün. Staj birkaç hafta sürüyor; masanız her gün değişiyor, kimse kalıcı değil. Ama bu staj, büyük bir işe hazırlık. Akıllı stajyer stajı tatil sanmaz; asıl işe göre çalışır."
@@ -415,7 +415,6 @@ RISALE.dersEkle({
   "“Burada çalıştırır, orada ücret verir.” Bu hafta yaptığın işlerin kaçı “orası” içindi?"
  ],
  "kaynaklar": [
-  "Ali Osman Apaydın, Haşir Risalesi dersi: Mukaddime ve Birinci–Altıncı Suret",
-  "Mustafa Kaplan, Onuncu Söz, Birinci İşaret dersi (Haznedar, 16.09.2023): hikâyedeki iki adamın üç hakikati"
+  "Risale-i Nur ders kayıtlarından istifade edildi; anlatım ve örnekler kendi cümlelerimizledir."
  ]
 });

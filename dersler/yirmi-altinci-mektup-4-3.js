@@ -146,7 +146,7 @@ RISALE.dersEkle({
    ],
    "aciklama": [
     "Üstad diyor ki bu sorunun uzun cevabı başka Sözlerde var; burada kısaca sırrını söyleyeceğim.",
-    "Abdullah Akbaş Hoca derste güzel bir noktaya dikkat çeker: Kur’an insanı okur. İnsanda ne varsa Kur’an’da onun bir örneği vardır. Bir yanda Firavun, öbür yanda Hazreti Mûsâ; ikisi de insan. Aynı hamurdan biri en aşağıya, biri en yükseğe gitmiş. Cevabın anahtarı burada saklı."
+    "Burada güzel bir noktaya dikkat edelim: Kur’an insanı okur. İnsanda ne varsa Kur’an’da onun bir örneği vardır. Bir yanda Firavun, öbür yanda Hazreti Mûsâ; ikisi de insan. Aynı hamurdan biri en aşağıya, biri en yükseğe gitmiş. Cevabın anahtarı burada saklı."
    ]
   },
   {
@@ -157,7 +157,7 @@ RISALE.dersEkle({
    ],
    "aciklama": [
     "Allah’ın sanatında bir kural var: tek bir şeyden çok şey yapmak. Bir avuç topraktan sayısız çiçek ve meyve, bir damla sudan göz, kulak, kemik yaratıyor.",
-    "Akbaş Hoca’nın örneğiyle: Bir tabak kuru fasulye yiyoruz. Vücudumuza girince o fasulye gözde göz, kanda kan, kemikte kemik, ette et oluyor. Bir başka hocamız da ağacı hatırlatır: kökü, dalı, yaprağı, çiçeği, meyvesi, kabuğu, çekirdeği. Bir biyolog bir ağacı anlatmaya kalksa bir değil, yüzlerce kitap yazar. İşte “bir sahifede bin kitap” budur."
+    "Bir örnekle düşünelim: Bir tabak kuru fasulye yiyoruz. Vücudumuza girince o fasulye gözde göz, kanda kan, kemikte kemik, ette et oluyor. Bir ağacı da düşünelim: kökü, dalı, yaprağı, çiçeği, meyvesi, kabuğu, çekirdeği. Bir biyolog bir ağacı anlatmaya kalksa bir değil, yüzlerce kitap yazar. İşte “bir sahifede bin kitap” budur."
    ],
    "ornek": [
     "Bahçenizin bir köşesini düşünün. Bir sıraya domates, bir sıraya çilek, bir sıraya biber, kenara da bir gül diktiniz. Hepsi aynı topraktan besleniyor, aynı hortumdan su içiyor, aynı güneşe bakıyor. Yaz gelince domates kıpkırmızı ve ekşimsi, çilek kokulu ve tatlı, biber yeşil ve acı oluyor; gül ise yenmiyor ama kokusuyla bütün bahçeyi dolduruyor. Toprağın içinde ne kırmızı boya var, ne şeker deposu, ne bir koku şişesi. Bir avuç toprak, Allah’ın elinde yüz ayrı esere dönüşüyor.",
@@ -172,7 +172,7 @@ RISALE.dersEkle({
    ],
    "aciklama": [
     "Allah bir sahifeye bin kitap yazdığı gibi, insanı da birçok türün yerine geçen bir “câmi tür” olarak yaratmış. Her hayvan türü bir işi iyi yapar; insanda hepsinin bir numunesi var.",
-    "Bir hocamız derste şöyle anlatır: Köpek bizden çok iyi koku alır, bazı kuşlar kilometrelerce uzaktan avını görür, bukalemun girdiği yerin rengine bürünür. İnsan ilk bakışta bunların hiçbirini yapamaz. Ama aklıyla öyle aletler yapar ki köpekten hassas koklar, kuştan uzağı görür. Akbaş Hoca da insanın içindeki huylara dikkat çeker: aslanın cesareti, tilkinin kurnazlığı, karıncanın çalışkanlığı; hepsi insanda var."
+    "Şöyle düşünelim: Köpek bizden çok iyi koku alır, bazı kuşlar kilometrelerce uzaktan avını görür, bukalemun girdiği yerin rengine bürünür. İnsan ilk bakışta bunların hiçbirini yapamaz. Ama aklıyla öyle aletler yapar ki köpekten hassas koklar, kuştan uzağı görür. İnsanın içindeki huylara da bakalım: aslanın cesareti, tilkinin kurnazlığı, karıncanın çalışkanlığı; hepsi insanda var."
    ],
    "ornek": [
     "Bir dede torununu hayvanat bahçesine götürüyor. Torun aslanın önünde duruyor: “Dede, ne kadar cesur!” Tilkiyi görünce gülüyor: “Bu çok kurnaz.” Karınca yuvasının başında eğiliyor: “Bunlar hiç durmuyor.” Kartalı görünce: “Ne kadar uzağı görüyor!” Akşam eve dönerken dede torununa diyor ki: “Bugün gördüğün hayvanların hepsinden senin içinde bir parça var. Haksızlık görünce aslan gibi kükrersin, oyunda tilki gibi hile düşünürsün, sınav haftası karınca gibi çalışırsın. Allah onlara birer özellik vermiş, sana hepsini birden.” Torun biraz düşünüp soruyor: “Peki ben hangisi olacağım?” Dede gülümsüyor: “İşte asıl mesele o.”"
@@ -214,7 +214,7 @@ RISALE.dersEkle({
    ],
    "aciklama": [
     "Hayvana ne lazımsa o verilmiş; fazlası yok. Duyguları da güçleri de yaratılıştan bir çerçevenin içinde.",
-    "Bir hocamızın örneği: Bir papağana on kelime, yirmi kelime ezberletirsiniz; ama kendi başına düzgün bir cümle kuramaz. Bir kediye ne kadar uğraşsanız yeni bir yemek yapmayı öğretemezsiniz. İnsanın güçlerine ve duygularına ise böyle bir sınır konmamış; serbest bırakılmış."
+    "Bir örnek: Bir papağana on kelime, yirmi kelime ezberletirsiniz; ama kendi başına düzgün bir cümle kuramaz. Bir kediye ne kadar uğraşsanız yeni bir yemek yapmayı öğretemezsiniz. İnsanın güçlerine ve duygularına ise böyle bir sınır konmamış; serbest bırakılmış."
    ],
    "ornek": [
     "Köyde dedemin ineğini düşünüyorum. Sabah önüne bir kucak ot konur; yer, doyar, gölgeye çekilip geviş getirir. Yanından bir çuval altın geçse dönüp bakmaz. Komşunun ineğinin daha çok otu var diye geceleri uykusu kaçmaz; gelecek yıl için ahırına ot biriktirme planı yapmaz. Doyduğu anda dünyası tamamdır. İnsana ise bir kucak değil, bir ambar dolusu verseniz, gözü yine öbür ambardadır. Hayvanın isteği ihtiyacı kadardır; insanın isteğinin ise ucu bucağı yok."
@@ -227,9 +227,9 @@ RISALE.dersEkle({
     "Halbuki insanın her kuvâsı, hadsiz ((~sınırsız)) bir mesafede cevelân eder ((~dolaşır)) gibi, gayr-ı mütenâhî ((sonsuz)) cânibine ((~tarafına)) gider. Çünkü insan, Hâlık-ı Kâinatın ((kâinatın Yaratıcısının)) esmâsının ((~isimlerinin)) nihayetsiz tecellîlerine ((sonsuz görünüşlerine)) bir âyine ((~ayna)) olduğu için, kuvâlarına nihayetsiz bir istidat ((~kabiliyet)) verilmiş."
    ],
    "aciklama": [
-    "Neden insanın güçlerine sınır konmamış? Çünkü insan, Allah’ın sonsuz isimlerini gösteren bir ayna olsun diye yaratılmış. Sonsuz isimleri gösterecek aynanın da önü açık olmalı. Akbaş Hoca’nın benzetmesiyle: Güneş bir çiğ tanesinde de görünür ama küçücük; denizde ise bütün haşmetiyle görünür. İnsanın kalbi o deniz gibidir.",
-    "Bir hocamız burada ince bir noktaya dikkat çeker: İnsan sonsuz değildir, sınırlı bir mahluktur. Ama kabiliyetinin önüne “buraya kadar” diye bir çizgi çekilmemiş; ne kadar çalışırsa o kadar ilerler, sonuna da hiçbir zaman varamaz.",
-    "Akbaş Hoca bir şey daha hatırlatır: Allah bize bu duyguları, kendi isimlerini anlayalım diye vermiş. Şefkat duyan, Rahîm ismini daha iyi anlar; kırılan, kırgınlığın ne demek olduğunu bilir. Duygularımız Allah’ı anlamak için birer penceredir."
+    "Neden insanın güçlerine sınır konmamış? Çünkü insan, Allah’ın sonsuz isimlerini gösteren bir ayna olsun diye yaratılmış. Sonsuz isimleri gösterecek aynanın da önü açık olmalı. Bir benzetmeyle: Güneş bir çiğ tanesinde de görünür ama küçücük; denizde ise bütün haşmetiyle görünür. İnsanın kalbi o deniz gibidir.",
+    "Burada ince bir nokta var: İnsan sonsuz değildir, sınırlı bir mahluktur. Ama kabiliyetinin önüne “buraya kadar” diye bir çizgi çekilmemiş; ne kadar çalışırsa o kadar ilerler, sonuna da hiçbir zaman varamaz.",
+    "Bir şeyi daha hatırlayalım: Allah bize bu duyguları, kendi isimlerini anlayalım diye vermiş. Şefkat duyan, Rahîm ismini daha iyi anlar; kırılan, kırgınlığın ne demek olduğunu bilir. Duygularımız Allah’ı anlamak için birer penceredir."
    ],
    "ornek": [
     "Hollanda’da büyüyen bir çocuğu düşünün. Evde annesiyle Türkçe konuşur, okulda arkadaşlarıyla Hollandaca, hafta sonu camide Kur’an’ı Arapça okur, telefonda İngilizce oyun oynar. Büyüyünce isterse Almanca, Fransızca da öğrenir. Hiçbir serçe bülbülün dilini öğrenmez; hiçbir kedi “bugün de köpekçe konuşayım” demez. Bir insan ise dünyadaki bütün dilleri öğrenebilecek bir kabiliyetle doğar; yalnız ömrü yetmez. İşte “kuvâlarına nihayetsiz bir istidat verilmiş” budur.",
@@ -264,7 +264,7 @@ RISALE.dersEkle({
    "aciklama": [
     "Sınırsız kabiliyetin karanlık bir yüzü var. “Hel min mezîd”, yani “Daha yok mu?” sözü Kur’an’da cehennemin ağzından geçer: O gün cehenneme “Doldun mu?” deriz; o da “Daha yok mu?” der. Hırsına yenilen insan da böyledir; dünyayı verseniz doymaz. (Kaynak: Kâf 30)",
     "Peygamberimiz buyurur: “Âdemoğlunun iki vadi dolusu malı olsa, üçüncüsünü ister. Âdemoğlunun içini ancak toprak doldurur.” (Kaynak: Buhârî, Müslim)",
-    "Bir hocamız burada güzel bir uyarı yapar: İstemek kendi başına kötü değildir; insan istemek için yaratılmış. Asıl soru, neyi istediğimizdir: başkasının zararına, kendimizi büyütmek için mi, yoksa Rabbimizi daha çok tanımak için mi?"
+    "Burada güzel bir uyarı var: İstemek kendi başına kötü değildir; insan istemek için yaratılmış. Asıl soru, neyi istediğimizdir: başkasının zararına, kendimizi büyütmek için mi, yoksa Rabbimizi daha çok tanımak için mi?"
    ],
    "ornek": [
     "Mahalleden bir tanıdık düşünün. Gençken “Bir arabam olsa başka bir şey istemem” derdi. Arabasını aldı; üç ay sevindi. Sonra komşusu daha yenisini aldı, onunki eski göründü, değiştirdi. Ardından ev geldi: “Kendi evimiz olsa rahatlarız.” Ev alındı; bu sefer bahçelisi istendi, sonra yazlık, sonra kiraya vermek için ikinci bir ev. Her basamakta “Bu son, bundan sonra rahatlayacağım” dedi, ama rahat bir türlü gelmedi. Bir gün hastanede yatarken başucundaki oğluna şöyle dedi: “Oğlum, hep bir sonrakinin peşinden koştum; elimdekinin tadına hiç varamadım.”"
@@ -277,8 +277,8 @@ RISALE.dersEkle({
     "Hem, hodgâmlığıyla ((bencilliğiyle)), kendi menfaatine binler adamın zararını kabul eder."
    ],
    "aciklama": [
-    "Bencillik, kendi küçük kârı için başkalarının büyük zararını göze almaktır. Akbaş Hoca bunu şöyle anlatır: Bazı insanların hâli, “memleket yansın, yeter ki ben haklı çıkayım” hâlidir.",
-    "Bir hocamız da hırsın sınırsızlığını şöyle anlatır: Bir şirket büyüdükçe öbür şirketleri de yutmak ister; gece gündüz toplantı, hesap, plan. Bir türlü “yeter” denmez."
+    "Bencillik, kendi küçük kârı için başkalarının büyük zararını göze almaktır. Bazı insanların hâli, “memleket yansın, yeter ki ben haklı çıkayım” hâlidir.",
+    "Hırsın sınırsızlığını bir örnekle düşünelim: Bir şirket büyüdükçe öbür şirketleri de yutmak ister; gece gündüz toplantı, hesap, plan. Bir türlü “yeter” denmez."
    ],
    "ornek": [
     "Bir köy düşünün; herkes aynı dereden su içiyor, bahçesini aynı dereyle suluyor. Derenin yukarısında bir adam büyük bir tavuk çiftliği kuruyor. Atıkları uzağa götürmek ona masraflı geliyor; geceleri gizlice dereye boşaltıyor. Kendi kasasına ayda birkaç yüz lira kalıyor. Aşağıda ise çocuklar hastalanıyor, balıklar ölüyor, bahçeler kuruyor. Köylüler toplanıp konuşmaya gidince adam omuz silkiyor: “Benim işim de ekmek parası.” Birkaç yüz liralık bir kâr için bütün bir köyün zararına razı olmak; Üstad’ın “binler adamın zararını kabul eder” dediği tam budur."
@@ -293,7 +293,7 @@ RISALE.dersEkle({
    "aciklama": [
     "İnsan kötülükte nereye kadar gidebilir? Nemrut’a kadar: “Ben de diriltir, öldürürüm” diyecek kadar. Firavun’a kadar: “Ben sizin en yüce rabbinizim” diyecek kadar. Hiçbir kurt bu kadar zalim olamaz; çünkü kurdun kötülüğünün bir sınırı var. (Kaynak: Bakara 258; Nâziât 24)",
     "Kelimeye dikkat edelim: “Zâlim” zulmeden demektir; “zalûm” ise çok, durmadan zulmeden. Âyet bu kalıpla insanın kötülükteki sınırsızlığına işaret ediyor.",
-    "Mustafa Karaman Hoca bu meselenin dersinde şunu hatırlatır: İnsan bu kadar şerefli yaratıldığı hâlde zulme düşebiliyor; ama Allah zulmün sonsuza kadar sürmesine izin vermez. Peygamberimiz buyurur: “Allah zalime mühlet verir; ama onu yakaladığında da bırakmaz.” (Kaynak: Buhârî, Müslim)"
+    "Şunu da hatırlayalım: İnsan bu kadar şerefli yaratıldığı hâlde zulme düşebiliyor; ama Allah zulmün sonsuza kadar sürmesine izin vermez. Peygamberimiz buyurur: “Allah zalime mühlet verir; ama onu yakaladığında da bırakmaz.” (Kaynak: Buhârî, Müslim)"
    ],
    "ornek": [
     "Mahallede bir çocuk düşünün. İlk gün bakkaldan bir sakız aşırıyor; kimse görmüyor ama kalbi küt küt atıyor. Bir hafta sonra bir çikolata alıyor; bu sefer kalbi o kadar atmıyor. Bir ay sonra arkadaşının cebinden para alıyor, yakalanınca yalan söylüyor; yalan da tutuyor. Yıllar geçiyor; artık insanları dolandırıyor, “herkes yapıyor” diyerek vicdanını susturuyor. İlk sakızda titreyen kalp, büyük haksızlıklarda bile kıpırdamıyor. Kötülükte de bir merdiven var ve basamaklarının sonu yok; insan durmazsa Firavun’a kadar iner."
@@ -307,7 +307,7 @@ RISALE.dersEkle({
    ],
    "aciklama": [
     "Aynı sınırsızlık iyilik tarafında da var. İnsan güzel ahlâkta durmadan ilerler; peygamberlerin ve sıddıkların yoluna kadar yükselir. Hazreti Ebûbekir bir sefer için malının hepsini getirdi. Peygamberimiz “Ailene ne bıraktın?” diye sorunca “Onlara Allah’ı ve Resûlünü bıraktım” dedi. (Kaynak: Tirmizî, Ebû Dâvûd)",
-    "Demek “zalûm” kelimesi insanı aşağılamak için değil; insana ne kadar büyük bir kapı açıldığını ve ne kadar dikkatli olması gerektiğini göstermek için. Bir hocamızın dediği gibi, cennetin de cehennemin de sonsuzluğu buradan anlaşılır: insanın kabiliyeti iki yöne de açıktır."
+    "Demek “zalûm” kelimesi insanı aşağılamak için değil; insana ne kadar büyük bir kapı açıldığını ve ne kadar dikkatli olması gerektiğini göstermek için. Cennetin de cehennemin de sonsuzluğu buradan anlaşılır: insanın kabiliyeti iki yöne de açıktır."
    ],
    "ornek": [
     "Mahallemizde bir teyze vardı. Kocası erken vefat etmiş, az bir maaşla yaşıyordu. Ama hangi evde bir cenaze olsa, ilk tencere çorba onun kapısından gelirdi. Hasta komşunun çocuğunu okula o götürür, mahalleye yeni taşınan aileye ilk misafirliğe o giderdi. Biri “Teyze, biraz da kendine bak” deyince gülerdi: “Daha ne yaptım ki evladım, hiçbir şey yapmadım.” Yaptıkça daha çok yapmak, verdikçe “az verdim” diye utanmak; hırsın iyilik tarafındaki hâli budur. Aynı doymazlık, güzel ahlâkta insanı sıddıkların yoluna kadar çıkarır."
@@ -346,7 +346,7 @@ RISALE.dersEkle({
    ],
    "aciklama": [
     "“Cehûl”, yani “çok cahil” kelimesinin bir manası da şudur: İnsan hayata dair her şeye karşı cahil doğar ve her şeyi öğrenmek zorundadır. Hadsiz şeye muhtaç olduğu için hadsiz şey öğrenmesi gerekir.",
-    "Akbaş Hoca şöyle der: Yirmi beş, otuz yaşına gelip hâlâ hangi işi yapacağını bilmeyen insanlar var. Ama en büyük cehalet, insanın kendisini yaratan Rabbini tanımamasıdır.",
+    "Yirmi beş, otuz yaşına gelip hâlâ hangi işi yapacağını bilmeyen insanlar var. Ama en büyük cehalet, insanın kendisini yaratan Rabbini tanımamasıdır.",
     "Bu cehalet bir ayıp değil, bir kapıdır. Kur’an anlatır: Allah Âdem’e bütün isimleri öğretti. İnsan cahil doğar, ama öğretilmeye en açık varlıktır. (Kaynak: Bakara 31)"
    ],
    "ornek": [
@@ -360,7 +360,7 @@ RISALE.dersEkle({
     "Hayvan ise, dünyaya geldiği vakit hem az şeylere muhtaç, hem muhtaç olduğu şeyleri bir iki ayda, belki bir iki günde, bazan bir iki saatte bütün şerâit-i hayatını ((hayat şartlarını)) öğrenir. Güya ((~sanki)) bir başka âlemde tekemmül etmiş ((~olgunlaşmış)), öyle gelmiş."
    ],
    "aciklama": [
-    "Hayvan hem az şeye muhtaçtır, hem de onu çabucak öğrenir; sanki başka bir yerde olgunlaşıp gelmiş gibidir. Akbaş Hoca’nın örnekleri: Ördek yavrusu yumurtadan çıkar çıkmaz yüzer; arı ilk uçuşunda çiçeği bulur.",
+    "Hayvan hem az şeye muhtaçtır, hem de onu çabucak öğrenir; sanki başka bir yerde olgunlaşıp gelmiş gibidir. Birkaç örnek: Ördek yavrusu yumurtadan çıkar çıkmaz yüzer; arı ilk uçuşunda çiçeği bulur.",
     "Kimse öğretmeden bilmeleri, onlara bir Öğreten olduğunu gösterir. Onlara bu bilgiyi doğarken veren, Allah’tır."
    ],
    "ornek": [
@@ -399,7 +399,7 @@ RISALE.dersEkle({
    ],
    "aciklama": [
     "Bu acizlik insanı küçültmek için değil. Öğrenmeye muhtaç olmak, Öğreten’e muhtaç olmaktır. Meleklerin sözüyle: “Sen bize ne öğrettinse ondan başka bilgimiz yok.” Bizim duamız da şudur: “Rabbim, ilmimi artır.” (Kaynak: Bakara 32; Tâhâ 114)",
-    "Bir hocamız şuna dikkat çeker: Yeni bir şey öğrendiğimizde içimizde bir sevinç olur. Allah öğrenmenin içine bir lezzet koymuş. Hayvan bilerek doğduğu için bu lezzeti tatmaz; insan cahil doğduğu için her gün yeni bir şey öğrenmenin sevincini yaşar."
+    "Şuna dikkat edelim: Yeni bir şey öğrendiğimizde içimizde bir sevinç olur. Allah öğrenmenin içine bir lezzet koymuş. Hayvan bilerek doğduğu için bu lezzeti tatmaz; insan cahil doğduğu için her gün yeni bir şey öğrenmenin sevincini yaşar."
    ],
    "ornek": [
     "Bir evde bebeğin ilk adımını düşünün. Aylarca sürünmüş, sonra koltuğa tutunup kalkmış, defalarca popo üstü düşmüş. Bir akşam babası karşısına çömelip ellerini açıyor: “Gel aslanım, gel!” Bebek titreye titreye üç adım atıyor ve babasının kucağına düşüyor; bütün ev alkışlıyor, anne gözyaşlarını siliyor. Buzağı bunu doğduğu saatte yapar, kimse alkışlamaz. İnsanın acizliği, onu tutan sevgi dolu ellerin değerini gösteriyor. Biz de Rabbimize karşı o bebek gibiyiz: attığımız her adım, öğrendiğimiz her şey O’nun öğretmesiyle."
@@ -563,8 +563,7 @@ RISALE.dersEkle({
   "İmanımızı tazelemek için gün içinde hangi anları kendimize hatırlatıcı yapabiliriz?"
  ],
  "kaynaklar": [
-  "Abdullah Akbaş Hoca: Mektubat, 26. Mektup, 4. Mebhas, 3. Mesele",
-  "Mustafa Karaman Hoca: Mektubat, 26. Mektup, 4. Mebhas, 3. Mesele: İnsanın mükerremiyeti ve zulmü",
+  "Risale-i Nur ders kayıtlarından istifade edildi; anlatım ve örnekler kendi cümlelerimizledir.",
   "26. Mektup, 18. Ders, 4. Mebhas: grup dersi kaydı, 30.03.2014"
  ]
 });
