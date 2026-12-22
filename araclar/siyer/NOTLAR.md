@@ -18,11 +18,12 @@ Yeni sohbette kaldığımız yerden devam etmek için.
 - siyer-2: Mekke'nin Dedeleri ve Zemzem – hazır
 - siyer-3: Abdullah ve Adak (adak, kur'a, yüz deve, Âmine ile evlilik, vefat) – hazır; üretim: `python3 araclar/siyer/yap_dersler.py KOD siyer-3`
 
+- siyer-4: Fil Vakası – hazır (İbn Hişâm 1/43-57; Kasvâ hadisi Buhârî)
+- siyer-5: Doğum – hazır (Pazartesi: Müslim; isimler: Buhârî/Müslim; Süveybe, Ümmü Eymen)
+- siyer-6: Halîme ve Benî Sa'd, şakk-ı sadr – hazır (Müslim; İbn Hişâm 1/160-166)
+
 ## Sıradaki dersler
-4. Fil Vakası (Fîl sûresi)
-5. Doğum
-6. Halîme ve Benî Sa'd yurdu, şakk-ı sadr (sahih: Müslim)
-7. Âmine annemizin vefatı
+7. Âmine annemizin vefatı (İbn Hişâm 1/167; Ebvâ; kabir ziyareti hadisi Müslim)
 8. Abdülmuttalib ve Ebû Tâlib'in yanında
 
 ## Transkript 2'den kullanılacak fikirler (kendi cümlemizle)
