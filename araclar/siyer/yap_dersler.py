@@ -302,6 +302,314 @@ D3 = {
  "kilit": {"kod": None, "not": KILIT_NOT}
 }
 
+# ------------------------------------------------------------------
+D4 = {
+ "id": "siyer-4",
+ "grup": GRUP,
+ "kitap": KITAP,
+ "baslik": "Efendimiz’in Hayatı 4: Fil Vakası",
+ "ozet": "Yemen’den gelen koca bir ordu, önünde bir fil, hedefi Kâbe. Abdülmuttalib’in “Ben develerin sahibiyim; evin de bir sahibi var” sözü, çöken fil, ebâbîl kuşları ve Fîl sûresi. Bu olayın yaşandığı yıl, Efendimiz’in doğduğu yıldır.",
+ "okunus": {
+  "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ": "Elem tera keyfe fe‘ale rabbüke bi-ashâbi’l-fîl.",
+  "أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ": "Elem yec‘al keydehum fî tadlîl.",
+  "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ": "Ve ersele aleyhim tayran ebâbîl.",
+  "تَرْمِيهِمْ بِحِجَارَةٍ مِنْ سِجِّيلٍ": "Termîhim bi-hicâratin min siccîl.",
+  "فَجَعَلَهُمْ كَعَصْفٍ مَأْكُولٍ": "Fe-ce‘alehum ke-asfin me’kûl."
+ },
+ "bolumler": [
+  {"baslik": "Bu derste ne var?", "giris": True, "aciklama": [
+    "Geçen ders Abdullah’ın vefatıyla bitmişti: Âmine hamileydi ve Efendimiz doğmadan yetim kalmıştı. Bu derste, Efendimiz’in doğumundan kısa bir süre önce Mekke’nin yaşadığı büyük olayı okuyoruz: Fil Vakası.",
+    "Yemen’de Habeş Krallığı adına hüküm süren Ebrehe, Arapları Kâbe’den çevirmek için büyük bir kilise yaptırır. Bu olmayınca Kâbe’yi yıkmaya karar verir ve önünde bir fil, koca bir orduyla Mekke’ye yürür.",
+    "Bu olayın bir kısmını Kur’ân bize Fîl sûresinde anlatır; o kısım kesindir. Ayrıntıları ise İbn İshâk’tan, yani siyer rivayetinden okuyacağız. Bir de önemli bir not: Araplar o yılı bir daha unutmadılar ve ona “Fil Yılı” dediler. Efendimiz işte bu yıl dünyaya geldi."
+  ]},
+  {"baslik": "Ebrehe’nin kilisesi", "metin": [
+    "Ebrehe, Yemen’in başşehri San‘a’da, kendi zamanında yeryüzünde benzeri görülmemiş bir kilise yaptırdı. Arapların ona verdiği ad “Kulleys”ti. Sonra Habeş kralı Necâşî’ye şöyle yazdı: “Ey kral! Senin için senden önceki hiçbir kral için yapılmamış bir kilise yaptım. Arapların haccını buraya çevirmeden de durmayacağım.” (İbn Hişâm, siyer rivayeti)",
+    "Ebrehe’nin bu mektubu Araplar arasında duyuldu. Kinâne kabilesinden, hac aylarının takvimini düzenleyen ailelerden bir adam buna çok öfkelendi. Yola çıktı, kiliseye geldi ve içini kirletip kendi yurduna döndü. Böylece “Bu kilise hacca layık değil” demek istemişti. (İbn Hişâm, siyer rivayeti)",
+    "Ebrehe’ye haber verdiler: “Bunu, Arapların haccettiği Mekke’deki evin ehlinden biri yaptı. ‘Arapların haccını buraya çevireceğim’ sözünü duyunca öfkelendi.” Ebrehe de öfkelendi ve o evi yıkmak için Mekke’ye yürüyeceğine yemin etti. Habeşlilere hazırlanmalarını emretti. Ordunun önüne de bir fil koydu. (İbn Hişâm, siyer rivayeti)"
+  ], "aciklama": [
+    "Hikâyenin başlangıcında bir yarış var: Kâbe ile yapılmış bir kilise. Ebrehe şöyle düşünüyor: “Daha büyük, daha gösterişli bir bina yaparsam insanlar buraya gelir.” Ama insanların kalbini Kâbe’ye çeken şey, Kâbe’nin taşı ya da süsü değildi. Kâbe, İbrâhim aleyhisselâmın duasıyla yükselmiş, Allah’ın evi olarak bilinen bir yerdi.",
+    "Bu, bugün de karşımıza çıkan bir yanlıştır: Bütün işi binada, görüntüde, büyüklükte sanmak. Bina inşaattır, ama asıl mesele gönülleri ihya etmektir. Altı yüzyıllık bir camiyi ziyarete hâlâ akın akın insan gitmesi, mermerinden değil, içinde kılınan namazdan ve okunan Kur’ân’dandır.",
+    "Kinâneli adamın yaptığı çirkin bir şeydi; ama Ebrehe’nin cevabı çok daha büyük bir haddi aşmaktı: Bir kişinin yaptığı yüzünden Allah’ın evini yıkmaya kalkmak."
+  ], "ornek": [
+    "Bir mahallede eski, sade bir cami var. Biri hemen yanına mermer döşeli, avizeli, çok daha büyük bir cami yaptırıyor ve “Cemaat buraya gelsin” diyor. Ama cemaat yine eski camiye gidiyor; çünkü orada yıllardır kendilerini tanıyan, onlarla ağlayıp gülen bir imam var. Gönül binaya değil, ruha bağlanır.",
+    "Bugün de bazı şirketler “En büyük reklamı biz yaparsak herkes bizden alır” diye düşünür. Ama müşteriyi tutan şey reklam değil, güvendir. Ebrehe, güveni ve kutsiyeti parayla, taşla satın alabileceğini sandı."
+  ]},
+  {"baslik": "“Ben develerin sahibiyim”", "metin": [
+    "Ebrehe yola çıkınca Araplar bunu çok büyük bir mesele saydılar. Yolda karşısına çıkıp savaşanlar oldu; ama Ebrehe hepsini yendi. Tâif’e varınca oranın halkı “Bizim evimiz senin aradığın ev değil” dediler ve ona Mekke’nin yolunu gösterecek birini verdiler. Ebrehe, Mekke’nin yakınındaki Muğammes denen yere kadar geldi. (İbn Hişâm, siyer rivayeti)",
+    "Ebrehe’nin öncü birlikleri Mekke’nin çevresindeki hayvanları topladı. Bunların arasında, o gün Kureyş’in büyüğü ve efendisi olan Abdülmuttalib’in iki yüz devesi de vardı. Kureyş önce savaşmayı düşündü; sonra buna güçlerinin yetmeyeceğini anlayıp vazgeçti. (İbn Hişâm, siyer rivayeti)",
+    "Ebrehe bir elçi gönderip şöyle dedi: “Ben sizinle savaşmaya gelmedim; sadece bu evi yıkmaya geldim. Önüme çıkmazsanız kanınıza ihtiyacım yok.” Abdülmuttalib şöyle cevap verdi: “Vallahi biz onunla savaşmak istemiyoruz, buna gücümüz de yok. Bu, Allah’ın saygıdeğer evidir, dostu İbrâhim’in evidir. Allah onu korursa kendi evini ve harem bölgesini korumuş olur.” (İbn Hişâm, siyer rivayeti)",
+    "Sonra Abdülmuttalib, Ebrehe’nin huzuruna çıktı. Ebrehe onu görünce heybetinden etkilendi; tahtından inip onu yanına, halısının üzerine oturttu. “İhtiyacın nedir?” diye sordu. Abdülmuttalib, “Kralın, benden aldığı iki yüz deveyi geri vermesi” dedi.",
+    "Ebrehe tercümanına şöyle dedi: “Söyle ona: Seni ilk gördüğümde beğenmiştim; konuşunca gözümden düştün. Benimle aldığım iki yüz deve hakkında konuşuyorsun da, senin ve atalarının dini olan, yıkmaya geldiğim evi hiç konuşmuyorsun!” Abdülmuttalib şöyle dedi: “Ben develerin sahibiyim. O evin de bir sahibi var; onu O koruyacak.” (İbn Hişâm, siyer rivayeti)"
+  ], "aciklama": [
+    "Abdülmuttalib’in cevabı, bu dersin en meşhur cümlesidir: “Ben develerin sahibiyim; evin de bir sahibi var.” İlk bakışta Ebrehe haklı gibi görünür: Koca Kâbe yıkılacakken deve mi istenir? Ama Abdülmuttalib aslında çok derin bir şey söylüyor: Benim sorumluluğum benim malımdır; o evin sorumlusu ise onun sahibidir.",
+    "Bu cümlenin içinde, putperest bir toplumda bile kalan bir tevhid kırıntısı var. Abdülmuttalib Kâbe’nin içindeki putlara değil, “evin Sahibi”ne güveniyor. Biraz sonra yaptığı duada da putlardan değil, Allah’tan yardım isteyecek.",
+    "Ama bir şeyi de unutmayalım: Bu söz, “Ben bir şey yapmam, Allah halleder” tembelliği değildir. Abdülmuttalib elinden gelen her şeyi yaptı: Ebrehe ile konuştu, malını istedi, halkını tedbir için dağlara çıkardı. Gücünün yetmediği yerde ise işi Sahibine bıraktı. Tevekkül budur."
+  ], "ornek": [
+    "Bir baba düşünelim: Evine hırsız girmiş. Polisi arar, kapıya kilit taktırır, elinden geleni yapar. Ama gece yatarken “Allah’ım, evimi sana emanet ettim” der. Sebebe sarılmak ve Sahibine güvenmek, ikisi birden.",
+    "Bir anne, ateşi yükselen çocuğunu hastaneye götürür. Doktor ilacı verir, gerisini beklemek gerekir. Anne koridorda “Ben elimden geleni yaptım, gerisi senin Rabbim” der. Abdülmuttalib’in develer için konuşup Kâbe’yi Sahibine bırakması da işte böyle bir teslimiyettir."
+  ]},
+  {"baslik": "Kâbe’nin kapısında bir dua", "metin": [
+    "Ebrehe develeri geri verdi. Abdülmuttalib Kureyş’e döndü, olanları anlattı. Ordunun zulmünden korkulduğu için onlara Mekke’den çıkıp dağların tepelerine, vadilere sığınmalarını emretti. (İbn Hişâm, siyer rivayeti)",
+    "Sonra kalkıp Kâbe’nin kapısının halkasını tuttu. Kureyş’ten bir grup da onunla birlikte Allah’a dua ediyor, Ebrehe’ye ve ordusuna karşı O’ndan yardım istiyordu. Abdülmuttalib kapının halkasını tutarken şöyle diyordu:",
+    "“Allah’ım! Kul kendi evini korur; sen de kendi evini koru. Onların haçı ve tuzakları yarın senin kudretine galip gelmesin.” (İbn Hişâm, siyer rivayeti)",
+    "Sonra halkayı bıraktı ve yanındakilerle birlikte dağların tepelerine çıktı. Ebrehe Mekke’ye girince ne yapacak diye beklemeye başladılar."
+  ], "aciklama": [
+    "Bu duanın en dokunaklı yanı sadeliği: “Kul kendi evini korur; sen de kendi evini koru.” Abdülmuttalib’in o gün elinde ne ordu ne silah vardı. Ama doğru kapıyı çalmayı biliyordu.",
+    "Dikkat edelim: Kâbe’nin içinde o gün yüzlerce put vardı. Ama Abdülmuttalib, en zor anda putlara değil, Allah’a sığındı. Kur’ân bu hâli başka bir yerde anlatır: Müşrikler gemide fırtınaya yakalanınca dini sadece Allah’a has kılarak dua ederler. (Ankebût, 65) İnsanın fıtratı, gerçek tehlike anında asıl Sahibini hatırlar.",
+    "Mekke halkının dağlara çekilmesi de bir tedbirdir. Kâbe’yi koruyamayacaklarını biliyorlardı; ama kendi canlarını korumak onların vazifesiydi."
+  ], "ornek": [
+    "Ağır bir ameliyata giren bir yakınımız var. Doktorlar kapıyı kapatıyor; artık yapacak bir şey yok. O koridorda en çok namaz kılınan, en çok dua edilen yer olur. Mekke halkı da o gece dağların tepesinde, Abdülmuttalib’in duasıyla beklemişti.",
+    "Bir çocuk okulda haksızlığa uğruyor ve gücü yetmiyor. Eve gelip babasına anlatıyor: “Babacığım, sen bir şey yap.” Abdülmuttalib’in duası da biraz böyle: “Rabbim, bu senin evin; sen bir şey yap.”"
+  ]},
+  {"baslik": "Fil çöküyor", "metin": [
+    "Sabah olunca Ebrehe Mekke’ye girmek için hazırlandı. Filini hazırladı, ordusunu dizdi. Kâbe’yi yıkıp Yemen’e dönmeye kararlıydı. (İbn Hişâm, siyer rivayeti)",
+    "Fili Mekke’ye doğru çevirdiler. Ama fil çöktü. Kalkması için vurdular; kalkmadı. Başına vurdular; yine kalkmadı. Yemen’e doğru çevirdiler; kalktı ve koşmaya başladı. Şam’a doğru çevirdiler; yine kalktı. Doğuya çevirdiler; yine yürüdü. Mekke’ye doğru çevirdiler; yine çöktü. (İbn Hişâm, siyer rivayeti)",
+    "Tam o sırada Allah onların üzerine denizden kırlangıçlara benzeyen kuşlar gönderdi. Her kuşun üç taşı vardı: biri gagasında, ikisi ayaklarında. Taşlar nohut ve mercimek büyüklüğündeydi. İsabet ettiği kimse helâk oluyordu. Ordu geldiği yoldan kaçmaya başladı. Ebrehe de yaralandı; Yemen’e götürüldü ve orada öldü. (İbn Hişâm, siyer rivayeti)",
+    "Hz. Âişe validemiz şöyle demiştir: “Filin sürücüsünü ve bakıcısını Mekke’de gördüm; ikisi de kör ve kötürümdü, insanlardan yiyecek dileniyorlardı.” (İbn Hişâm, siyer rivayeti)"
+  ], "aciklama": [
+    "Filin Mekke’ye doğru çöküp başka yönlere yürümesi, bu olayın en ibretli sahnesidir. Koca bir hayvan, insanlardan daha iyi anlıyordu kime karşı yürüdüğünü.",
+    "Bu sahnenin sahih bir hadiste de bir yankısı var: Hudeybiye yolculuğunda Efendimiz’in devesi Kasvâ bir yerde çöktü. Sahabe “Kasvâ huysuzlandı” dedi. Efendimiz şöyle buyurdu: “Kasvâ huysuzlanmadı; bu onun huyu da değil. Onu, fili durduran durdurdu.” (Buhârî) Yani Efendimiz Fil Vakası’nı biliyor ve onu Allah’ın Mekke’yi korumasının bir örneği olarak anıyordu.",
+    "Mekke’nin fethinde de şöyle buyurmuştur: “Allah Mekke’den fili durdurdu; Resûlünü ve mü’minleri ise oraya hâkim kıldı.” (Buhârî, Müslim)",
+    "Hz. Âişe’nin sözü de önemlidir: O olaydan yıllar sonra bile Mekke’de filin sürücüsünü ve bakıcısını gören insanlar vardı. Yani Fil Vakası, Efendimiz’in peygamberliği sırasında hâlâ canlı şahitleri olan bir olaydı."
+  ], "ornek": [
+    "Bir çocuğu düşünün: Annesi “Oraya gitme” der, o yine de koşar ama kapının önünde birden durur, içeri adım atamaz. Bazen kalbimiz, aklımızdan önce bir şeyi sezer. Filin çökmesi de böyle: Hayvan bile, girmemesi gereken yeri bildi.",
+    "Bugün dünyanın en güçlü orduları bile bir virüs karşısında çaresiz kaldı. Nohut büyüklüğünde taşlarla bir ordunun dağılması, bize gücün asıl kimde olduğunu hatırlatır."
+  ]},
+  {"baslik": "Fîl sûresi", "metin": [
+    "Allah Teâlâ, Efendimiz’e peygamberlik verdikten sonra, Kureyş’e ettiği nimetleri sayarken bu olayı da hatırlattı ve şöyle buyurdu:",
+    "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ ((“Rabbinin fil sahiplerine ne yaptığını görmedin mi?”))",
+    "أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ ((“Onların tuzaklarını boşa çıkarmadı mı?”))",
+    "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ ((“Üzerlerine sürü sürü kuşlar gönderdi.”))",
+    "تَرْمِيهِمْ بِحِجَارَةٍ مِنْ سِجِّيلٍ ((“O kuşlar onlara pişmiş çamurdan taşlar atıyordu.”))",
+    "فَجَعَلَهُمْ كَعَصْفٍ مَأْكُولٍ ((“Sonunda onları yenmiş ekin yaprağı gibi yaptı.” Fîl, 1-5))",
+    "Hemen ardından gelen Kureyş sûresinde de şöyle buyurur: “Kureyş’e kolaylık ve güven verildiği için; kış ve yaz yolculuklarına alıştırıldıkları için, onlar da bu evin Rabbine ibadet etsinler. O ki onları açlıktan doyurdu ve korkudan emin kıldı.” (Kureyş, 1-4)"
+  ], "aciklama": [
+    "Fîl sûresi “Görmedin mi?” diye başlar. Efendimiz bu olayı gözüyle görmedi; çünkü o yıl doğdu. Ama Mekke halkı onu ya gözüyle görmüştü ya da görenlerden dinlemişti. “Görmedin mi?” demek, “Bunu herkes biliyor, inkâr edemezsiniz” demektir.",
+    "“Ebâbîl” kelimesi kuşların cinsi değil, “sürü sürü, bölük bölük” demektir. “Siccîl” ise sert, pişmiş çamurdan taş anlamına gelir. “Asf” da yaprakları yenmiş, içi boşalmış ekin sapıdır. Koca ordunun sonu, içi yenmiş bir saman gibi oldu.",
+    "Kureyş sûresi ise sonucu söyler: Allah Kureyş’i korudu, onlara güven ve rızık verdi. Peki karşılığında ne istiyor? “Bu evin Rabbine ibadet etsinler.” Ama Kureyş, kendilerini kurtaran evin Rabbini bırakıp, o evin içindeki putlara taptılar.",
+    "Bu olaydan sonra Araplar Kureyş’e büyük saygı göstermeye başladılar: “Onlar Allah’ın ehlidir; Allah onları korudu” dediler. (İbn Hişâm, siyer rivayeti) Bu saygı, birkaç ay sonra o şehirde doğacak bir peygamberin sesinin uzaklara ulaşmasına zemin hazırladı."
+  ], "ornek": [
+    "Bir öğrenci sınavdan önce çok çaresiz kalıyor, “Allah’ım, bu sefer geçirirsen bir daha namazı bırakmayacağım” diyor. Sınavı geçiyor. Sonra? Hayat devam ediyor, söz unutuluyor. Kureyş’in hâli de biraz buydu.",
+    "Ağır bir kazadan kurtulan biri “Bu bana ikinci bir hayat” der ve hayatını değiştirir. Bir başkası aynı kazadan kurtulur, ertesi gün yine eskisi gibi yaşar. Aynı nimet, iki farklı karşılık."
+  ]},
+  {"baslik": "Fil Yılı’nda bir doğum", "metin": [
+    "Araplar bu olaydan sonra yıllarını onunla saymaya başladılar ve o yıla “Fil Yılı” dediler. Efendimiz de bu yılda, miladi 571 yılı civarında dünyaya geldi.",
+    "Sahabeden Kays b. Mahreme şöyle der: “Ben ve Resûlullah Fil Yılı’nda doğduk.” (Tirmizî)",
+    "Böylece Allah, son peygamberini dünyaya getirmeden hemen önce, onun doğacağı şehri ve o şehrin ortasındaki evi, herkesin gözü önünde korumuş oldu."
+  ], "aciklama": [
+    "Fil Vakası ile Efendimiz’in doğumu arasında, rivayetlere göre birkaç hafta ya da birkaç ay vardır. Bu yakınlık tesadüf değildir. Allah, peygamberini ve Kâbe’yi, birbirinden ayrılmaz bir şekilde tarihe yazmıştır.",
+    "Bu dersin bize bıraktığı soru şu: Bizim de “develerimiz” var: işimiz, evimiz, çocuklarımız. Onlar için koşturuyoruz ve bu bizim vazifemiz. Ama gücümüzün yetmediği yerde, “Bu evin bir Sahibi var” diyebiliyor muyuz?",
+    "Bir sonraki derste, Fil Yılı’nın bir Rebîülevvel sabahında Mekke’de doğan bebeği, Âmine annemizin oğlunu ve onun adını okuyacağız."
+  ], "ornek": [
+    "Bir ailede büyük bir kriz atlatılıyor ve hemen ardından bir bebek doğuyor. O aile yıllarca şöyle anlatır: “O sene evimiz neredeyse elden gidiyordu; Allah korudu ve o sene oğlumuz doğdu.” Mekke halkı da Efendimiz’in doğumunu böyle bir yılın içinde hatırladı."
+  ]}
+ ],
+ "sorular": [
+  "Abdülmuttalib “Ben develerin sahibiyim; evin de bir sahibi var” dedi. Senin hayatında “develer” neler, “ev” ne? Hangisini Allah’a bırakıyorsun?",
+  "Ebrehe insanları güzel bir binayla çekebileceğini sandı. Biz de bazen dinî hayatımızı görüntüye mi bağlıyoruz?",
+  "Kureyş korundu ama “bu evin Rabbine” ibadet etmedi. Allah’ın seni koruduğu bir olayı hatırla. Ondan sonra neyi değiştirdin?"
+ ],
+ "kaynaklar": KAYNAK_ORTAK + [
+  'Âyetler: Fîl sûresi; Kureyş sûresi; Ankebût, 65.',
+  'Hadisler: Kasvâ’nın çökmesi, “Onu fili durduran durdurdu”: Buhârî, Şurût. “Allah Mekke’den fili durdurdu”: Buhârî, İlim; Müslim, Hac. Kays b. Mahreme, “Ben ve Resûlullah Fil Yılı’nda doğduk”: Tirmizî, Menâkıb.',
+  'Fil Vakası’nın ayrıntıları (Kulleys kilisesi, Abdülmuttalib ile Ebrehe’nin konuşması, Kâbe kapısındaki dua, filin çökmesi, kuşlar, Hz. Âişe’nin sözü): İbn Hişâm, 1/43-57 (siyer rivayeti). Ordunun sayısı, filin adı ve sayısı gibi kaynaklarda farklı geçen ayrıntılar derse alınmadı.'
+ ],
+ "kilit": {"kod": None, "not": KILIT_NOT}
+}
+
+# ------------------------------------------------------------------
+D5 = {
+ "id": "siyer-5",
+ "grup": GRUP,
+ "kitap": KITAP,
+ "baslik": "Efendimiz’in Hayatı 5: Doğum",
+ "ozet": "Fil Yılı’nın bir Pazartesi sabahı Mekke’de bir bebek doğar. Âmine annemizin gördüğü nur, Abdülmuttalib’in sevinci, “Muhammed” ismi, ilk süt anne Süveybe ve ömür boyu yanında kalan Ümmü Eymen.",
+ "okunus": {
+  "وَمُبَشِّرًا بِرَسُولٍ يَأْتِي مِنْ بَعْدِي اسْمُهُ أَحْمَدُ": "Ve mübeşşiran bi-resûlin ye’tî min ba‘di’smühû Ahmed."
+ },
+ "bolumler": [
+  {"baslik": "Bu derste ne var?", "giris": True, "aciklama": [
+    "Geçen derste Fil Vakası’nı okuduk: Allah, Kâbe’yi koca bir ordudan korudu. Araplar o yıla “Fil Yılı” dediler. Bu derste, o yılın içinde Mekke’de doğan bebeğe geliyoruz.",
+    "Babası Abdullah, o doğmadan önce vefat etmişti. Annesi Âmine genç bir dul, dedesi Abdülmuttalib ise yaşlı bir Mekke büyüğüydü. Doğumu, ismini, ilk günlerini ve onu ilk kucaklayan kadınları okuyacağız.",
+    "Doğumla ilgili halk arasında çok şey anlatılır. Biz burada sahih hadislere ve İbn İshâk’ın rivayetine dayanacağız. Sağlam kaynaklarda olmayan olağanüstü haberleri almadık; bunu ders içinde de belirteceğiz."
+  ]},
+  {"baslik": "Âmine’nin gördüğü nur", "metin": [
+    "Âmine, Efendimiz’e hamile kaldığında şöyle anlatırdı: Rüyasında ona “Sen bu ümmetin efendisine hamilesin. O dünyaya gelince ‘Onu her hasetçinin şerrinden Bir olan Allah’a sığındırırım’ de ve adını Muhammed koy” denilmişti. (İbn Hişâm, siyer rivayeti)",
+    "Efendimiz de sahabesine kendini anlatırken şöyle buyurmuştur: “Ben babam İbrâhim’in duası, kardeşim Îsâ’nın müjdesiyim. Annem bana hamileyken kendisinden bir nur çıktığını ve o nurun Şam’daki Busrâ saraylarını aydınlattığını gördü.” (Ahmed b. Hanbel, Müsned)",
+    "Âmine annemiz, kendisinden önce hiç böyle kolay ve hafif bir hamilelik görmediğini söylerdi. (İbn Hişâm, siyer rivayeti)",
+    "Kur’ân, Îsâ aleyhisselâmın bu müjdesini bize şöyle haber verir:",
+    "وَمُبَشِّرًا بِرَسُولٍ يَأْتِي مِنْ بَعْدِي اسْمُهُ أَحْمَدُ ((“…ve benden sonra gelecek, adı Ahmed olan bir peygamberi müjdeleyici olarak geldim.” Saff, 6))"
+  ], "aciklama": [
+    "Efendimiz’in kendisi hakkında söylediği bu söz çok güzel bir özettir: İbrâhim’in duası, Îsâ’nın müjdesi, annesinin rüyası. Birinci derste İbrâhim aleyhisselâmın Kâbe’yi yükseltirken yaptığı duayı okumuştuk: “Rabbimiz, onların içinden bir peygamber gönder.” İşte o dua burada kabul oluyor.",
+    "Îsâ aleyhisselâmın müjdesinde Efendimiz “Ahmed” ismiyle anılır. Yani o daha doğmadan, ismiyle müjdelenmiş bir peygamberdir.",
+    "Nurun Şam’daki Busrâ’yı aydınlatması da bir işarettir: Bu nur sadece Mekke’de kalmayacak, uzaklara ulaşacaktı. Nitekim yıllar sonra Şam topraklarında Müslümanların ilk fethettiği şehirlerden biri Busrâ olacaktı."
+  ], "ornek": [
+    "Bir anne, hamileliğinde çocuğu için ne kadar dua eder! Çoğumuzun annesi, biz doğmadan önce bizim için hayaller kurmuş, adımızı seçmiş, gece kalkıp dua etmiştir. Âmine annemiz de genç bir dul olarak, yalnız başına, karnındaki bebeği Allah’a emanet ediyordu.",
+    "Bugün bir aile, doğacak bebeğin odasını hazırlar, kıyafetlerini alır. Âmine’nin ise ne bir eşi ne de bir zenginliği vardı. Ama Allah’ın ona verdiği müjde, bütün hazırlıklardan daha büyüktü."
+  ]},
+  {"baslik": "Pazartesi sabahı", "metin": [
+    "İbn İshâk’ın bildirdiğine göre Efendimiz, Fil Yılı’nda, Rebîülevvel ayının on ikinci günü, bir Pazartesi dünyaya geldi. (İbn Hişâm, siyer rivayeti)",
+    "Doğduğu günün Pazartesi olduğunu Efendimiz’in kendisi haber vermiştir. Ona Pazartesi orucunu sorduklarında şöyle buyurdu: “O gün doğduğum gündür; o gün bana peygamberlik verildi.” (Müslim)",
+    "Medine’de yaşayan şair Hassân b. Sâbit şöyle anlatır: “Yedi sekiz yaşlarında bir çocuktum, duyduğum her şeyi anlıyordum. Bir sabah bir Yahudi’nin Yesrib’deki yüksek bir kalenin üstünden avazı çıktığı kadar bağırdığını duydum: ‘Ey Yahudiler topluluğu!’ Etrafına toplanıp ‘Ne oldu sana?’ dediler. ‘Bu gece Ahmed’in doğacağı yıldız doğdu’ dedi.” (İbn Hişâm, siyer rivayeti)"
+  ], "aciklama": [
+    "Doğum gününün Pazartesi olduğu kesindir; çünkü bunu Efendimiz kendisi söylemiştir. Ayın kaçı olduğu ise siyer âlimleri arasında farklıdır. En meşhuru İbn İshâk’ın söylediği on iki Rebîülevvel’dir; başka günler söyleyen âlimler de vardır. Bugün Mevlid Kandili’ni Rebîülevvel’in on ikinci gecesinde kutlamamız bu meşhur görüşe dayanır.",
+    "Pazartesi orucu hadisinde güzel bir incelik var: Efendimiz doğduğu günü bir kutlamayla değil, bir oruçla, yani bir şükürle anıyordu. Doğum günü, Allah’a teşekkür etmek için bir fırsattır.",
+    "Hassân’ın hikâyesi, Medine’deki Yahudi âlimlerinin bir peygamber beklediğini gösterir. Bu bekleyiş, ileride Medinelilerin İslâm’a çabuk ısınmasının sebeplerinden biri olacaktı.",
+    "Not: Halk arasında doğum gecesi Kisrâ’nın sarayının sarsıldığı, Mecûsîlerin ateşinin söndüğü gibi haberler de anlatılır. Bunların senedi sağlam olmadığı için derse almadık."
+  ], "ornek": [
+    "Biz doğum günlerinde pasta keseriz, mum üfleriz. Efendimiz ise her hafta doğduğu günü oruç tutarak anardı. Bir doğum gününde iki rekât şükür namazı kılmak, bir sadaka vermek, bu sünnetin güzel bir yansıması olabilir.",
+    "Bir mahallede herkes bir misafiri bekler; kapılara bakar, yolları gözetler. Medine’deki Yahudi âlimleri de kitaplarında okudukları bir peygamberi bekliyorlardı. Ama o geldiğinde çoğu, beklediklerinin o olduğunu kabul etmeyecekti."
+  ]},
+  {"baslik": "Dedenin kucağında", "metin": [
+    "Âmine doğum yapınca Abdülmuttalib’e haber gönderdi: “Bir oğlun oldu, gel ona bak.” Abdülmuttalib gelip torununa baktı. Âmine, hamileyken gördüklerini ve ona söylenen ismi dedeye anlattı. (İbn Hişâm, siyer rivayeti)",
+    "Rivayete göre Abdülmuttalib torununu kucağına alıp Kâbe’ye girdi. Orada ayakta durup Allah’a dua etti, kendisine verdiği bu nimete şükretti. Sonra çocuğu annesine geri getirdi. (İbn Hişâm, siyer rivayeti)",
+    "Ona “Muhammed” adını verdiler. Efendimiz şöyle buyurmuştur: “Benim isimlerim vardır: Ben Muhammed’im, ben Ahmed’im; ben Mâhî’yim, Allah benimle küfrü siler; ben Hâşir’im, insanlar benim ardımdan haşrolunur; ben Âkıb’ım, benden sonra peygamber yoktur.” (Buhârî, Müslim)"
+  ], "aciklama": [
+    "Bir dedenin, oğlunun yetim kalan bebeğini kucağına alıp Kâbe’ye götürmesini düşünelim. Abdullah, Abdülmuttalib’in en sevdiği oğluydu; adak hikâyesinde yüz deve ile kurtardığı oğluydu. Şimdi o oğul yoktu; ama ondan bir yadigâr vardı.",
+    "“Muhammed” ismi o dönemde Araplar arasında pek bilinen bir isim değildi. Anlamı “çok övülmüş, her yönüyle övgüye layık olan” demektir. “Ahmed” ise “Allah’ı en çok öven” demektir. Biri yeryüzünde, biri göklerde bilinen ismidir.",
+    "Hadisteki diğer isimler de birer müjdedir: Mâhî, küfrü silen; Hâşir, insanların onun ardından toplanacağı; Âkıb, son gelen. Yani bu bebek, doğduğu gün son peygamber olarak isimlendirilmişti."
+  ], "ornek": [
+    "Hastanede bir bebek doğduğunda dede ilk kucağına aldığında genellikle gözleri dolar. Hele o bebek, kaybettiği bir evladın çocuğuysa… Abdülmuttalib’in o sabah Kâbe’de ettiği şükür duası, bütün dedelerin kalbindeki duadır.",
+    "Çocuğumuza isim koyarken anlamına bakarız. “Muhammed” isminin anlamı “çok övülen”dir. Bugün dünyada en çok konulan isimlerden biri olması, o ismin anlamının nasıl gerçekleştiğini gösteriyor."
+  ]},
+  {"baslik": "İlk süt anne: Süveybe", "metin": [
+    "Efendimiz’i annesinden sonra ilk emziren kadın, amcası Ebû Leheb’in câriyesi Süveybe’dir.",
+    "Efendimiz’in hanımı Ümmü Habîbe validemiz bir gün ona, kız kardeşiyle evlenmesini teklif etti. Efendimiz bunun helal olmadığını söyledi. Ümmü Habîbe, “Duyduğumuza göre Ebû Seleme’nin kızıyla evlenecekmişsin” deyince Efendimiz şöyle buyurdu: “O benim himayemde büyüyen üvey kızım olmasaydı bile bana helal olmazdı. Çünkü o, benim süt kardeşimin kızıdır. Beni de Ebû Seleme’yi de Süveybe emzirdi.” (Buhârî, Müslim)"
+  ], "aciklama": [
+    "Süveybe’nin hikâyesi bize küçük bir iyiliğin ne kadar büyük olabileceğini gösterir. Bir câriye, birkaç gün bir bebeği emzirdi. Efendimiz onu ömür boyu unutmadı; siyer rivayetlerine göre Medine’ye hicretten sonra bile ona hediyeler gönderirdi.",
+    "Hadis ayrıca süt kardeşliğin İslâm’da kan kardeşliği gibi bir bağ olduğunu da öğretir. Efendimiz’in süt kardeşleri vardı ve o, bu bağa çok önem verirdi. Amcası Hamza da onun süt kardeşiydi. Efendimiz, Hamza’nın kızı için “O benim süt kardeşimin kızıdır” buyurmuştur. (Buhârî, Müslim) Âlimler bu kardeşliğin de Süveybe vasıtasıyla olduğunu söyler.",
+    "Ebû Leheb ileride Efendimiz’in en büyük düşmanlarından biri olacaktı. Ama bebek Muhammed’i ilk emziren kadın, onun evindendi. Kader ne ince dokunmuştu!"
+  ], "ornek": [
+    "Hepimizin hayatında, çocukken bize küçük bir iyilik yapmış biri vardır: bir komşu teyze, bir öğretmen, bir esnaf amca. Büyüyünce çoğumuz onları unuturuz. Efendimiz ise birkaç gün emziren bir kadını bile ömür boyu unutmadı.",
+    "Bir anne düşünün, sütü yetmiyor ve komşusu “Ben de emzireyim” diyor. Bugün bile bazı köylerde bu güzel âdet sürer ve o iki aile birbirine akraba olur. İslâm bu bağı korumuştur."
+  ]},
+  {"baslik": "Bir ömür yanında: Ümmü Eymen", "metin": [
+    "Efendimiz’in babası Abdullah’tan kalan bir câriye vardı: Habeşli Ümmü Eymen. Asıl adı Bereke’ydi. Efendimiz’i küçüklüğünde o büyüttü, ona dadılık yaptı. (Müslim)",
+    "Efendimiz büyüyünce onu azat etti ve sevdiği sahabî Zeyd b. Hârise ile evlendirdi. Ümmü Eymen ömrü boyunca Efendimiz’in yanından ayrılmadı."
+  ], "aciklama": [
+    "Siyer âlimleri, Efendimiz’in hayatında anne şefkati gösteren beş kadından söz ederler: annesi Âmine, ilk süt annesi Süveybe, süt annesi Halîme, dadısı Ümmü Eymen ve ileride yanında büyüyeceği amcası Ebû Tâlib’in hanımı Fâtıma bint Esed. Allah, babasız doğan bu bebeği şefkatsiz bırakmadı.",
+    "Ümmü Eymen’in hikâyesi ayrıca İslâm’ın ırk ve renk anlayışını da gösterir. Habeşli bir câriye, Efendimiz’in en çok değer verdiği insanlardan biri oldu. Efendimiz vefat ettikten sonra Hz. Ebû Bekir ve Hz. Ömer onu ziyarete gider, onunla birlikte ağlarlardı. (Müslim)",
+    "Bir sonraki derste Efendimiz’i çöle, Benî Sa‘d yurduna götüren süt annesi Halîme’yi okuyacağız."
+  ], "ornek": [
+    "Bazı ailelerde çocukları büyüten bir yardımcı abla olur. Çocuklar büyüyünce onu “ikinci annemiz” diye anarlar, düğünlerinde en ön sırada otururlar. Ümmü Eymen de Efendimiz’in hayatında böyle bir yerdeydi; ama ondan da fazlası: Efendimiz onu sahabenin büyükleriyle bir tutardı.",
+    "Bir babasız çocuğa annesi, dedesi, teyzesi, komşusu sahip çıkınca çocuk eksikliği daha az hisseder. Efendimiz’in etrafında da Allah böyle bir şefkat halkası kurdu."
+  ]}
+ ],
+ "sorular": [
+  "Efendimiz doğduğu günü her hafta oruçla anardı. Sen bu yıl Mevlid Kandili’ni ve kendi doğum gününü bir şükürle nasıl anabilirsin?",
+  "“Muhammed” ismi “çok övülen” demektir. Bu ismi taşıyan ya da çocuğuna veren biri olarak bu anlamı hayatında nasıl yaşatabilirsin?",
+  "Çocukluğunda sana iyilik etmiş, bugün unutmuş olabileceğin biri var mı? Süveybe’yi unutmayan Efendimiz gibi ona nasıl vefa gösterebilirsin?"
+ ],
+ "kaynaklar": KAYNAK_ORTAK + [
+  'Âyet: Saff, 6.',
+  'Hadisler: “Ben babam İbrâhim’in duası, kardeşim Îsâ’nın müjdesiyim…”: Ahmed b. Hanbel, Müsned. Pazartesi orucu, “O gün doğduğum gündür”: Müslim, Sıyâm. “Benim isimlerim vardır: Muhammed, Ahmed…”: Buhârî, Menâkıb; Müslim, Fezâil. Süveybe ve süt kardeşlik; Hamza’nın kızı hakkındaki hadis: Buhârî, Nikâh; Müslim, Radâ‘. Ümmü Eymen’in dadılığı ve Hz. Ebû Bekir ile Hz. Ömer’in ziyareti: Müslim, Cihâd ve Fezâilü’s-Sahâbe.',
+  'Âmine’nin rüyası, doğumun tarihi, Hassân’ın anlattığı Yahudi, Abdülmuttalib’in Kâbe’deki şükrü: İbn Hişâm, 1/157-160 (siyer rivayeti). Doğum gecesiyle ilgili senedi sağlam olmayan olağanüstü haberler (Kisrâ sarayı, söndüğü söylenen ateş vb.) derse alınmadı.'
+ ],
+ "kilit": {"kod": None, "not": KILIT_NOT}
+}
+
+# ------------------------------------------------------------------
+D6 = {
+ "id": "siyer-6",
+ "grup": GRUP,
+ "kitap": KITAP,
+ "baslik": "Efendimiz’in Hayatı 6: Halîme ve Benî Sa‘d Yurdu",
+ "ozet": "Kıtlık yılında Mekke’ye gelen Benî Sa‘dlı kadınlar, kimsenin istemediği yetim, Halîme’nin kucağına giren bereket, çölde geçen çocukluk ve göğsün yarılması (şakk-ı sadr).",
+ "okunus": {
+  "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ": "Elem neşrah leke sadrak."
+ },
+ "bolumler": [
+  {"baslik": "Bu derste ne var?", "giris": True, "aciklama": [
+    "Geçen derste Efendimiz’in doğumunu, ismini ve ilk süt annesi Süveybe’yi okuduk. Bu derste onu çöle, Benî Sa‘d kabilesinin yurduna götüren süt annesi Halîme’yi tanıyacağız. Sohbette okuduğumuz kitapta da şu sıralar bu bölümdeyiz.",
+    "Halîme’nin anlattığı hikâye, siyerin en sevilen hikâyelerinden biridir: Kıtlık, kimsenin istemediği bir yetim ve o yetimle birlikte gelen bereket. Sonra çölde geçen yıllar ve sahih hadislerde anlatılan göğsün yarılması hadisesi.",
+    "Halîme’nin hikâyesi siyer rivayetidir; İbn İshâk onu Halîme’nin kendi ağzından nakleder. Göğsün yarılması ise ayrıca sahih bir hadisle, Müslim’de de gelmiştir."
+  ]},
+  {"baslik": "Neden çöl?", "metin": [
+    "Mekke’nin ileri gelen aileleri, çocuklarını doğumdan kısa bir süre sonra çölde yaşayan kabilelerin süt annelerine verirlerdi. Çocuk birkaç yıl çölde büyür, sonra ailesine dönerdi. Abdülmuttalib de torunu için bir süt anne aradı. (İbn Hişâm, siyer rivayeti)"
+  ], "aciklama": [
+    "Bu âdetin birkaç sebebi vardı. Birincisi sağlıktı: Mekke kalabalık, sıcak ve salgın hastalıklara açık bir şehirdi. Çölün temiz havası çocuğu güçlendirirdi.",
+    "İkincisi dildi: Mekke bir ticaret şehriydi; her yerden insan gelir, dil karışırdı. Çöl kabileleri ise Arapçayı en saf, en fasih hâliyle konuşurdu. Söze çok değer veren bir toplumda, güzel konuşmak bir şeref meselesiydi.",
+    "Üçüncüsü ise ruhun genişliğiydi: Dar bir şehirde değil, uçsuz bucaksız bir çölde büyüyen çocuk sabrı, sadeliği ve tabiatı öğrenirdi. Efendimiz’in ileride çölün insanını da şehrin insanını da çok iyi anlaması, bu çocukluğun bir meyvesidir."
+  ], "ornek": [
+    "Bugün de bazı aileler, çocukları yaz tatilini köyde, dedenin yanında geçirsin ister. Çocuk orada ağaca tırmanır, hayvan besler, temiz hava alır. Döndüğünde sanki biraz daha büyümüş, biraz daha güçlenmiştir. Mekkelilerin çöl âdeti de buna benzer, ama çok daha uzun ve derin bir terbiyeydi."
+  ]},
+  {"baslik": "Kimsenin istemediği yetim", "metin": [
+    "Halîme şöyle anlatır: “Kıtlık yılıydı; elimizde hiçbir şey bırakmamıştı. Kocamla ve emzirdiğim küçük oğlumla birlikte, süt çocuğu arayan Benî Sa‘dlı kadınlarla beraber yola çıktım. Altımda boz renkli bir dişi eşek vardı. Yanımızda yaşlı bir deve vardı ki bir damla süt vermiyordu. Oğlumuz açlıktan ağladığı için bütün gece uyuyamıyorduk. Ne benim göğsümde onu doyuracak süt vardı, ne de devemizde. Ama yağmur ve kurtuluş umuyorduk.” (İbn Hişâm, siyer rivayeti)",
+    "“Eşeğim o kadar zayıftı ki kafileyi yavaşlatıyordum. Sonunda Mekke’ye vardık. Aramızda Resûlullah’ın kendisine teklif edilmediği hiçbir kadın kalmadı; ama hepsi, ‘Yetim’ denince onu geri çevirdi. Çünkü biz iyiliği çocuğun babasından umardık. ‘Yetim mi? Annesi ve dedesi ne verebilir ki!’ derdik. Bu yüzden onu istemedik.”",
+    "“Benimle gelen her kadın bir süt çocuğu buldu; bir ben kaldım. Dönmeye karar verdiğimizde kocama dedim ki: ‘Vallahi arkadaşlarımın arasından elim boş dönmek hoşuma gitmiyor. Gidip o yetimi alacağım.’ Kocam, ‘Hiç sakıncası yok, belki Allah onda bize bir bereket verir’ dedi. Gidip onu aldım. Onu almamın tek sebebi, başka bir çocuk bulamamış olmamdı.”"
+  ], "aciklama": [
+    "Hikâyenin bu kısmı çok insanî ve çok samimi. Halîme kendini olduğundan iyi göstermiyor: “Onu almamın tek sebebi başka çocuk bulamamamdı” diyor. Bu samimiyet, hikâyeye ayrı bir güzellik katıyor.",
+    "Kadınlar neden yetimi istemiyordu? Çünkü süt anneliğin karşılığını, çocuğun babası verirdi. Babası olmayan bir çocuğun ailesinden pek bir şey beklenmezdi. Yani hesap tamamen dünyalıktı.",
+    "Ama Allah’ın hesabı başkaydı: Herkesin “yük” diye geri çevirdiği bebek, dünyaya rahmet olarak gönderilmişti. Halîme’nin kocası Hâris’in sözü de çok güzel: “Belki Allah onda bize bir bereket verir.” Umutla yapılan bir iyilik, sonra göreceğimiz gibi, hayal edilemeyecek bir bereketle döndü."
+  ], "ornek": [
+    "Bir okulda bir öğrenci var; ailesi yok, kimse onunla ilgilenmiyor. Bir öğretmen “Ben bakayım” diyor. Yıllar sonra o öğrenci büyük bir insan oluyor ve ilk teşekkürünü o öğretmene ediyor. Halîme de herkesin geçtiği yerden geçmedi ve dünyanın en büyük kazancını elde etti.",
+    "Bazen hayatımıza istemeden giren bir insan, bir iş, bir sorumluluk en büyük bereketimiz olur. “Başka seçeneğim yoktu” dediğimiz şey, Allah’ın bizim için seçtiği en güzel şey olabilir."
+  ]},
+  {"baslik": "Kucağa giren bereket", "metin": [
+    "Halîme anlatmaya devam eder: “Onu alıp konakladığımız yere döndüm. Kucağıma koyunca göğüslerim süt doldu. O doyuncaya kadar emdi; kardeşi de doyuncaya kadar emdi. Sonra ikisi de uyudu. Daha önce oğlumuz yüzünden uyuyamıyorduk. Kocam yaşlı devemizin yanına gitti; bir de baktı ki memeleri süt dolu! Sağdı, o içti, ben içtim; doyduk. O gece en güzel gecemizi geçirdik. Sabah olunca kocam bana, ‘Vallahi ey Halîme, biliyor musun, çok mübarek bir can aldın’ dedi. Ben de ‘Vallahi öyle umuyorum’ dedim.” (İbn Hişâm, siyer rivayeti)",
+    "“Sonra yola çıktık. Onu eşeğime bindirdim. Vallahi eşeğim bütün kafileyi geride bıraktı; hiçbir eşek ona yetişemiyordu. Arkadaşlarım, ‘Ey Ebû Züeyb’in kızı! Yavaş ol, bu senin gelirken bindiğin eşek değil mi?’ diyorlardı. ‘Evet, vallahi o’ diyordum. ‘Vallahi onun bir hâli var’ diyorlardı.”",
+    "“Benî Sa‘d yurduna vardık. Allah’ın topraklarında oradan daha kurak bir yer bilmiyorum. Ama koyunlarım akşam tok ve sütlü dönerdi. Biz sağıp içerdik; başka hiç kimse koyunundan bir damla süt sağamazdı. Kabilemizdekiler çobanlarına, ‘Yazık size! Ebû Züeyb’in kızının çobanının otlattığı yerde otlatın’ derlerdi. Onların koyunları aç dönerdi; benimkiler tok ve sütlü. Böylece iki yılı dolup onu sütten kesene kadar Allah’ın bereketini ve hayrını görmeye devam ettik.”"
+  ], "aciklama": [
+    "Bu kısım, hikâyenin en sevilen yeridir: Bir bebek bir eve giriyor ve o evin her şeyi değişiyor. Kuruyan göğüs süt veriyor, kurumuş deve sağılıyor, zayıf eşek kafileyi geçiyor, aç koyunlar tok dönüyor.",
+    "Halîme’nin arkadaşlarının şaşkınlığı da çok tatlı: “Bu senin gelirken bindiğin eşek değil mi?” Aynı eşek, aynı yol; ama sırtında artık başka bir yük var.",
+    "Burada bir incelik daha var: Bereket bir anda gelmiyor; Halîme “Allah’ın bereketini ve hayrını görmeye devam ettik” diyor. Yani iki yıl boyunca her gün, her akşam koyunlar dönerken bu nimet tekrar tekrar yaşandı. Bu aile, rahmetin ne demek olduğunu her gün gözleriyle gördü.",
+    "Kur’ân Efendimiz’i “âlemlere rahmet” olarak tanıtır. (Enbiyâ, 107) Bu rahmetin ilk tadına bakanlardan biri, çölde yaşayan fakir bir aile oldu."
+  ], "ornek": [
+    "Bir eve yeni bir bebek gelince bazen evin havası değişir. Küsler barışır, dedeler gençleşir, ev daha sık ziyaret edilir. Halîme’nin çadırına gelen bebek ise sadece bir havayı değil, bütün bir hayatı değiştirdi.",
+    "Bir esnaf yetim bir çocuğu çırak olarak yanına alıyor. Sonra dükkânının işleri açılıyor. “Bu çocukla birlikte bereket geldi” diyor. Halk arasında yetime iyiliğin bereket getirdiği söylenir; Halîme’nin hikâyesi bu inancın en güzel örneğidir."
+  ]},
+  {"baslik": "Bir yıl daha", "metin": [
+    "Halîme şöyle devam eder: “O, başka çocuklara benzemeyen bir hızla büyüyordu. İki yaşına gelmeden güçlü kuvvetli bir çocuk oldu. Onu annesine getirdik. Ama onda gördüğümüz bereket yüzünden yanımızda kalmasını herkesten çok istiyorduk. Annesiyle konuştum ve dedim ki: ‘Keşke oğlumu biraz daha güçlenene kadar yanımda bıraksan; Mekke’nin salgınından ona bir şey olmasından korkuyorum.’ Israr ettik; sonunda onu bizimle geri gönderdi.” (İbn Hişâm, siyer rivayeti)"
+  ], "aciklama": [
+    "Âmine annemizin kararını düşünelim: Kocasını kaybetmiş genç bir anne, iki yıldır uzakta olan oğluna yeni kavuşmuştu. Ama oğlunun sağlığı için, Mekke’deki salgından korunsun diye, onu tekrar çöle gönderdi. Bu, kendi özleminden önce evladının iyiliğini düşünen bir annenin fedakârlığıdır.",
+    "Halîme’nin de ne kadar bağlandığı belli: Artık hiçbir karşılık beklemiyor, “Bırak, ben bakayım” diyor. İlk gün “başka çocuk bulamadığım için aldım” diyen kadın, şimdi onu bırakmamak için yalvarıyor."
+  ], "ornek": [
+    "Salgın yıllarında birçok ailenin yaşadığı bir şeydi: Yaşlı anne babayı korumak için onları ziyaret etmemek, torunları uzak tutmak. Özlem vardı, ama sevgi bazen uzak durmayı gerektiriyordu. Âmine annemizin kararı da böyle bir sevgiydi."
+  ]},
+  {"baslik": "Göğsün yarılması", "metin": [
+    "Bu çölde geçen yıllarda çok önemli bir hadise yaşandı. Enes b. Mâlik şöyle anlatır:",
+    "Resûlullah çocuklarla oynarken yanına Cebrâil geldi. Onu tutup yere yatırdı, göğsünü yardı ve kalbini çıkardı. Kalbinden kan pıhtısı gibi bir parça çıkarıp “Bu, şeytanın senden payıdır” dedi. Sonra kalbini altın bir leğen içinde Zemzem suyuyla yıkadı. Sonra onu bir araya getirip yerine koydu. Çocuklar koşarak annesine, yani süt annesine gidip “Muhammed öldürüldü!” dediler. Gelip onu benzi solmuş hâlde buldular. Enes şöyle der: “Ben o dikişin izini onun göğsünde görürdüm.” (Müslim)",
+    "Allah Teâlâ, yıllar sonra indirdiği bir sûrede ona şöyle buyuracaktı:",
+    "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ ((“Senin göğsünü açıp genişletmedik mi?” İnşirâh, 1))",
+    "Halîme ise olayı şöyle anlatır: Süt kardeşi koşarak gelip “Kureyşli kardeşimi beyaz elbiseli iki adam tuttu, yatırdı, karnını yardılar!” dedi. Koşarak gittik; onu ayakta, benzi atmış buldum. Bağrıma bastım. “Ne oldu yavrum?” dedik. “Beyaz elbiseli iki adam geldi, beni yatırdılar, karnımı yardılar ve içinde ne olduğunu bilmediğim bir şey aradılar” dedi. (İbn Hişâm, siyer rivayeti)"
+  ], "aciklama": [
+    "Bu hadise “şakk-ı sadr”, yani göğsün yarılması diye bilinir. Müslim’deki sahih hadis, olayın gerçekten yaşandığını ve bir sahabinin onun izini Efendimiz’in göğsünde gördüğünü bildirir.",
+    "“Bu, şeytanın senden payıdır” sözü çok önemlidir. Her insanın kalbinde şeytanın vesvese verebileceği bir yer vardır. Allah, peygamberlik verecek olduğu bu çocuğun kalbini daha küçükken bu paydan temizledi. Bu yüzden Efendimiz, bütün hayatı boyunca kötülüğe meyletmekten korundu.",
+    "İnşirâh sûresinin bu âyetini âlimler daha çok manevî bir genişlik, yani kalbin hikmete, sabra ve vahye açılması olarak anlamışlardır. Göğsün yarılması hadisesi ise bunun gözle görülen bir işaretiydi.",
+    "Bir de şuna dikkat edelim: Allah bu olayı herkesin gözü önünde, çocukların ve süt ailesinin şahitliğinde yaşattı. Sanki “Bu çocuğa dikkat edin” diyor, bakışları onun üzerine çeviriyordu."
+  ], "ornek": [
+    "Değerli bir mücevheri saklayacağımız kutuyu önce temizler, içini kadifeyle kaplarız. Allah da kendi kelâmını, vahyi indireceği kalbi önce böyle hazırladı.",
+    "Bir çocuğun kalbi bembeyaz bir sayfa gibidir. Biz anne babalar, o sayfaya ne yazılacağına dikkat ederiz: hangi çizgi filmi izleyecek, kiminle arkadaş olacak… Efendimiz’in kalbi ise daha küçükken bizzat Allah’ın emriyle, Zemzem’le yıkanmıştı."
+  ]},
+  {"baslik": "Annesine dönüş", "metin": [
+    "Halîme şöyle anlatır: Kocam bana, “Ey Halîme, korkarım bu çocuğa bir şey oldu. Bir şey belli olmadan onu ailesine götürelim” dedi. Onu alıp annesine getirdik. Annesi, “Ey süt anne, ne oldu da onu getirdin? Hâlbuki yanında kalması için çok istekliydin” dedi. “Allah oğlumu büyüttü, ben de vazifemi yaptım. Başına bir şey gelmesinden korktum; bu yüzden onu sana istediğin gibi teslim ediyorum” dedim. (İbn Hişâm, siyer rivayeti)",
+    "Annesi, “Senin hâlin bu değil, bana doğrusunu söyle” dedi ve ben anlatana kadar beni bırakmadı. “Ona şeytanın bir şey yapmasından mı korktun?” dedi. “Evet” dedim. Şöyle dedi: “Asla! Vallahi şeytanın onun üzerinde hiçbir yolu yoktur. Benim oğlumun büyük bir şanı var. Ona hamileyken kendimden bir nurun çıktığını ve Şam’daki Busrâ saraylarını aydınlattığını gördüm. Ondan daha hafif, daha kolay bir hamilelik görmedim. Onu bırak ve güle güle git.” (İbn Hişâm, siyer rivayeti)",
+    "Efendimiz çölde geçen yıllarında süt kardeşleriyle birlikte koyun da güttü. İleride şöyle buyuracaktı: “Allah’ın gönderdiği her peygamber koyun gütmüştür.” Sahabe, “Sen de mi?” deyince, “Evet, ben de Mekkelilerin koyunlarını birkaç kuruş karşılığında güderdim” buyurdu. (Buhârî)"
+  ], "aciklama": [
+    "Âmine annemizin cevabı ne güçlü bir iman: “Vallahi şeytanın onun üzerinde hiçbir yolu yoktur.” Oğlunun başına gelen tuhaf olayı duyunca korkmuyor; hamileliğinde gördüklerini hatırlıyor ve oğlunun Allah’ın koruması altında olduğunu biliyor.",
+    "Böylece Efendimiz, dört beş yaşlarında, annesinin yanına Mekke’ye döndü. Çölde geçen bu yıllar ona güzel bir dil, sağlam bir beden, sabırlı bir kalp ve koyun gütmenin öğrettiği şefkat ve sorumluluk kazandırdı.",
+    "Koyun gütmek hadisi çok anlamlıdır: Koyunlar dağılır, kaybolur, kurdun tehlikesine düşer. Onları gütmek sabır, dikkat ve merhamet ister. Allah, insanları gütecek peygamberlerini önce koyunlarla terbiye etmiştir.",
+    "Halîme ve ailesi bu çocuğu hiç unutmadılar; o da onları unutmadı. Siyer rivayetlerine göre yıllar sonra süt kız kardeşi Şeymâ, Huneyn’den sonra esir düştüğünde Efendimiz onu tanıdı, ridasını yere serip onu üzerine oturttu ve ikram ederek kabilesine gönderdi. (İbn Hişâm, siyer rivayeti)",
+    "Bir sonraki derste Efendimiz’in annesiyle Medine yolculuğunu ve Ebvâ’da yaşanan büyük ayrılığı okuyacağız."
+  ], "ornek": [
+    "Bir çocuğu bir yaz kampına gönderen aile, onu döndüğünde başka bir çocuk olarak bulur: Daha sorumlu, daha olgun. Efendimiz de çölden döndüğünde, Mekke’nin çocuklarından farklıydı.",
+    "Bir çiftlikte büyüyen çocuk, hayvanlara bakmayı, onlara su vermeyi, hasta olanı fark etmeyi öğrenir. Bu, ileride insanlara karşı da dikkatli ve merhametli olmayı öğretir. Efendimiz’in ümmetine olan şefkatinin ilk dersleri, belki de Benî Sa‘d’ın otlaklarında verildi."
+  ]}
+ ],
+ "sorular": [
+  "Halîme “başka çocuk bulamadığım için aldım” dediği yetimle dünyanın en büyük bereketini kazandı. Senin hayatında istemeden kabul edip sonra bereketini gördüğün bir şey oldu mu?",
+  "Âmine annemiz, kendi özlemine rağmen oğlunun iyiliği için onu tekrar çöle gönderdi. Bir anne baba olarak ya da evlat olarak, sevgi için fedakârlık yaptığın bir an var mı?",
+  "“Bu, şeytanın senden payıdır.” Kendi kalbimizi temizlemek için bu hafta hangi küçük adımı atabiliriz?"
+ ],
+ "kaynaklar": KAYNAK_ORTAK + [
+  'Âyetler: Enbiyâ, 107; İnşirâh, 1.',
+  'Hadisler: Göğsün yarılması (Enes b. Mâlik): Müslim, Îmân. “Allah’ın gönderdiği her peygamber koyun gütmüştür”: Buhârî, İcâre.',
+  'Çöl âdeti, Halîme’nin anlattığı kıtlık ve bereket, ikinci kez çöle gidiş, Halîme’nin anlattığı şakk-ı sadr, Âmine ile konuşma: İbn Hişâm, 1/160-166 (siyer rivayeti). Şeymâ’nın Huneyn’den sonraki ağırlanması: İbn Hişâm (siyer rivayeti). “Ben sizin en fasihinizim, Benî Sa‘d’da büyüdüm” rivayeti, senedi sağlam olmadığı için hadis olarak alınmadı.'
+ ],
+ "kilit": {"kod": None, "not": KILIT_NOT}
+}
+
+
 ACIKLAMA_UST = '''/* ============================================================
    DERS: {baslik}
 
@@ -315,7 +623,7 @@ ACIKLAMA_UST = '''/* ===========================================================
 '''
 
 SECILI = sys.argv[2:]   # ör. siyer-3; boşsa hepsi
-for d in (D1, D2, D3):
+for d in (D1, D2, D3, D4, D5, D6):
     if SECILI and d['id'] not in SECILI:
         continue
     d['kilit']['kod'] = ozet(d['id'])
