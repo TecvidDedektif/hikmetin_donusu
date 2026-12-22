@@ -123,15 +123,12 @@
     return out;
   }
 
-  // Bir kelimenin süresi: hız, kelimenin uzunluğu ve ardından gelen noktalama
+  // Bir kelimenin süresi: sadece hız ve kelimenin uzunluğu. Nokta, virgül ve
+  // paragraf sonunda bekleme yok; işaret baştan sona aynı hızda akar.
   function sure(w) {
     var taban = 60000 / kayit.hiz;
     var harf = w.k.replace(/[^0-9A-Za-zÀ-ɏ\u0600-\u06FF]/g, '').length;
-    var d = taban * Math.max(0.6, Math.min(1.9, (harf + 2) / 8));
-    if (/[.!?…]["”’»)]*$/.test(w.k)) d += taban * 1.1;
-    else if (/[,;:]["”’»)]*$/.test(w.k)) d += taban * 0.45;
-    if (w.son) d += taban * 0.9;
-    return d;
+    return taban * Math.max(0.5, Math.min(3, (harf + 2) / 8));
   }
 
   // ---------- Gösterme ve kaydırma ----------
@@ -141,7 +138,7 @@
   }
 
   // Kayan işaret: iki kelimelik sarı bir şerit satırda yana doğru yumuşakça kayar.
-  // Her kelimenin süresi boyunca bir sonraki kelimeye doğru akar; satır sonunda bekler, sonra alt satırın başına geçer.
+  // Her kelimenin süresi boyunca bir sonraki kelimeye doğru akar; satır sonunda da durmadan kelimenin sonuna akar, sonra alt satırın başına geçer.
   var isaret = null, isaretKutu = null;
   function kutu(w) {
     if (!w) return null;
@@ -189,6 +186,10 @@
     // bu kelimenin süresi boyunca bir sonrakine doğru ak (aynı satırdaysa)
     var s = pencere(sira + 1);
     if (calisiyor && s && kelimeler[sira + 1].p === w.p && ayniSatir(k, s)) isaretKoy(s, Math.round(sure(w)));
+    else if (calisiyor) {                 // satırın son kelimesi: işaret durmasın, kelimenin sonuna doğru aksın
+      var a = kutu(w);
+      if (a) isaretKoy({ x: a.x + a.w * 0.55, y: a.y, w: Math.max(6, a.w * 0.45), h: a.h, r: a.r }, Math.round(sure(w)));
+    }
     kaydir(k.r, hemen);
   }
   function altBosluk() { return panel && !panel.hidden ? panel.getBoundingClientRect().height + 24 : 0; }
