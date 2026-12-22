@@ -461,7 +461,7 @@ RISALE.dersEkle({
    ],
    "aciklama": [
     "Bir insana “say bakalım” deseniz Allah’ın sıfatlarını, âhireti, peygamberlerin vasıflarını eksiksiz sayabilir. Ama bu bilgi ruhuna ne kadar işlemiş, kalbi ondan ne kadar payını almış? İnsanın hayatının rengini, imanının kalitesini belirleyen budur.",
-    "Bir hocamız gençliğini anlatıyor: “Risale okumaya başladık. Sonra yavaş yavaş günahları bırakmaya başladık. Sonra ibadetleri artırdık.” Demek ilim sadece hafızada kalmıyor; insan onu kendine mal ediyor, ona göre konuşuyor, ona göre yaşıyor. Sadece hafızayı dolduran ilim noksandır."
+    "“Risale okumaya başladık. Sonra yavaş yavaş günahları bırakmaya başladık. Sonra ibadetleri artırdık.” Demek ilim sadece hafızada kalmıyor; insan onu kendine mal ediyor, ona göre konuşuyor, ona göre yaşıyor. Sadece hafızayı dolduran ilim noksandır."
    ],
    "ornek": [
     "Annenizin yaptığı bir tas mercimek çorbası düşünün. Sadece mide doymaz: göz doyar, eller kâseyi tutunca ısınır, kalp “annem yaptı” diye sevinir. Çorba bir tane, ama her yerin bir payı var."
@@ -516,7 +516,6 @@ RISALE.dersEkle({
   "Okuduğumuz bir dersin hayatımızı gerçekten değiştirdiği bir örnek var mı?"
  ],
  "kaynaklar": [
-  "Mustafa Kaplan Hoca: 26. Mektup, 4. Mebhas, 2. Mesele (Kırıkkale, 11.06.2023)",
-  "Osman Bostan Hoca: 26. Mektup, 4. Mebhas, 2. Mesele: Veraset-i nübüvvet yoluyla marifetin ilm-i kelâm ve tasavvufa nisbeti"
+  "Risale-i Nur ders kayıtlarından istifade edildi; anlatım ve örnekler kendi cümlelerimizledir."
  ]
 });

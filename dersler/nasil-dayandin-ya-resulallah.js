@@ -3,7 +3,7 @@
 
    Risale dersi değil; Mecit kardeşin sohbet hazırlığı. Ana sayfada "Sohbet hazırlıklarım"
    başlığı altında, kilitli durur (grup alanı).
-   Mehmet Yıldız hocanın sohbetinden faydalanıldı; metin aynen alınmadı, düzeltilip sıraya kondu.
+   Bir sohbetten faydalanıldı; metin aynen alınmadı, düzeltilip sıraya kondu. Hoca adı yazılmaz.
    Açıklama yok; Celil sadece metni okur.
    Kaynak satırı: paragrafın sonundaki (Kaynak: …) sayfada küçük satır olarak görünür, okunmaz.
    Kaynaklarda sadece kitap adı yazılır; numara ezberden yazılmaz.
@@ -13,7 +13,7 @@ RISALE.dersEkle({
  "id": "nasil-dayandin-ya-resulallah",
  "grup": "Sohbet hazırlıklarım",
  "kitap": "Siyer sohbeti",
- "baski": "Mehmet Yıldız hocanın sohbetinden derlendi",
+ "baski": "Sohbet hazırlığı",
  "satir": true,
  "baslik": "Nasıl Dayandın Ya Resûlallah?",
  "ozet": "Efendimiz yokluğa, varlığa, evlat acısına, iftiraya ve vefasızlığa nasıl dayandı? Hadisler sahih kaynaklarıyla.",
@@ -32,7 +32,7 @@ RISALE.dersEkle({
   ],
   "kapanis": "Nefsinin frenine basmazsan gazına basan çok olur. Onun dayandığı yerde dayanmayı, onun affettiği yerde affetmeyi Allah nasip etsin."
  },
- "kaynaklar": ["Mehmet Yıldız, “Nasıl Dayandın Ya Resûlallah” sohbeti"],
+ "kaynaklar": ["Bir sohbetten derlendi; metin kendi cümlelerimizle düzenlendi."],
  "sorular": [
   "Sen en çok neye dayanamıyorsun: yokluğa mı, vefasızlığa mı, alkışa mı?",
   "Efendimiz İbrâhim’in vefatında bile insanları düzeltti. Bizim acımız doğruyu söylememize engel oluyor mu?",
