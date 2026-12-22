@@ -62,4 +62,9 @@ RISALE.liste([
   'siyer-5',
   'siyer-6',
   'siyer-7',
+  'siyer-8',
+  'siyer-9',
+  'siyer-10',
+  'siyer-11',
+  'siyer-12',
 ]);

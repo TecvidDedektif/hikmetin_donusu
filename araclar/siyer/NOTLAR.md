@@ -24,8 +24,15 @@ Yeni sohbette kaldığımız yerden devam etmek için.
 
 - siyer-7: Ebvâ'da Bir Kabir – hazır (İbn Hişâm 1/167-168; kabir ziyareti Müslim; Ümmü Eymen ve Medine evi İbn Sa'd). Halîme'nin Mekke'de kaybetmesi ve Habeşliler rivayeti alınmadı.
 
+- siyer-8: Dedenin minderi, amcanın kucağı – hazır (İbn Hişâm 1/168-179; Ebû Tâlib beyti Buhârî)
+- siyer-9: Şam yolu, Bahîrâ, el-Emîn – hazır (İbn Hişâm 1/179-183; Tirmizî rivayeti tenkitli, kullanılmadı)
+- siyer-10: Ficâr ve Hılfu'l-Fudûl – hazır (İbn Hişâm 1/133-134, 184-186)
+- siyer-11: Hz. Hatice – hazır (İbn Hişâm 1/187-190; fazilet hadisleri Buhârî/Müslim)
+- siyer-12: Kâbe'nin tamiri, Hacerü'l-Esved – hazır (İbn Hişâm 1/192-197; izar ve Hicr Buhârî/Müslim)
+
 ## Sıradaki dersler
-8. Abdülmuttalib ve Ebû Tâlib'in yanında (İbn Hişâm 1/168 vd.: Kâbe gölgesindeki minder, "Bırakın oğlumu"; Abdülmuttalib'in vefatı; Ebû Tâlib)
+13. Hanîfler, Zeyd b. Amr, Hira'da inziva; sadık rüyalar
+14. İlk vahiy (Buhârî Bed'ü'l-Vahy; Varaka'nın sahih haberi burada)
 
 ## Transkript 2'den kullanılacak fikirler (kendi cümlemizle)
 - Cahiliye Mekke'si "vahşi" değil: ticaret merkezi, bilgili insanlar; Efendimiz bilen insanları ikna etti.
