@@ -22,9 +22,10 @@ Yeni sohbette kaldığımız yerden devam etmek için.
 - siyer-5: Doğum – hazır (Pazartesi: Müslim; isimler: Buhârî/Müslim; Süveybe, Ümmü Eymen)
 - siyer-6: Halîme ve Benî Sa'd, şakk-ı sadr – hazır (Müslim; İbn Hişâm 1/160-166)
 
+- siyer-7: Ebvâ'da Bir Kabir – hazır (İbn Hişâm 1/167-168; kabir ziyareti Müslim; Ümmü Eymen ve Medine evi İbn Sa'd). Halîme'nin Mekke'de kaybetmesi ve Habeşliler rivayeti alınmadı.
+
 ## Sıradaki dersler
-7. Âmine annemizin vefatı (İbn Hişâm 1/167; Ebvâ; kabir ziyareti hadisi Müslim)
-8. Abdülmuttalib ve Ebû Tâlib'in yanında
+8. Abdülmuttalib ve Ebû Tâlib'in yanında (İbn Hişâm 1/168 vd.: Kâbe gölgesindeki minder, "Bırakın oğlumu"; Abdülmuttalib'in vefatı; Ebû Tâlib)
 
 ## Transkript 2'den kullanılacak fikirler (kendi cümlemizle)
 - Cahiliye Mekke'si "vahşi" değil: ticaret merkezi, bilgili insanlar; Efendimiz bilen insanları ikna etti.

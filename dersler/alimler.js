@@ -45,7 +45,8 @@ RISALE.alimler = [
     tanit: '“İslâm’ın delili” lakabıyla bilinen büyük âlim. İhyâü Ulûmi’d-Dîn’de ibadetten ahlâka, kalbin hastalıklarından ilaçlarına kadar dini yaşanan bir hikmet olarak anlatır.',
     nl: { lakap: 'Hujjat al-Islam', tanit: 'De grote geleerde met de bijnaam “het bewijs van de islam”. In de Ihya Ulum ad-Din beschrijft hij de religie als geleefde wijsheid: van aanbidding tot karakter, van de ziekten van het hart tot hun medicijn.' },
     eserler: [
-      { id: 'dilin-afetleri', ad: 'Dilin Âfetleri', alt: 'İhyâü Ulûmi’d-Dîn’den', grup: 'Gazâlî – Dilin Âfetleri', tanit: 'Boş sözden gıybete, dilin yirmi tehlikesi. Arapça aslından kendi çevirimiz.', nl: { ad: 'De kwalen van de tong', alt: 'Uit de Ihya Ulum ad-Din', tanit: 'Van nutteloze praat tot roddel: twintig gevaren van de tong. Onze eigen vertaling uit het Arabisch.' } }
+      { id: 'dilin-afetleri', ad: 'Dilin Âfetleri', alt: 'İhyâü Ulûmi’d-Dîn’den', grup: 'Gazâlî – Dilin Âfetleri', tanit: 'Boş sözden gıybete, dilin yirmi tehlikesi. Arapça aslından kendi çevirimiz.', nl: { ad: 'De kwalen van de tong', alt: 'Uit de Ihya Ulum ad-Din', tanit: 'Van nutteloze praat tot roddel: twintig gevaren van de tong. Onze eigen vertaling uit het Arabisch.' } },
+      { id: 'ofke-kin-haset', ad: 'Öfke, Kin ve Haset', alt: 'İhyâü Ulûmi’d-Dîn’den', grup: 'Gazâlî – Öfke, Kin ve Haset', tanit: 'Kalbin üç hastalığı: öfkenin hakikati, kinin kökü ve hasedin ilacı. Arapça aslından kendi çevirimiz.', nl: { ad: 'Woede, wrok en afgunst', alt: 'Uit de Ihya Ulum ad-Din', tanit: 'Drie ziekten van het hart: de werkelijkheid van woede, de wortel van wrok en het medicijn tegen afgunst. Onze eigen vertaling uit het Arabisch.' } }
     ]
   },
   {
