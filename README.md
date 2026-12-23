@@ -2,7 +2,7 @@
 
 Sohbet hazırlığı için telefonda okunacak dersler: metin, zor kelimelerin anlamı, kısa açıklama ve günlük hayattan örnek.
 
-**Canlı adres:** https://tecviddedektif.github.io/hikmetin-donusu/ (eski adres Risale-Sohbet buraya yönlenir)
+**Canlı adres:** https://tecviddedektif.github.io/hikmetin_donusu/ (eski adres Risale-Sohbet buraya yönlenir)
 
 ## Renkler
 
