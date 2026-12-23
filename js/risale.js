@@ -544,6 +544,7 @@ window.RISALE = {
         (b.aciklama ? '<div class="aciklama' + (b.giris ? ' giris-ozet' : '') + '"><span class="etiket">' + T(b.giris ? 'Önce kısaca' : 'Açıklama') + '</span>' + b.aciklama.map(function (p) { return '<p>' + kaynakSatiri(arapca(esc(p))) + '</p>'; }).join('') + '</div>' : '') +
         (R.sekil && b.sekil ? R.sekil.ciz(b.sekil) : '') +
         (b.ornek ? '<div class="ornek"><span class="etiket">' + T('Günlük hayattan') + '</span>' + b.ornek.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' : '') +
+        (b.mecitNotu ? '<details class="mecit-notu" open><summary>' + T('Mecit kardeşin notu') + '</summary>' + b.mecitNotu.map(function (p) { return '<p>' + kaynakSatiri(arapca(esc(p))) + '</p>'; }).join('') + '</details>' : '') +
         (R.pekistir ? R.pekistir.bolumKutusu(d, b, bi) : '') +
         '<div class="bolum-araclar">' +
           '<button type="button" class="kucuk" data-not-yaz="' + bi + '">' + T('Not yaz') + '</button>' +
@@ -751,7 +752,7 @@ window.RISALE = {
         var d = R.dersler[id];
         if (!d || kilitli(d)) return;
         d.bolumler.forEach(function (b, bi) {
-          var parcalar = (b.metin || []).map(duzMetin).concat(b.aciklama || [], b.ornek || []);
+          var parcalar = (b.metin || []).map(duzMetin).concat(b.aciklama || [], b.ornek || [], b.mecitNotu || []);
           parcalar.forEach(function (p) {
             var i = sade(p).indexOf(s);
             if (i === -1) return;

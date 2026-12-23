@@ -94,6 +94,12 @@ a:focus-visible, button:focus-visible { outline:3px solid var(--anlam); outline-
 /* Açıklama: kırmızı */
 .aciklama { margin-top:6px; padding-left:14px; border-left:3px solid var(--aciklama) }
 .aciklama p { color:var(--aciklama); font-size:calc(var(--boyut) * .93); line-height:1.6; margin:0 0 .6em }
+/* Mecit kardeşin notu: sohbete kendi katkısı (sesli okunmaz, takipte yok) */
+.mecit-notu { margin-top:12px; border:1px dashed var(--varak-yazi); border-radius:12px; padding:10px 14px }
+.mecit-notu summary { font-family:var(--f-ui); font-size:12.5px; font-weight:700; color:var(--varak-yazi); cursor:pointer }
+.mecit-notu[open] summary { margin-bottom:6px }
+.mecit-notu p { color:var(--metin); font-size:calc(var(--boyut) * .93); line-height:1.65; margin:0 0 .6em }
+.mecit-notu p:last-child { margin-bottom:0 }
 /* Örnek: yeşil kutu */
 .ornek { margin-top:12px; background:var(--ornek-zemin); border-radius:12px; padding:12px 14px }
 .ornek p { color:var(--ornek); font-size:calc(var(--boyut) * .93); line-height:1.6; margin:0 0 .5em }
