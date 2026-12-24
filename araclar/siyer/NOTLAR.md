@@ -29,10 +29,10 @@ Yeni sohbette kaldığımız yerden devam etmek için.
 - siyer-10: Ficâr ve Hılfu'l-Fudûl – hazır (İbn Hişâm 1/133-134, 184-186)
 - siyer-11: Hz. Hatice – hazır (İbn Hişâm 1/187-190; fazilet hadisleri Buhârî/Müslim)
 - siyer-12: Kâbe'nin tamiri, Hacerü'l-Esved – hazır (İbn Hişâm 1/192-197; izar ve Hicr Buhârî/Müslim)
+- siyer-13: Hakkı arayanlar (dört hanîf, Zeyd b. Amr), sadık rüyalar, Hira'da inziva – hazır (İbn Hişâm 1/222-236; Zeyd hadisleri Buhârî 3826-3828, Saîd b. Zeyd 3862, vahyin başlangıcı Buhârî 3, selam veren taş Müslim). Veri: siyer_veri_13.py
 
 ## Sıradaki dersler
-13. Hanîfler, Zeyd b. Amr, Hira'da inziva; sadık rüyalar
-14. İlk vahiy (Buhârî Bed'ü'l-Vahy; Varaka'nın sahih haberi burada)
+14. İlk vahiy (Buhârî Bed'ü'l-Vahy; Varaka'nın sahih haberi burada). 13. ders “Bir melek gelecek: Oku!” cümlesiyle buna bağlanıyor.
 
 ## Transkript 2'den kullanılacak fikirler (kendi cümlemizle)
 - Cahiliye Mekke'si "vahşi" değil: ticaret merkezi, bilgili insanlar; Efendimiz bilen insanları ikna etti.
@@ -47,3 +47,6 @@ Yeni sohbette kaldığımız yerden devam etmek için.
 - Abdullah'ın vefat yeri/yolculuğu: İbn Hişâm'da yok (1/157 sadece "çok geçmeden öldü, Âmine hamileydi"); bu yüzden yazılmadı.
 - Transkript 3'ten Fil Vakası, Ümmü Eymen, süt anneler, Şakk-ı sadr ve Mevlid ayrıntıları ilgili derslere saklandı (4, 5, 6).
 - İbn Hişâm sayfaları OpenITI "Shamela0023833" dosyasından doğrulandı (PageV01Pxxx = o sayfanın başı).
+
+## Hadis metni doğrulama
+- Buhârî ve Müslim Arapça tam metin: github.com/fawazahmed0/hadith-api, editions/ara-bukhari.json ve ara-muslim.json (raw dosya indiriliyor)

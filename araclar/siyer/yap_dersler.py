@@ -710,11 +710,12 @@ ACIKLAMA_UST = '''/* ===========================================================
 SECILI = sys.argv[2:]   # ör. siyer-3; boşsa hepsi
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from siyer_veri_8_12 import D8, D9, D10, D11, D12
-for d in (D8, D9, D10, D11, D12):
+from siyer_veri_13 import D13
+for d in (D8, D9, D10, D11, D12, D13):
     d.update({"grup": GRUP, "kitap": KITAP, "kilit": {"kod": None, "not": KILIT_NOT}})
     d["kaynaklar"] = KAYNAK_ORTAK + d.pop("kaynaklar_ek")
 
-for d in (D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12):
+for d in (D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13):
     if SECILI and d['id'] not in SECILI:
         continue
     d['kilit']['kod'] = ozet(d['id'])
