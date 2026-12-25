@@ -24,12 +24,12 @@ N = {
  "Arkadaşlara şöyle sorabiliriz: Bir fabrika düşünün; bütün bantlar çalışıyor, elektrik yanıyor, işçiler koşturuyor, ama sonunda hiçbir ürün çıkmıyor. O fabrikaya ne dersiniz? Şükürsüz bir hayat da böyle: Bütün kâinat o insana çalışıyor, ama sonunda ürün yok."
 ],
 'Dairenin merkezinde hayat': [
- "Kardeşlerim, insanlık bugün milyarlarca lira harcayıp Mars’a araçlar gönderiyor. Yüz milyonlarca kilometre yol, binlerce mühendis, yıllarca emek… Ne arıyorlar? Bir damla su, bir iz hayat. Bütün bu emek, “Acaba orada hayat var mı?” sorusu için. Demek ki insan da biliyor: Kâinatta en kıymetli şey hayattır.",
- "Peki bizim dünyamızda hayat her köşede fışkırıyor. Bir avuç toprağın içinde milyonlarca canlı yaşıyor. Bir damla göl suyunda gözle görülmeyen bir şehir var. Mars’ta bir damla hayat bulunsa bütün dünya haberini yapar; burada her bahar milyarlarca hayat diriliyor, biz fark etmiyoruz bile.",
- "Ve ince bir nokta: Üstad “intihap ediyor”, yani seçiyor diyor. Seçilmek bir şereftir, ama yanında bir sorumluluk da getirir. Bir takıma seçilen oyuncu, onu seçen hocaya mahcup olmamak için çalışır. Hayat verilmiş olmak, o hayatı Verene teşekkürle yaşamayı gerektirir."
+ "Kardeşlerim, insanlık bugün milyarlarca lira harcayıp Mars’a araçlar gönderiyor. Yüz milyonlarca kilometre yol, binlerce mühendis, yıllarca emek… Ne arıyorlar? Bir damla su, bir hayat izi. Bütün bu emek, “Acaba orada hayat var mı?” sorusu için. Demek ki insan da biliyor: Kâinatta en kıymetli şey hayattır.",
+ "Oysa bizim dünyamızda hayat her köşeden fışkırıyor. Bir avuç toprağın içinde milyonlarca canlı yaşıyor. Bir damla göl suyunda gözle görülmeyen bir şehir var. Mars’ta bir damla hayat bulunsa bütün dünya haberini yapar; burada her bahar milyarlarca hayat diriliyor, biz fark etmiyoruz bile.",
+ "Ve ince bir nokta: Üstad “intihap ediyor”, yani seçiyor diyor. Seçilmek bir şereftir, ama yanında bir sorumluluk da getirir. Bir takıma seçilen oyuncu, onu seçen hocaya mahcup olmamak için çalışır. Hayat verilmiş olmak, o hayatı Veren’e teşekkürle yaşamayı gerektirir."
 ],
 'Canlıların ortasında insan': [
- "Kur’an şöyle buyurur: “Görmedin mi, Allah göklerde ve yerde ne varsa hepsini sizin hizmetinize verdi; açık ve gizli nimetlerini üzerinize bolca serdi.” (Lokmân 20) Üstad’ın “musahhar” dediği bu. İneğin sütü, arının balı, koyunun yünü, ipek böceğinin ipeği… Hepsi bizim için ücretsiz çalışan işçiler gibi.",
+ "Kur’an şöyle buyurur: “Görmediniz mi, Allah göklerde ve yerde ne varsa hepsini sizin hizmetinize verdi; açık ve gizli nimetlerini üzerinize bolca serdi.” (Lokmân 20) Üstad’ın “musahhar” dediği bu. İneğin sütü, arının balı, koyunun yünü, ipek böceğinin ipeği… Hepsi bizim için ücretsiz çalışan işçiler gibi.",
  "Fakat dikkat edelim: “Hâkim kılınmak” bize zorbalık izni vermez. Efendimiz, bir kediyi hapsedip aç bırakan bir kadının bu yüzden azaba uğradığını haber vermiştir. (Kaynak: Buhârî, Bed’ü’l-Halk; Müslim, Selâm) Susuzluktan dili dışarı sarkmış bir köpeğe su veren bir adamın da bu yüzden bağışlandığını haber vermiştir. (Kaynak: Buhârî, Müsâkât; Müslim, Selâm) Demek hâkimiyet bir emanettir. Hayvanlara iyi davranmak da şükrün bir parçasıdır.",
  "Sohbette şunu yapabiliriz: “Bu sabahki kahvaltı sofranıza kaç canlı hizmet etti?” diye soralım. Peynir için inek, yumurta için tavuk, bal için binlerce arı, zeytin için ağaç, ekmek için buğday… Saydıkça insan şaşırıyor."
 ],
@@ -59,8 +59,8 @@ N = {
 ],
 'Şükrün ölçüsü': [
  "Kardeşlerim, bu iki cümle bir terazidir; herkes kendini bu teraziye koyabilir. Şükür dilde “Elhamdülillah” demekle başlar, ama asıl ölçüsü hayatta görünür.",
- "Kanaat hakkında Efendimiz buyurur: “Zenginlik mal çokluğu değildir; asıl zenginlik gönül zenginliğidir.” (Kaynak: Buhârî, Rikak; Müslim, Zekât) Ve: “Müslüman olan, kendisine yetecek kadar rızık verilen ve Allah’ın verdiğine kanaat ettirdiği kimse kurtuluşa ermiştir.” (Kaynak: Müslim, Zekât)",
- "İsraf: Yarısı yenip çöpe atılan ekmek, boşuna akan musluk… Kur’an, “Yiyin, için, fakat israf etmeyin” buyurur. (A’râf 31) “Haram-helal demeden yemek” ise şükrün en büyük düşmanıdır. Haramla gelen lokmaya “Elhamdülillah” demek, çalınmış bir hediye için teşekkür etmeye benzer.",
+ "Kanaat hakkında Efendimiz buyurur: “Zenginlik mal çokluğu değildir; asıl zenginlik gönül zenginliğidir.” (Kaynak: Buhârî, Rikak; Müslim, Zekât) Ve: “Müslüman olan, kendisine yetecek kadar rızık verilen ve Allah’ın, verdiğine kanaat ettirdiği kimse kurtuluşa ermiştir.” (Kaynak: Müslim, Zekât)",
+ "İsraf: Yarısı yenip çöpe atılan ekmek, boşuna akan musluk… Kur’an, “Yiyin, için, fakat israf etmeyin” buyurur. (A’râf 31) “Haram-helâl demeden yemek” ise şükrün en büyük düşmanıdır. Haramla gelen lokmaya “Elhamdülillah” demek, çalınmış bir hediye için teşekkür etmeye benzer.",
  "Bir de Efendimiz’in şu tavsiyesi var: “Kendinizden aşağıda olana bakın, sizden yukarıda olana bakmayın. Bu, Allah’ın size verdiği nimeti küçümsememeniz için daha uygundur.” (Kaynak: Müslim, Zühd) Sosyal medyada hep başkalarının en güzel anlarını görüp kendi hayatımızı küçümsediğimiz bir zamanda bu hadis ne kadar yerinde!"
 ],
 'Karınca ve arı': [
@@ -75,14 +75,14 @@ N = {
  "Efendimiz, Muâz’ın elini tutup “Ey Muâz, vallahi ben seni seviyorum” dedi ve şunu tavsiye etti: “Her namazın arkasından şu duayı bırakma: Allah’ım, Seni zikretmek, Sana şükretmek ve Sana güzelce ibadet etmek için bana yardım et.” (Kaynak: Ebû Dâvûd, Vitir; Nesâî, Sehv) Şükür bile O’nun yardımıyla olur."
 ],
 'Bir “Elhamdülillah”ta iman': [
- "Bir elmaya bakın kardeşlerim. O elmanın oluşması için güneşin ısısı, yağmurun suyu, toprağın mineralleri, arıların tozlaşması, ağacın aylarca emeği lazım. Elmayı yaratan, güneşi de yağmuru da arıyı da elinde tutan olmalı. “Elhamdülillah” dediğimizde bütün bu sebepleri bir elin aletleri olarak görüyoruz. Tevhid budur.",
+ "Bir elmaya bakın kardeşlerim. O elmanın oluşması için güneşin ısısı, yağmurun suyu, toprağın mineralleri, arıların tozlaştırması, ağacın aylarca emeği lazım. Elmayı yaratan, güneşi de yağmuru da arıyı da elinde tutan olmalı. “Elhamdülillah” dediğimizde bütün bu sebepleri bir elin aletleri olarak görüyoruz. Tevhid budur.",
  "Bir incelik: Kur’an’ın ilk sûresi Fâtiha “Elhamdülillah” ile başlar. Cennet ehlinin son sözü de hamddir: “Dualarının sonu da: Hamd, âlemlerin Rabbi Allah’adır.” (Yûnus 10) Bu risale de aynı âyetle bitiyor. Hamd hem başlangıç hem sondur.",
  "Sebeplere teşekkür etmek de güzeldir; Efendimiz buyurur: “İnsanlara teşekkür etmeyen Allah’a şükretmez.” (Kaynak: Ebû Dâvûd, Edeb; Tirmizî, Birr) Garsona yemeği getirdiği için teşekkür ederiz, ama aşçıyı unutmayız. Asıl hamd ise nimetin gerçek sahibinedir."
 ],
 'Elmas mı, kömür mü?': [
  "Elmas ile kömür aynı maddedendir; ikisi de karbondur. Fark, atomların dizilişindedir. Biri dünyanın en kıymetli taşı, öbürü sobada yanan bir yakıt. Üstad’ın benzetmesi ne kadar yerinde! Aynı nimet; şükürle dizilince elmas, şükürsüz kalınca kömür.",
  "Üstad burada yemeğin yolculuğunu da anlatıyor: Özü, yani manevi kısmı yüce makamlara gider; posası aslına, toprağa döner. Şükreden için yemek bitmiyor, şekil değiştiriyor: Dünyada bir lokma, âhirette bir meyve.",
- "Şükürsüzün hâli ise şu: Lezzet biter, geriye “bitti” hüznü kalır. Bunu hepimiz yaşarız; en sevdiğimiz tatlının son lokmasında içimizde bir burukluk olur. Şükreden için o burukluk yoktur, çünkü o lokmanın değil, lokmayı Gönderen’in peşindedir; O ise hiç bitmez."
+ "Şükürsüzün hâli ise şu: Lezzet biter, geriye “bitti” hüznü kalır. Bunu hepimiz yaşarız; en sevdiğimiz tatlının son lokmasında içimizde bir burukluk olur. Şükreden için o burukluk yoktur, çünkü o lokmanın değil, lokmayı Gönderen’in peşindedir; O’nun rahmeti ise hiç bitmez."
 ],
 'Şükür insanı yükseltir': [
  "Ahsen-i takvîm ve esfel-i sâfilîn, Tîn Sûresi’nden: “Biz insanı en güzel biçimde yarattık. Sonra onu aşağıların en aşağısına indirdik. Ancak iman edip salih amel işleyenler müstesna.” (Tîn 4-6) Üstad bu iki uç arasındaki köprünün şükür olduğunu söylüyor.",
