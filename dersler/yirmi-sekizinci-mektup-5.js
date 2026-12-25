@@ -105,10 +105,10 @@ RISALE.dersEkle({
       ],
       aciklama: [
         'Kur’an şükrü defalarca soruyor: “Hâlâ şükretmeyecekler mi?” Bir şey bu kadar tekrar ediliyorsa, Allah’ın kullarından istediği en mühim iş odur.',
-        'Rahmân Sûresi’nde otuz bir kere “Rabbinizin hangi nimetlerini yalanlayabilirsiniz?” deniyor. Dikkat: “unutuyorsunuz” değil, “yalanlıyorsunuz”. Şükürsüzlük küçük bir eksik değil; nimeti verenin yokmuş gibi davranmaktır.',
+        'Rahmân Sûresi’nde otuz bir kere “Rabbinizin hangi nimetlerini yalanlayabilirsiniz?” deniyor. Dikkat: “unutuyorsunuz” değil, “yalanlıyorsunuz”. Şükürsüzlük küçük bir eksiklik değil; nimeti Veren’i yok saymaktır.',
       ],
       ornek: [
-        'Komşunuz her sabah kapınıza sıcak bir ekmek bırakıyor. Bir gün biri soruyor: “Bu ekmek nereden geliyor?” Siz de omuz silkiyorsunuz: “Bilmem, hep oluyor işte.” O an sadece teşekkür etmemiş olmuyorsunuz; o komşuyu, o sabah erkenden kalkışını, fırına gidişini yok saymış oluyorsunuz. Âyetin “yalanlıyorsunuz” demesi bundandır.',
+        'Komşunuz her sabah kapınıza sıcak bir ekmek bırakıyor. Bir gün biri soruyor: “Bu ekmek nereden geliyor?” Siz de omuz silkiyorsunuz: “Bilmem, hep oluyor işte.” O an sadece teşekkürü unutmuş olmuyorsunuz; o komşuyu, o sabah erkenden kalkışını, fırına gidişini yok saymış oluyorsunuz. Âyetin “yalanlıyorsunuz” demesi bundandır.',
         'Bir de şöyle düşünün: çocuğunuza her gün bir şey alıyorsunuz, o hiç dönüp bakmıyor. Bir gün yanınıza sokulup “sağ ol baba” diyor. O tek söz, aldığınız bütün hediyelerden kıymetli gelir. Allah’ın bizden istediği de bu: nimeti görüp “Sen verdin” demek.',
       ],
       pekistir: {
@@ -141,7 +141,7 @@ RISALE.dersEkle({
       ],
       ornek: [
         'Elinizdeki bir bardak suyun hikâyesini düşünün. Güneş denizi ısıtır, su buhar olup yükselir. Rüzgâr bulutları dağlara taşır. Yağmur düşer, toprağın ve taşların arasından süzülür, yıllarca yer altında dinlenir. Sonra bir pınardan fışkırır ve yol bulup sizin bardağınıza gelir. Bu koca zincirin ucunda siz varsınız: susadınız, içtiniz, ferahladınız. O ferahlığın ağzınızdan çıkan adı “Elhamdülillah”tır. Zincirin meyvesi işte o.',
-        'Bir ceviz ağacına bakın. Kökü toprağın derinliklerinden su çeker, gövdesi yılların yükünü taşır, yaprakları güneşi toplar. Bu emeğin hepsi bir avuç ceviz içindir. Kimse ceviz ağacına “gövdesi için” dikmez. Kâinatın gövdesi de dalları da çok büyük, ama hepsinin ucunda asılı duran meyve şükür.',
+        'Bir ceviz ağacına bakın. Kökü toprağın derinliklerinden su çeker, gövdesi yılların yükünü taşır, yaprakları güneşi toplar. Bu emeğin hepsi bir avuç ceviz içindir. Kimse ceviz ağacını “gövdesi için” dikmez. Kâinatın gövdesi de dalları da çok büyük, ama hepsinin ucunda asılı duran meyve şükür.',
       ],
       pekistir: {
         mesaj: 'Kur’an sözle, kâinat hâliyle aynı şeyi söyler: yaratılışın en mühim neticesi şükürdür. Kâinat ağacının meyvesi, kâinat fabrikasının en iyi ürünü şükür.',
@@ -158,16 +158,16 @@ RISALE.dersEkle({
     {
       baslik: 'Dairenin merkezinde hayat',
       mecitNotu: [
-        "Kardeşlerim, insanlık bugün milyarlarca lira harcayıp Mars’a araçlar gönderiyor. Yüz milyonlarca kilometre yol, binlerce mühendis, yıllarca emek… Ne arıyorlar? Bir damla su, bir iz hayat. Bütün bu emek, “Acaba orada hayat var mı?” sorusu için. Demek ki insan da biliyor: Kâinatta en kıymetli şey hayattır.",
-        "Peki bizim dünyamızda hayat her köşede fışkırıyor. Bir avuç toprağın içinde milyonlarca canlı yaşıyor. Bir damla göl suyunda gözle görülmeyen bir şehir var. Mars’ta bir damla hayat bulunsa bütün dünya haberini yapar; burada her bahar milyarlarca hayat diriliyor, biz fark etmiyoruz bile.",
-        "Ve ince bir nokta: Üstad “intihap ediyor”, yani seçiyor diyor. Seçilmek bir şereftir, ama yanında bir sorumluluk da getirir. Bir takıma seçilen oyuncu, onu seçen hocaya mahcup olmamak için çalışır. Hayat verilmiş olmak, o hayatı Verene teşekkürle yaşamayı gerektirir."
+        "Kardeşlerim, insanlık bugün milyarlarca lira harcayıp Mars’a araçlar gönderiyor. Yüz milyonlarca kilometre yol, binlerce mühendis, yıllarca emek… Ne arıyorlar? Bir damla su, bir hayat izi. Bütün bu emek, “Acaba orada hayat var mı?” sorusu için. Demek ki insan da biliyor: Kâinatta en kıymetli şey hayattır.",
+        "Oysa bizim dünyamızda hayat her köşeden fışkırıyor. Bir avuç toprağın içinde milyonlarca canlı yaşıyor. Bir damla göl suyunda gözle görülmeyen bir şehir var. Mars’ta bir damla hayat bulunsa bütün dünya haberini yapar; burada her bahar milyarlarca hayat diriliyor, biz fark etmiyoruz bile.",
+        "Ve ince bir nokta: Üstad “intihap ediyor”, yani seçiyor diyor. Seçilmek bir şereftir, ama yanında bir sorumluluk da getirir. Bir takıma seçilen oyuncu, onu seçen hocaya mahcup olmamak için çalışır. Hayat verilmiş olmak, o hayatı Veren’e teşekkürle yaşamayı gerektirir."
       ],
       sekil: {"anlatim": "Şekle bakalım. Ortada hayat var; küçük bir fidan gibi. Etrafında güneş, hava, su ve toprak duruyor. Hepsi hayata bakar, ona hizmet eder, ihtiyacını yetiştirir. Bütün düzen ortadaki misafir için kurulmuş.", "tur": "cevre", "baslik": "Ortadaki misafir: hayat", "merkez": {"ad": "Hayat", "simge": "fidan"}, "cevre": [{"ad": "Güneş", "simge": "gunes"}, {"ad": "Hava", "simge": "ruzgar"}, {"ad": "Su", "simge": "su"}, {"ad": "Toprak", "simge": "toprak"}], "alt": "Hepsi hayata bakar, hizmet eder, ihtiyacını yetiştirir."},
       metin: [
         'Çünkü, hilkat-i âlemde ((~âlemin yaratılışında)) görüyoruz ki; mevcûdât-ı âlem ((~âlemdeki bütün varlıklar)) bir dâire tarzında teşkil edilip içinde nokta-i merkeziye ((~merkez noktası)) olarak hayat halkedilmiş ((~yaratılmış)). Bütün mevcûdât ((~varlıklar)) hayata bakar, hayata hizmet eder, hayatın levâzımatını ((~gereklerini, ihtiyaçlarını)) yetiştirir. Demek kâinâtı halkeden ((~yaratan)) Zât, ondan, o hayatı intihap ediyor ((seçiyor)).',
       ],
       aciklama: [
-        'Üstad kâinatı bir daireye benzetiyor; dairenin tam ortasında hayat var. Güneş, hava, su, toprak hepsi hayata bakar, ona hizmet eder, ihtiyacını yetiştirir. Bir şeyin etrafında bütün düzen kurulmuşsa, o şey seçilmiştir: Yaratıcı, yarattıkları içinden hayatı seçmiş.',
+        'Üstad kâinatı bir daireye benzetiyor; dairenin tam ortasında hayat var. Güneş, hava, su, toprak; hepsi hayata bakar, ona hizmet eder, ihtiyacını yetiştirir. Bir şeyin etrafında bütün düzen kurulmuşsa, o şey seçilmiştir: Yaratıcı, yarattıkları içinden hayatı seçmiş.',
       ],
       ornek: [
         'Bir eve yeni bir bebek geldiğini düşünün. Birden bütün ev ona göre dönmeye başlar: uyku saatleri, yemek saatleri, odanın sıcaklığı, hatta evdeki ses. Herkes ona bakar, ona hizmet eder, ihtiyacını yetiştirir. Üstad’ın üç kelimesi tam bu: bakar, hizmet eder, yetiştirir. Ev söylemese de herkes bilir: o bebek evin en kıymetlisidir.',
@@ -188,7 +188,7 @@ RISALE.dersEkle({
     {
       baslik: 'Canlıların ortasında insan',
       mecitNotu: [
-        "Kur’an şöyle buyurur: “Görmedin mi, Allah göklerde ve yerde ne varsa hepsini sizin hizmetinize verdi; açık ve gizli nimetlerini üzerinize bolca serdi.” (Lokmân 20) Üstad’ın “musahhar” dediği bu. İneğin sütü, arının balı, koyunun yünü, ipek böceğinin ipeği… Hepsi bizim için ücretsiz çalışan işçiler gibi.",
+        "Kur’an şöyle buyurur: “Görmediniz mi, Allah göklerde ve yerde ne varsa hepsini sizin hizmetinize verdi; açık ve gizli nimetlerini üzerinize bolca serdi.” (Lokmân 20) Üstad’ın “musahhar” dediği bu. İneğin sütü, arının balı, koyunun yünü, ipek böceğinin ipeği… Hepsi bizim için ücretsiz çalışan işçiler gibi.",
         "Fakat dikkat edelim: “Hâkim kılınmak” bize zorbalık izni vermez. Efendimiz, bir kediyi hapsedip aç bırakan bir kadının bu yüzden azaba uğradığını haber vermiştir. (Kaynak: Buhârî, Bed’ü’l-Halk; Müslim, Selâm) Susuzluktan dili dışarı sarkmış bir köpeğe su veren bir adamın da bu yüzden bağışlandığını haber vermiştir. (Kaynak: Buhârî, Müsâkât; Müslim, Selâm) Demek hâkimiyet bir emanettir. Hayvanlara iyi davranmak da şükrün bir parçasıdır.",
         "Sohbette şunu yapabiliriz: “Bu sabahki kahvaltı sofranıza kaç canlı hizmet etti?” diye soralım. Peynir için inek, yumurta için tavuk, bal için binlerce arı, zeytin için ağaç, ekmek için buğday… Saydıkça insan şaşırıyor."
       ],
@@ -197,12 +197,12 @@ RISALE.dersEkle({
         'Sonra görüyoruz ki; zîhayat ((canlı)) âlemlerini bir dâire sûretinde icâd edip, insanı nokta-i merkeziyede ((~merkez noktasında)) bırakıyor. Âdeta zîhayatlardan ((~canlılardan)) maksûd olan ((~istenen)) gayeler onda temerküz ediyor ((toplanıyor)); bütün zîhayatı ((~canlıları)) onun etrafına toplayıp ona hizmetkâr ve musahhar ((emrine verilmiş)) ediyor; onu onlara hâkim ediyor. Demek Hâlık-ı Zülcelâl ((~celâl sahibi Yaratıcı)), zîhayatlar ((~canlılar)) içinde insanı intihap ediyor ((~seçiyor)), âlemde onu irâde ve ihtiyar ediyor ((~diliyor ve seçiyor)).',
       ],
       aciklama: [
-        'Dairenin içine bir daire daha: canlılar âleminin ortasında insan var. Bitkiler, hayvanlar onun hizmetine verilmiş, o da onlara hâkim kılınmış. Demek Allah canlılar içinden insanı seçmiş.',
+        'Dairenin içinde bir daire daha: canlılar âleminin ortasında insan var. Bitkiler, hayvanlar onun hizmetine verilmiş, o da onlara hâkim kılınmış. Demek Allah canlılar içinden insanı seçmiş.',
         'Bu bir kibir sebebi değil, bir borç: bu kadar ikram edilen misafirin ilk vazifesi teşekkürdür.',
       ],
       ornek: [
         'Bir kahvaltı sofrasına bakın. Ekmeğin buğdayı tarlada güneşle büyüdü, inek otu süte çevirdi, arı çiçekten bal topladı, tavuk yumurtladı, zeytin ağacı yıllarca meyve verdi. Tek bir sofranın etrafında kaç canlı, kaç mevsim çalışmış. Hepsinin ucu bir yere çıkıyor: o sofraya oturan insana.',
-        'Bir dostunuz sizi evinde misafir etse, en güzel odayı açsa, sofrayı kursa, “her şey senin hizmetinde” dese, ilk işiniz ne olur? Elbette teşekkür. Hâkim olmak, eşyayı istediğimiz gibi harcamak değil; emanete sahip çıkmak ve sahibine minnet etmektir.',
+        'Bir dostunuz sizi evinde misafir etse, en güzel odayı açsa, sofrayı kursa, “her şey senin hizmetinde” dese, ilk işiniz ne olur? Elbette teşekkür. Hâkim olmak, eşyayı istediğimiz gibi harcamak değil; emanete sahip çıkmak ve sahibine minnettar olmaktır.',
       ],
       pekistir: {
         mesaj: 'Canlılar âleminin ortasında insan var; bütün canlılar ona hizmetkâr kılınmış. Demek Allah insanı seçmiş; bu seçilmenin borcu şükürdür.',
@@ -294,7 +294,7 @@ RISALE.dersEkle({
         'Hayvan bu davete içgüdüyle koşar. İnsan ise bilerek karşılık verir: güzelliği fark eder, takdir eder, diliyle ve hâliyle şükreder. Hayatın en tatlı zevki de o şükrün içindedir.',
       ],
       ornek: [
-        'Bir kış akşamı eve giriyorsunuz; mutfaktan mercimek çorbasının kokusu geliyor. Daha kaşığı ağzınıza götürmeden içinizden bir “Maşallah” geçiyor. O koku size gönderilmiş bir davetiye: kapınıza bırakılmış, üzerinde “buyurun” yazan.',
+        'Bir kış akşamı eve giriyorsunuz; mutfaktan mercimek çorbasının kokusu geliyor. Daha kaşığı ağzınıza götürmeden içinizden bir “Maşallah” geçiyor. O koku, kapınıza bırakılmış, üzerinde “buyurun” yazan bir davetiyedir.',
         'Bahçede bir kiraz ağacına bakın: meyveyi sadece besleyici yapmak yeterdi. Ama kırmızıya boyanmış, parlatılmış, yaprakların arasına küpe gibi asılmış. Bir karpuzu açtığınızda yeşilin içinden çıkan o kırmızı, siyah çekirdeklerle süslenmiş. Kimse karpuzu “kalori” diye yemez; o güzellik sizi tebessüme, oradan da teşekküre çağırır.',
       ],
       pekistir: {
@@ -353,14 +353,14 @@ RISALE.dersEkle({
       ],
       aciklama: [
         'Aynı dil, niyete göre iki ayrı makamda olur. Şükür niyetiyle yerse, Allah’ın sonsuz rahmet mutfaklarını gezen, tadına bakıp “ne güzel yapılmış” diye hamd eden yüksek rütbeli bir müfettiştir.',
-        'Sadece nefis için, Veren’i hiç düşünmeden yerse, mide ahırının kapısında bekleyen bir kapıcıya düşer. Bu düşüş dilde kalmaz: yemek de, onu getiren bütün sebepler de değerini yitirir.',
+        'Sadece nefis için, Veren’i hiç düşünmeden yerse, mide ahırının kapısında bekleyen bir kapıcı derecesine düşer. Bu düşüş dilde kalmaz: yemek de, onu getiren bütün sebepler de değerini yitirir.',
       ],
       ornek: [
-        'Mutfakta annenizi düşünün: tencerenin kapağını açar, kaşığın ucuyla tadına bakar, gözlerini kapar, “hı, tuzu tam olmuş” der. O an dili bir müfettiştir: tadı tartar, emeği takdir eder, eksikse fark eder. Üstad diyor ki şükür niyetiyle yiyen herkesin dili böyledir; ama denetlediği mutfak Allah’ın rahmet mutfağıdır ve raporu “Elhamdülillah”tır.',
+        'Mutfakta annenizi düşünün: tencerenin kapağını açar, kaşığın ucuyla tadına bakar, gözlerini kapar, “hım, tuzu tam olmuş” der. O an dili bir müfettiştir: tadı tartar, emeği takdir eder, eksikse fark eder. Üstad diyor ki, şükür niyetiyle yiyen herkesin dili böyledir; ama denetlediği mutfak Allah’ın rahmet mutfağıdır ve raporu “Elhamdülillah”tır.',
         'Bir de televizyon karşısında ya da telefona bakarak yenen yemeği düşünün. Tabak biter, ne yediğimizi hatırlamayız. Dil o an müfettiş değil, kapıdan geleni içeri alan bir bekçidir: ne geldiğine, nereden geldiğine, kimin gönderdiğine bakmaz. Aynı dil, aynı tat duyusu; değişen tek şey niyet.',
       ],
       pekistir: {
-        mesaj: 'Şükür niyetiyle yiyen dil, Allah’ın rahmet mutfaklarının hamd eden müfettişidir. Nefis hesabına yiyen dil, mide ahırının kapıcısına düşer; rızık da onunla birlikte değerini kaybeder.',
+        mesaj: 'Şükür niyetiyle yiyen dil, Allah’ın rahmet mutfaklarının hamd eden müfettişidir. Nefis hesabına yiyen dil, mide ahırının kapıcısı derecesine düşer; rızık da onunla birlikte değerini kaybeder.',
         anahtar: ['hazine-i câmia', 'şâkir müfettiş', 'mide tavlasının kapıcısı', 'fark niyette'],
         kisa: 'Kaşığın ucuyla tadına bakıp “tuzu tam” diyen anne.',
         bosluk: [
@@ -376,8 +376,8 @@ RISALE.dersEkle({
       baslik: 'Şükrün ölçüsü',
       mecitNotu: [
         "Kardeşlerim, bu iki cümle bir terazidir; herkes kendini bu teraziye koyabilir. Şükür dilde “Elhamdülillah” demekle başlar, ama asıl ölçüsü hayatta görünür.",
-        "Kanaat hakkında Efendimiz buyurur: “Zenginlik mal çokluğu değildir; asıl zenginlik gönül zenginliğidir.” (Kaynak: Buhârî, Rikak; Müslim, Zekât) Ve: “Müslüman olan, kendisine yetecek kadar rızık verilen ve Allah’ın verdiğine kanaat ettirdiği kimse kurtuluşa ermiştir.” (Kaynak: Müslim, Zekât)",
-        "İsraf: Yarısı yenip çöpe atılan ekmek, boşuna akan musluk… Kur’an, “Yiyin, için, fakat israf etmeyin” buyurur. (A’râf 31) “Haram-helal demeden yemek” ise şükrün en büyük düşmanıdır. Haramla gelen lokmaya “Elhamdülillah” demek, çalınmış bir hediye için teşekkür etmeye benzer.",
+        "Kanaat hakkında Efendimiz buyurur: “Zenginlik mal çokluğu değildir; asıl zenginlik gönül zenginliğidir.” (Kaynak: Buhârî, Rikak; Müslim, Zekât) Ve: “Müslüman olan, kendisine yetecek kadar rızık verilen ve Allah’ın, verdiğine kanaat ettirdiği kimse kurtuluşa ermiştir.” (Kaynak: Müslim, Zekât)",
+        "İsraf: Yarısı yenip çöpe atılan ekmek, boşuna akan musluk… Kur’an, “Yiyin, için, fakat israf etmeyin” buyurur. (A’râf 31) “Haram-helâl demeden yemek” ise şükrün en büyük düşmanıdır. Haramla gelen lokmaya “Elhamdülillah” demek, çalınmış bir hediye için teşekkür etmeye benzer.",
         "Bir de Efendimiz’in şu tavsiyesi var: “Kendinizden aşağıda olana bakın, sizden yukarıda olana bakmayın. Bu, Allah’ın size verdiği nimeti küçümsememeniz için daha uygundur.” (Kaynak: Müslim, Zühd) Sosyal medyada hep başkalarının en güzel anlarını görüp kendi hayatımızı küçümsediğimiz bir zamanda bu hadis ne kadar yerinde!"
       ],
       sekil: {"anlatim": "Şekle bakalım. Bir terazinin iki kefesi. Şükür tarafında kanaat, iktisat, rıza ve memnuniyet var. Şükürsüzlük tarafında hırs, israf, hürmetsizlik, bir de haram helâl demeden yemek var. Kendimizi bu teraziye koyup bakabiliriz: hangi kefe ağır basıyor?", "tur": "ikiyan", "baslik": "Şükrün terazisi", "solBaslik": "Şükür", "sagBaslik": "Şükürsüzlük", "satirlar": [["Kanaat", "Hırs"], ["İktisat", "İsraf"], ["Rıza", "Hürmetsizlik"], ["Memnuniyet", "Haram-helâl demeden yemek"]], "solSimge": "kalp", "sagSimge": "kirik"},
@@ -391,7 +391,7 @@ RISALE.dersEkle({
       ],
       ornek: [
         'Telefonumuz gayet iyi çalışıyor, ama yeni model çıkınca elimizdeki bir anda “eski” görünüyor. Kanaat, elindekine yeniden bakabilmektir. İktisat, tabağa yiyebileceğin kadar koymaktır; yere düşen ekmeği öpüp kenara koyan dedelerimizin hâli de hürmettir.',
-        'Komşunun yeni arabasına bakıp “bizde neden yok” demek yerine, kapının önündeki eski ama bizi her gün işe, camiye götüren arabaya “Elhamdülillah” diyebilmek: rıza ve memnuniyet budur. Markette bir ürünün içindekilere bakmak, kazandığı paranın helâl olmasına dikkat etmek de şükrün ölçüsüne girer; çünkü nimeti Veren’in razı olduğu yerde kullanmak da şükürdür.',
+        'Komşunun yeni arabasına bakıp “bizde neden yok” demek yerine, kapının önündeki eski ama bizi her gün işe, camiye götüren arabaya “Elhamdülillah” diyebilmek: rıza ve memnuniyet budur. Markette bir ürünün içindekilere bakmak, kazandığımız paranın helâl olmasına dikkat etmek de şükrün ölçüsüne girer; çünkü nimeti Veren’in razı olduğu yerde kullanmak da şükürdür.',
       ],
       pekistir: {
         mesaj: 'Şükrün ölçüsü kanaat, iktisat, rıza ve memnuniyettir. Şükürsüzlüğün ölçüsü hırs, israf, hürmetsizlik ve haram-helâl demeden yemektir.',
@@ -420,16 +420,16 @@ RISALE.dersEkle({
       ],
       aciklama: [
         'Hırs hem mahrum bırakır hem alçaltır. Üstad bunu iki küçük canlıyla gösteriyor. Karınca çalışkan ve mübarektir, ama ona birkaç tane yetecekken binlercesini toplar; sanki bu hırsı yüzünden ayaklar altında kalır.',
-        'Arı ise azla yetinir; sanki kanaati yüzünden başlar üstünde uçar ve elindekinden insanlara bal ikram eder. Hırs aşağı çeker, kanaat yükseltir.',
+        'Arı ise azla yetinir; sanki kanaati sayesinde başlar üstünde uçar ve elindekinden insanlara bal ikram eder. Hırs aşağı çeker, kanaat yükseltir.',
       ],
       ornek: [
-        'Derler ki bir işçi arı bütün ömründe bir çay kaşığının on ikide biri kadar bal yapar. Kahvaltıda ekmeğe sürdüğümüz o bir kaşık bal, azla yetinen yüzlerce arının ikramıdır. Az ama bereketli; hem kendine yetiyor hem başkasına kalıyor.',
+        'Derler ki, bir işçi arı bütün ömründe bir çay kaşığının on ikide biri kadar bal yapar. Kahvaltıda ekmeğe sürdüğümüz o bir çay kaşığı bal, azla yetinen on iki arının bütün ömrünün ikramıdır. Az ama bereketli; hem kendine yetiyor hem başkasına kalıyor.',
         'Hepimiz böyle birini tanırız: çok kazanır, çok toplar, ama hep yorgun, hep eksik hisseder; çocuklarına ayıracak bir akşamı bile yoktur. Bir de az kazanan ama sofrasına her akşam bir misafir oturtan amcayı tanırız. Biri topladıkça ezilir, öbürü yetindikçe yükselir. Karınca ile arının hikâyesi, aslında bizim hikâyemiz.',
       ],
       pekistir: {
         mesaj: 'Hırs hem mahrumiyet hem zillet sebebidir: karınca birkaç tane yetecekken binlerce toplar, ayaklar altında kalır. Arı kanaat eder, başlar üstünde uçar ve bal ikram eder.',
         anahtar: ['sebeb-i mahrumiyet', 'vâsıta-i zillet', 'karınca: ayaklar altında', 'arı: başlar üstünde'],
-        kisa: 'Arının ömrü boyunca yaptığı on ikide bir kaşık bal.',
+        kisa: 'Arının ömrü boyunca yaptığı bal: bir çay kaşığının on ikide biri.',
         bosluk: [
           { cumle: 'Güyâ mübârek arı, {{kanâatinden}} dolayı başlar üstünde uçar.', yanlis: ['hırsından', 'hızından'] },
         ],
@@ -451,12 +451,12 @@ RISALE.dersEkle({
         'Hem şükrün envâı ((~çeşitleri)) var. O nev’ilerin ((~çeşitlerin)) en câmi’i ((~en kapsamlısı)) ve fihriste-i umumiyesi ((genel fihristi, içindekiler sayfası)), namazdır.',
       ],
       aciklama: [
-        '“Allah” isminden sonra en büyük isim Rahmân’dır ve bu isim rızka bakar. Rahmân isminin en açık görünen yüzü Rezzâk, yani rızık verendir. Bu yüzce yüce bir isme, sofradaki şükürle yetişilir.',
+        '“Allah” isminden sonra en büyük isim Rahmân’dır ve bu isim rızka bakar. Rahmân isminin en açık görünen yüzü Rezzâk, yani rızık verendir. Bu yüce isme, sofradaki şükürle yetişilir.',
         'Şükrün dille, kalple, bedenle pek çok çeşidi var. Hepsini bir arada toplayan, içindekiler sayfası gibi özetleyen ibadet namazdır.',
       ],
       ornek: [
         'Rahmân ismini kitapta okuyup geçeriz. Ama sabah sofrasındaki ekmek, çaydaki şeker, bahçedeki domates, hepsi o ismin bize dokunuşudur. Çocuk annesinin şefkatini sözünden çok, her gün önüne konan tabaktan anlar. Biz de Rahmân’ı en çok sofrada tanırız.',
-        'Bir kitabın içindekiler sayfasını düşünün: bütün bölümler tek sayfada sıralanmış. Namazda da öyle: dilimiz “Elhamdülillâhi Rabbil âlemîn” der, bedenimiz kıyamda, rükûda, secdede eğilir, kalbimiz huzura durur. Dille, bedenle, kalple aynı anda şükür. Günde beş kere bu sayfayı açıyoruz.',
+        'Bir kitabın içindekiler sayfasını düşünün: bütün bölümler tek sayfada sıralanmış. Namazda da öyle: dilimiz “Elhamdülillâhi Rabbi’l-âlemîn” der, bedenimiz kıyamda durur, rükûda ve secdede eğilir, kalbimiz huzur bulur. Dille, bedenle, kalple aynı anda şükür. Günde beş kere bu sayfayı açıyoruz.',
       ],
       pekistir: {
         mesaj: '“Allah” isminden sonra en büyük isim Rahmân rızka bakar; onun en açık yüzü Rezzâk’tır. Rızıktaki şükürle bu isme yetişilir. Şükrün bütün çeşitlerinin fihristi namazdır.',
@@ -473,7 +473,7 @@ RISALE.dersEkle({
     {
       baslik: 'Bir “Elhamdülillah”ta iman',
       mecitNotu: [
-        "Bir elmaya bakın kardeşlerim. O elmanın oluşması için güneşin ısısı, yağmurun suyu, toprağın mineralleri, arıların tozlaşması, ağacın aylarca emeği lazım. Elmayı yaratan, güneşi de yağmuru da arıyı da elinde tutan olmalı. “Elhamdülillah” dediğimizde bütün bu sebepleri bir elin aletleri olarak görüyoruz. Tevhid budur.",
+        "Bir elmaya bakın kardeşlerim. O elmanın oluşması için güneşin ısısı, yağmurun suyu, toprağın mineralleri, arıların tozlaştırması, ağacın aylarca emeği lazım. Elmayı yaratan, güneşi de yağmuru da arıyı da elinde tutan olmalı. “Elhamdülillah” dediğimizde bütün bu sebepleri bir elin aletleri olarak görüyoruz. Tevhid budur.",
         "Bir incelik: Kur’an’ın ilk sûresi Fâtiha “Elhamdülillah” ile başlar. Cennet ehlinin son sözü de hamddir: “Dualarının sonu da: Hamd, âlemlerin Rabbi Allah’adır.” (Yûnus 10) Bu risale de aynı âyetle bitiyor. Hamd hem başlangıç hem sondur.",
         "Sebeplere teşekkür etmek de güzeldir; Efendimiz buyurur: “İnsanlara teşekkür etmeyen Allah’a şükretmez.” (Kaynak: Ebû Dâvûd, Edeb; Tirmizî, Birr) Garsona yemeği getirdiği için teşekkür ederiz, ama aşçıyı unutmayız. Asıl hamd ise nimetin gerçek sahibinedir."
       ],
@@ -506,7 +506,7 @@ RISALE.dersEkle({
       mecitNotu: [
         "Elmas ile kömür aynı maddedendir; ikisi de karbondur. Fark, atomların dizilişindedir. Biri dünyanın en kıymetli taşı, öbürü sobada yanan bir yakıt. Üstad’ın benzetmesi ne kadar yerinde! Aynı nimet; şükürle dizilince elmas, şükürsüz kalınca kömür.",
         "Üstad burada yemeğin yolculuğunu da anlatıyor: Özü, yani manevi kısmı yüce makamlara gider; posası aslına, toprağa döner. Şükreden için yemek bitmiyor, şekil değiştiriyor: Dünyada bir lokma, âhirette bir meyve.",
-        "Şükürsüzün hâli ise şu: Lezzet biter, geriye “bitti” hüznü kalır. Bunu hepimiz yaşarız; en sevdiğimiz tatlının son lokmasında içimizde bir burukluk olur. Şükreden için o burukluk yoktur, çünkü o lokmanın değil, lokmayı Gönderen’in peşindedir; O ise hiç bitmez."
+        "Şükürsüzün hâli ise şu: Lezzet biter, geriye “bitti” hüznü kalır. Bunu hepimiz yaşarız; en sevdiğimiz tatlının son lokmasında içimizde bir burukluk olur. Şükreden için o burukluk yoktur, çünkü o lokmanın değil, lokmayı Gönderen’in peşindedir; O’nun rahmeti ise hiç bitmez."
       ],
       sekil: {"anlatim": "Şekle bakalım. Aynı nimet, iki farklı son. Şükürle yenirse nur olur, Cennet meyvesi olur; özü yüce bir makama gider, lezzeti kalıcı olur, elmas gibi değerlenir. Şükürsüz yenirse elem ve teessüf bırakır; sonu artık olur, lezzeti geçicidir, kömür gibi kararır. Nimet aynı; elmas mı kömür mü olacağını şükür belirliyor.", "tur": "ikiyan", "baslik": "Aynı nimet, iki son", "solBaslik": "Şükürle", "sagBaslik": "Şükürsüz", "satirlar": [["Nur, Cennet meyvesi", "Elem ve teessüf"], ["Özü yüce makama gider", "Sonu artık olur"], ["Kalıcı lezzet", "Geçici lezzet"], ["Elmas", "Kömür"]], "solSimge": "elmas", "sagSimge": "komur"},
       metin: [
@@ -521,7 +521,7 @@ RISALE.dersEkle({
         'Şükürsüz yiyen için tat bitince geriye “bitti” hüznü kalır, lokma da artığa döner. Üstad’ın benzetmesiyle: elmas kıymetindeki nimet kömüre dönüşür.',
       ],
       ornek: [
-        'Elmas ile kömürün ikisi de aynı maddeden, karbondan yapılmıştır. Biri parmakta parlar, öbürü eli kirletir. Fark maddede değil, dizilişte. Nimet de öyle: aynı elma, aynı tabak. Şükürle yenince elmas, şükürsüz yenince kömür.',
+        'Elmas da kömür de aynı maddeden, karbondan yapılmıştır. Biri parmakta parlar, öbürü eli kirletir. Fark maddede değil, dizilişte. Nimet de öyle: aynı elma, aynı tabak. Şükürle yenince elmas, şükürsüz yenince kömür.',
         'Çocukluğumuzdan kalan bazı yemekleri hâlâ hatırlarız: bayram sabahı annemizin yaptığı börek, dedemizin bahçesinden koparıp verdiği ilk erik. Tadı hâlâ damağımızdadır, çünkü onları fark ederek, sevinerek yedik. Geçen salı ne yediğimizi ise hatırlamayız. Şükürle yenen nimetin izi kalır; şükürsüz yenen lokma birkaç dakikalık bir tat bırakıp gider.',
       ],
       pekistir: {
@@ -550,11 +550,11 @@ RISALE.dersEkle({
       ],
       aciklama: [
         'Rızkın sevilmeye lâyık güzel bir yüzü var, ama o yüz ancak şükürle görünür. Şükürsüz bir yemek sevgisi, hayvanın yemeğe duyduğu iştahtan farksızdır.',
-        'Canlılar içinde rızka en çok muhtaç olan insandır; çünkü Allah onu bütün isimlerini yansıtan bir ayna, nimet hazinelerini tartacak aletlerle donatılmış bir yeryüzü halifesi yaratmış. Bu geniş ihtiyacı en güzel makama çıkaran şükürdür; şükür yoksa insan en aşağıya düşer.',
+        'Canlılar içinde rızka en çok muhtaç olan insandır; çünkü Allah onu bütün isimlerini yansıtan bir ayna, nimet hazinelerini tartacak aletlerle donatılmış bir yeryüzü halifesi olarak yaratmış. Bu geniş ihtiyacı en güzel makama çıkaran şükürdür; şükür yoksa insan en aşağıya düşer.',
       ],
       ornek: [
-        'Yeni doğmuş bir bebeğe bakın: yemeğe, sıcaklığa, kucağa, sevgiye, her şeye muhtaç. Bir kuzu doğar doğmaz ayağa kalkar, ama insan yavrusu yıllarca bakıma ihtiyaç duyar. Bu çok ihtiyaç bir eksiklik değil; insanı nimetin Sahibine bağlayan bir kapı.',
-        'Bir binanın asansörünü düşünün: aynı bina, aynı insan. Bir düğmeye basarsınız en üst kata çıkarsınız, öbürüne basarsınız bodruma inersiniz. İnsanın asansöründe de iki düğme var; yukarı çıkaranın adı şükür.',
+        'Yeni doğmuş bir bebeğe bakın: yemeğe, sıcaklığa, kucağa, sevgiye, her şeye muhtaç. Bir kuzu doğar doğmaz ayağa kalkar, ama insan yavrusu yıllarca bakıma ihtiyaç duyar. Bu kadar çok ihtiyaç bir eksiklik değil; insanı nimetin Sahibine bağlayan bir kapı.',
+        'Bir binanın asansörünü düşünün: aynı bina, aynı insan. Bir düğmeye basarsınız, en üst kata çıkarsınız; öbürüne basarsınız, bodruma inersiniz. İnsanın asansöründe de iki düğme var; yukarı çıkaranın adı şükür.',
       ],
       pekistir: {
         mesaj: 'Rızkın sevilmeye lâyık yüzü şükürle görünür. Rızka en çok muhtaç olan insandır; bu ihtiyacı en güzel makama çıkaran şükürdür. Şükür olmazsa insan en aşağıya düşer.',
@@ -585,8 +585,8 @@ RISALE.dersEkle({
         'Üstad bütün bahsi dört kelimede topluyor. Kulluk ve sevilme yolunun dört esası: gücünün yetmediğini bilmek (acz), her şeyde muhtaç olduğunu bilmek (fakr), O’na koşmak (şevk) ve verdiklerine şükretmek. Dördünün en büyüğü şükür.',
       ],
       ornek: [
-        'Küçük bir çocuğun babasına hâlini düşünün; elbette bir benzetme, sadece anlamak için. Kavanozun kapağını açamaz: “Ben yapamıyorum” der (acz). “Baba, sen aç” der (fakr). Babası kapıdan girince koşup boynuna atılır (şevk). Kapak açılınca da “sağ ol babacığım” der (şükür). Babayı en çok sevindiren o son cümledir.',
-        'Kulun Rabbine hâli de bu dört basamaktan geçer: gücümüzün yetmediğini görmek, her nefeste muhtaç olduğumuzu bilmek, O’na yönelmek ve her nimete “Elhamdülillah” demek.',
+        'Küçük bir çocuğun babasına karşı hâlini düşünün; elbette bir benzetme, sadece anlamak için. Kavanozun kapağını açamaz: “Ben yapamıyorum” der (acz). “Baba, sen aç” der (fakr). Babası kapıdan girince koşup boynuna atılır (şevk). Kapak açılınca da “sağ ol babacığım” der (şükür). Babayı en çok sevindiren o son cümledir.',
+        'Kulun Rabbine karşı hâli de bu dört basamaktan geçer: gücümüzün yetmediğini görmek, her nefeste muhtaç olduğumuzu bilmek, O’na yönelmek ve her nimete “Elhamdülillah” demek.',
       ],
       pekistir: {
         mesaj: 'Kulluk ve sevilme yolunun dört esası: acz, fakr, şevk ve şükür. Bunların en büyüğü şükürdür.',
