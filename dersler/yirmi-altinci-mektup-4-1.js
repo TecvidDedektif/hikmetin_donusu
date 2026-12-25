@@ -59,6 +59,17 @@ RISALE.dersEkle({
     ] },
   },
 
+  // Arapça ibarelerin Latin harfli okunuşu: Arapçanın altında görünür (seste ve takipte atlanır).
+  // Anahtar, metindeki Arapçayla harfi harfine aynı olmalı.
+  okunus: {
+    "رَبِّ الْعَالَم۪ينَ": "Rabbi’l-âlemîn.",
+    "مَرَجَ الْبَحْرَيْنِ يَلْتَقِيَانِ ۝ بَيْنَهُمَا بَرْزَخٌ لَا يَبْغِيَانِ": "Merace’l-bahreyni yeltekıyân, beynehümâ berzehun lâ yebgıyân.",
+    "اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَم۪ينَ": "Elhamdü lillâhi rabbi’l-âlemîn.",
+    "رَبُّ الْعَالَم۪ينَ": "Rabbü’l-âlemîn.",
+    "اِذَا اَرَادَ اللّٰهُ بِقَوْمٍ خَيْرًا اَبْصَرَهُمْ بِعُيُوبِ اَنْفُسِهِمْ": "İzâ erâdallâhu bi-kavmin hayran ebsarahüm bi-uyûbi enfüsihim.",
+    "وَمَٓا اُبَرِّئُ نَفْس۪ي اِنَّ النَّفْسَ لَاَمَّارَةٌ بِالسُّٓوءِ": "Ve mâ überriü nefsî, inne’n-nefse le-emmâratün bi’s-sû’."
+  },
+
   bolumler: [
     {
       baslik: 'Bir talebenin soruları',

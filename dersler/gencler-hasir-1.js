@@ -23,6 +23,7 @@ RISALE.dersEkle({
   "not": "Mecit kardeşin gençler sohbeti hazırlığı. Önce kendisi çalışacak; hazır olunca açılacak inşallah."
  },
  "okunus": {
+  "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ": "Bismillâhirrahmânirrahîm.",
   "فَانْظُرْ اِلٰٓى اٰثَارِ رَحْمَتِ اللّٰهِ كَيْفَ يُحْيِ الْاَرْضَ بَعْدَ مَوْتِهَا اِنَّ ذٰلِكَ لَمُحْيِ الْمَوْتٰى وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيرٌ": "Fenzur ilâ âsâri rahmetillâhi keyfe yuhyi’l-arda ba‘de mevtihâ, inne zâlike le-muhyi’l-mevtâ ve hüve alâ külli şey’in kadîr."
  },
  "plan": {

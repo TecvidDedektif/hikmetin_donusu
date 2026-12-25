@@ -868,7 +868,9 @@ body.aciklama-gizli .aciklama.giris-ozet { display:block }
 .kaynaklar b { display:block; color:var(--metin); margin-bottom:4px }
 
 /* Arapça ibarenin Latin harfli okunuşu (sohbette rahat okumak için) */
-.ar-okunus { display:inline; font-family:var(--f-ui); font-style:italic; font-size:.82em; color:var(--soluk); margin:0 .35em 0 .25em; letter-spacing:.01em }
+/* Arapçanın Latin okunuşu: altında, kendi satırında; sohbette uzaktan rahat okunsun diye koyu ve büyük */
+.ar-okunus { display:block; font-family:var(--f-ui); font-style:normal; font-weight:600; font-size:1em; line-height:1.5; color:var(--metin); margin:.4em 0 .2em; letter-spacing:.01em }
+.ar:has(+ .ar-okunus) { display:block; width:fit-content; max-width:100%; text-align:right; line-height:1.55; margin-top:.25em }
 
 /* ---------- Sohbet hazırlığı: hadis/olay altındaki kaynak satırı (okunmaz) ---------- */
 .kaynak-satir { display:block; margin-top:6px; font:500 13px/1.4 var(--f-ui); color:var(--varak-yazi); letter-spacing:.01em }

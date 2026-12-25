@@ -89,12 +89,12 @@ window.RISALE = {
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
 
   // Arapça harfleri ayrı yazı tipiyle göster
-  // Dersin "okunus" haritası: Arapça ibarenin hemen ardından Latin harfli okunuşu (sesli okunmaz, takipte atlanır)
+  // Dersin "okunus" haritası: Arapça ibarenin altında Latin harfli okunuşu (sesli okunmaz, takipte atlanır; tire satır sonunda bölünmez)
   var okunusH = {};
   function arapca(html) {
     return html.replace(/([؀-ۿ][؀-ۿً-ٰٟ\s]*[؀-ۿً-ٰٟ])/g, function (_, a) {
       var o = okunusH[a.replace(/\s+/g, '')];
-      return '<span class="ar" lang="ar">' + a + '</span>' + (o ? '<span class="ar-okunus">' + esc(o) + '</span>' : '');
+      return '<span class="ar" lang="ar">' + a + '</span>' + (o ? '<span class="ar-okunus">' + esc(o).replace(/-/g, '\u2011') + '</span>' : '');
     });
   }
 

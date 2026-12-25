@@ -26,6 +26,7 @@ D = {
  "ozet": "Bir saatlik gençlik sohbeti: Telefonun yüzde biri, YOLO, kışın ölüp baharda dirilen ağaçlar, cennet gibi bir memlekette biri yağmalarken öbürünün “Bunun bir sahibi var” demesi, görmediğimiz hâlde inandığımız şeyler, parmak izindeki imza, sınav salonu ve check-out günü.",
  "kilit": {"kod": None, "not": "Mecit kardeşin gençler sohbeti hazırlığı. Önce kendisi çalışacak; hazır olunca açılacak inşallah."},
  "okunus": {
+  "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ": "Bismillâhirrahmânirrahîm.",
   "فَانْظُرْ اِلٰٓى اٰثَارِ رَحْمَتِ اللّٰهِ كَيْفَ يُحْيِ الْاَرْضَ بَعْدَ مَوْتِهَا اِنَّ ذٰلِكَ لَمُحْيِ الْمَوْتٰى وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيرٌ": "Fenzur ilâ âsâri rahmetillâhi keyfe yuhyi’l-arda ba‘de mevtihâ, inne zâlike le-muhyi’l-mevtâ ve hüve alâ külli şey’in kadîr."
  },
  "plan": {

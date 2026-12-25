@@ -57,6 +57,22 @@ RISALE.dersEkle({
     ] },
   },
 
+  // Arapça ibarelerin Latin harfli okunuşu: Arapçanın altında görünür (seste ve takipte atlanır).
+  // Anahtar, metindeki Arapçayla harfi harfine aynı olmalı.
+  okunus: {
+    "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّح۪يمِ": "Bismillâhirrahmânirrahîm.",
+    "وَاِنْ مِنْ شَيْءٍ اِلَّا يُسَبِّحُ بِحَمْدِهِ": "Ve in min şey’in illâ yüsebbihu bi-hamdih.",
+    "اَفَلَا يَشْكُرُونَ اَفَلَا يَشْكُرُونَ": "Efelâ yeşkürûn, efelâ yeşkürûn.",
+    "وَسَنَجْزِي الشَّاكِر۪ينَ": "Ve se-neczi’ş-şâkirîn.",
+    "لَئِنْ شَكَرْتُمْ لَاَز۪يدَنَّكُمْ": "Lein şekertüm le-ezîdenneküm.",
+    "بَلِ اللّٰهَ فَاعْبُدْ وَكُنْ مِنَ الشَّاكِر۪ينَ": "Belillâhe fa’büd ve kün mine’ş-şâkirîn.",
+    "فَبِاَىِّ اٰلَٓاءِ رَبِّكُمَا تُكَذِّبَانِ": "Fe-bi-eyyi âlâi rabbikümâ tükezzibân.",
+    "اَللّٰهُمَّ اجْعَلْنَا مِنَ الشَّاكِر۪ينَ بِرَحْمَتِكَ يَا اَرْحَمَ الرَّاحِم۪ينَ": "Allâhümme’c’alnâ mine’ş-şâkirîn, bi-rahmetike yâ erhame’r-râhimîn.",
+    "سُبْحَانَكَ لَا عِلْمَ لَنَٓا اِلَّا مَا عَلَّمْتَنَٓا اِنَّكَ اَنْتَ الْعَل۪يمُ الْحَك۪يمُ": "Sübhâneke lâ ilme lenâ illâ mâ allemtenâ, inneke ente’l-alîmü’l-hakîm.",
+    "اَللّٰهُمَّ صَلِّ وَسَلِّمْ عَلٰى سَيِّدِنَا مُحَمَّدٍ سَيِّدِ الشَّاكِر۪ينَ وَالْحَامِد۪ينَ وَعَلٰى اٰلِهِ وَصَحْبِهِ اَجْمَع۪ينَ اٰم۪ينَ": "Allâhümme salli ve sellim alâ seyyidinâ Muhammedin seyyidi’ş-şâkirîne ve’l-hâmidîn, ve alâ âlihî ve sahbihî ecmaîn. Âmîn.",
+    "وَاٰخِرُ دَعْوٰيهُمْ اَنِ الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَم۪ينَ": "Ve âhiru da’vâhüm eni’l-hamdü lillâhi rabbi’l-âlemîn."
+  },
+
   bolumler: [
     {
       baslik: 'Başlık',
