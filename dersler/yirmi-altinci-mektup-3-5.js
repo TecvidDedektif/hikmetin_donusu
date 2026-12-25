@@ -22,6 +22,13 @@ RISALE.dersEkle({
   baslik: 'Beşinci Mesele: Körü Körüne Taklit',
   ozet: 'Yirmi Altıncı Mektup, Üçüncü Mebhas: Avrupa’yı körü körüne taklit neden yanlış? Üç sebep ve İslâm ile Hıristiyanlık arasındaki farkın sırrı.',
 
+  // Arapça ibarelerin Latin harfli okunuşu: Arapçanın altında görünür (seste ve takipte atlanır).
+  // Anahtar, metindeki Arapçayla harfi harfine aynı olmalı.
+  okunus: {
+    "اَفَلَا يَعْقِلُونَ ٭ اَفَلَا يَتَفَكَّرُونَ ٭ اَفَلَا يَتَدَبَّرُونَ": "Efelâ ya’kılûn, efelâ yetefekkerûn, efelâ yetedebberûn.",
+    "اِتَّخَذُٓوا اَحْبَارَهُمْ وَرُهْبَانَهُمْ اَرْبَابًا مِنْ دُونِ اللّٰهِ": "İttehazû ahbârahüm ve ruhbânehüm erbâben min dûnillâh."
+  },
+
   bolumler: [
     {
       baslik: 'Körü körüne taklit',

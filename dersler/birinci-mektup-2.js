@@ -21,6 +21,12 @@ RISALE.dersEkle({
   baslik: 'Birinci Mektup: Ölüm Nasıl Nimet Olur?',
   ozet: 'İkinci Suâl: ölüm de hayat gibi yaratılmıştır. Çekirdek ve sümbül misali, nimet oluşunun dört yönü.',
 
+  // Arapça ibarelerin Latin harfli okunuşu: Arapçanın altında görünür (seste ve takipte atlanır).
+  // Anahtar, metindeki Arapçayla harfi harfine aynı olmalı.
+  okunus: {
+    "اَلَّذ۪ي خَلَقَ الْمَوْتَ وَالْحَيٰوةَ لِيَبْلُوَكُمْ اَيُّكُمْ اَحْسَنُ عَمَلًا": "Ellezî halaka’l-mevte ve’l-hayâte li-yeblüveküm eyyüküm ahsenü amelâ."
+  },
+
   bolumler: [
     {
       baslik: 'Soru',

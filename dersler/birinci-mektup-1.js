@@ -22,6 +22,13 @@ RISALE.dersEkle({
   baslik: 'Birinci Mektup: Hayatın Beş Tabakası',
   ozet: 'Hızır (as) hayatta mı? Cevap, hayatın beş basamağı üzerinden.',
 
+  // Arapça ibarelerin Latin harfli okunuşu: Arapçanın altında görünür (seste ve takipte atlanır).
+  // Anahtar, metindeki Arapçayla harfi harfine aynı olmalı.
+  okunus: {
+    "بِاسْمِهِ سُبْحَانَهُ": "Bismihî sübhânehû.",
+    "وَاِنْ مِنْ شَيْءٍ اِلَّا يُسَبِّحُ بِحَمْدِهِ": "Ve in min şey’in illâ yüsebbihu bi-hamdih."
+  },
+
   bolumler: [
     {
       baslik: 'Başlık',
