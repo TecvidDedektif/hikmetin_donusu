@@ -6,9 +6,9 @@
    son hali açılır.
    ============================================================ */
 
-var ONBELLEK = 'risale-v41';
+var ONBELLEK = 'risale-v42';
 var TEMEL = [
-  './', 'index.html', 'css/stil.css', 'js/risale.js', 'js/sekiller.js', 'js/pekistir.js', 'js/ses.js', 'js/takip.js', 'js/fon.js', 'js/oyunlar.js', 'oyun/kelimeler.js', 'ses/liste.js', 'dersler/alimler.js', 'dersler/liste.js', 'dersler/nl/liste.js', 'dersler/lugat.js',
+  './', 'index.html', 'css/stil.css', 'js/risale.js', 'js/sekiller.js', 'js/pekistir.js', 'js/ses.js', 'js/takip.js', 'js/fon.js', 'js/oyunlar.js', 'oyun/kelimeler.js', 'ses/liste.js', 'dersler/alimler.js', 'dersler/liste.js', 'dersler/nl/liste.js', 'dersler/soru/liste.js', 'dersler/lugat.js',
   'manifest.webmanifest', 'ikon/ikon-192.png',
   'fonts/literata-latin-wght-normal.woff2', 'fonts/literata-latin-ext-wght-normal.woff2',
   'fonts/figtree-latin-wght-normal.woff2', 'fonts/figtree-latin-ext-wght-normal.woff2',
