@@ -22,6 +22,10 @@ window.RISALE = {
   dersEkle: function (d) { this.dersler[d.id] = d; this.asil[d.id] = d; },
   ceviriEkle: function (c) { this.ceviri[c.id] = c; },
   nlListe: function (l) { this.nlSira = l; },
+  soruCevap: {},     // etkileşimli sohbet soruları: dersler/soru/<ders>.js
+  soruSira: [],
+  soruListe: function (l) { this.soruSira = l; },
+  soruCevapEkle: function (id, l) { this.soruCevap[id] = l; },
   liste: function (l) { this.sira = l; },
   lugatEkle: function (o) { Object.assign(this.ekLugat, o); },
 };
@@ -53,7 +57,7 @@ window.RISALE = {
     'Sana verilen 4 haneli kodu yaz; o kodla açılan dersler burada görünür.': 'Typ de 4-cijferige code die je gekregen hebt; de lessen die ermee opengaan, verschijnen hier.',
     'Aç': 'Openen', 'Bu kodla açılan ders yok.': 'Met deze code gaat geen les open.',
     'Sadece sende açık': 'Alleen voor jou open', 'Önce kısaca': 'Eerst in het kort', 'Açıklama': 'Uitleg', 'Günlük hayattan': 'Uit het dagelijks leven',
-    'Not yaz': 'Notitie', 'Paylaş': 'Delen', 'Sohbet için sorular': 'Vragen voor het gesprek', 'Bu derste faydalanılan sohbetler': 'Bronnen van deze les',
+    'Not yaz': 'Notitie', 'Paylaş': 'Delen', 'Sohbet için sorular': 'Vragen voor het gesprek', 'Soruyu oku, sana en yakın cevabı seç.': 'Lees de vraag en kies het antwoord dat het dichtst bij jou ligt.', 'Soruları liste hâlinde gör': 'Bekijk de vragen als lijst', 'Soru': 'Vraag', 'Sonraki soru': 'Volgende vraag', 'Baştan başla': 'Opnieuw beginnen', 'Bu derste faydalanılan sohbetler': 'Bronnen van deze les',
     'Kelime anlamları ve açıklamalar sohbet hazırlığı içindir; asıl metin esastır.': 'De woordverklaringen en uitleg zijn een hulp; de oorspronkelijke tekst is leidend.',
     'Sohbet modu': 'Voorleesmodus', 'Sohbet modundan çık': 'Voorleesmodus sluiten', 'Takip': 'Meelezen',
     'Anlam': 'Betekenis', 'Örnek': 'Voorbeeld', 'Yazıyı küçült': 'Tekst kleiner', 'Yazıyı büyüt': 'Tekst groter',
@@ -596,7 +600,15 @@ window.RISALE = {
     var kaynaklar = d.kaynaklar && d.kaynaklar.length
       ? '<aside class="kaynaklar"><b>' + T('Bu derste faydalanılan sohbetler') + '</b>' + d.kaynaklar.map(function (k) { return '<div>' + esc(k) + '</div>'; }).join('') + '</aside>'
       : '';
-    var sorular = d.sorular && d.sorular.length
+    // Sohbet soruları: dersler/soru/<ders>.js varsa etkileşimli (soru, cevap seç, karşılık), yoksa düz liste
+    var sc = R.soruCevap[d.id];
+    var sorular = sc && sc.length
+      ? '<section class="sorular sc"><h2>' + T('Sohbet için sorular') + '</h2>' +
+        '<p class="sc-acik">' + T('Soruyu oku, sana en yakın cevabı seç.') + '</p>' +
+        '<div class="sc-balonlar" aria-live="polite"></div><div class="sc-alt"></div>' +
+        '<details class="sc-liste"><summary>' + T('Soruları liste hâlinde gör') + '</summary><ol>' +
+        sc.map(function (q) { return '<li>' + esc(q.soru) + '</li>'; }).join('') + '</ol></details></section>'
+      : d.sorular && d.sorular.length
       ? '<section class="sorular"><h2>' + T('Sohbet için sorular') + '</h2><ol>' + d.sorular.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></section>'
       : '';
 
@@ -612,6 +624,7 @@ window.RISALE = {
       '<p class="alt-not">' + T('Kelime anlamları ve açıklamalar sohbet hazırlığı içindir; asıl metin esastır.') + '</p>';
 
     if (R.pekistir) R.pekistir.bagla(govde, d);
+    if (sc && sc.length) soruCevapKur(govde.querySelector('.sc'), sc);
     govde.querySelectorAll('[data-genc-dil]').forEach(function (b) {
       b.addEventListener('click', function () {
         var k = b.dataset.gencDil;
@@ -629,6 +642,50 @@ window.RISALE = {
     govde.querySelectorAll('[data-paylas]').forEach(function (b) {
       b.addEventListener('click', function () { paylas(d, Number(b.dataset.paylas), b); });
     });
+  }
+
+  // Etkileşimli sohbet soruları (Ahi Evran sitesindeki sohbet bloğu gibi):
+  // soru balonu çıkar, okuyan bir cevap seçer, seçtiği cevaba göre karşılık gelir.
+  // Soru: { soru, cevaplar: [{ cevap, tepki }], sonra (her cevaptan sonra gelen ortak söz, isteğe bağlı) }
+  function soruCevapKur(kok, liste) {
+    var balonlar = kok.querySelector('.sc-balonlar'), alt = kok.querySelector('.sc-alt'), i = 0;
+    var azHareket = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function ekle(html, sinif) {
+      var b = document.createElement('div');
+      b.className = 'sc-balon' + (sinif ? ' ' + sinif : '');
+      b.innerHTML = html;
+      balonlar.appendChild(b);
+    }
+    function gorunsun() { alt.scrollIntoView({ block: 'nearest', behavior: azHareket ? 'auto' : 'smooth' }); }
+    function odak() { var b = alt.querySelector('button'); if (b) b.focus({ preventScroll: true }); }
+    function sor() {
+      var q = liste[i];
+      ekle('<span class="sc-no">' + T('Soru') + ' ' + (i + 1) + ' / ' + liste.length + '</span>' + esc(q.soru), 'soru');
+      alt.innerHTML = '<div class="sc-cevaplar">' + q.cevaplar.map(function (c, ci) {
+        return '<button type="button" class="sc-cevap" data-c="' + ci + '">' + esc(c.cevap) + '</button>';
+      }).join('') + '</div>';
+      alt.querySelectorAll('.sc-cevap').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var c = q.cevaplar[Number(b.dataset.c)];
+          ekle(esc(c.cevap), 'ben');
+          if (c.tepki) ekle(esc(c.tepki));
+          if (q.sonra) ekle(esc(q.sonra), 'sonra');
+          i++;
+          devam(); gorunsun(); odak();
+        });
+      });
+    }
+    function devam() {
+      if (i >= liste.length) {
+        alt.innerHTML = '<button type="button" class="dugme sc-bastan">' + T('Baştan başla') + '</button>';
+        alt.querySelector('button').addEventListener('click', function () { basla(); kok.scrollIntoView({ block: 'start', behavior: azHareket ? 'auto' : 'smooth' }); odak(); });
+        return;
+      }
+      alt.innerHTML = '<button type="button" class="dugme ana-dugme sc-sonraki">' + T('Sonraki soru') + '</button>';
+      alt.querySelector('button').addEventListener('click', function () { sor(); gorunsun(); odak(); });
+    }
+    function basla() { balonlar.innerHTML = ''; i = 0; sor(); }
+    basla();
   }
 
   // Not yazma: bölümdeki her paragraf için bir kutu açılır
@@ -852,12 +909,12 @@ window.RISALE = {
   });
 
   document.addEventListener('DOMContentLoaded', function () {
-    var dosyalar = ['lugat'].concat(R.sira, R.nlSira.map(function (id) { return 'nl/' + id; }));
+    var dosyalar = ['lugat'].concat(R.sira, R.nlSira.map(function (id) { return 'nl/' + id; }), R.soruSira.map(function (id) { return 'soru/' + id; }));
     Promise.all(dosyalar.map(function (id) {
       return new Promise(function (bitti) {
         var s = document.createElement('script');
         s.src = 'dersler/' + id + '.js';
-        s.onload = function () { if (id !== 'lugat' && id.indexOf('nl/') !== 0 && !R.dersler[id]) hatalar.push('dersler/' + id + '.js içinde id, dosya adıyla aynı olmalı.'); bitti(); };
+        s.onload = function () { if (id !== 'lugat' && id.indexOf('/') === -1 && !R.dersler[id]) hatalar.push('dersler/' + id + '.js içinde id, dosya adıyla aynı olmalı.'); bitti(); };
         s.onerror = function () { hatalar.push('dersler/' + id + '.js bulunamadı.'); bitti(); };
         document.head.appendChild(s);
       });

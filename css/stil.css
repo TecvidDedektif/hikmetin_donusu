@@ -111,6 +111,24 @@ a:focus-visible, button:focus-visible { outline:3px solid var(--anlam); outline-
 .sorular { margin-top:30px; border-top:1px solid var(--cizgi); padding-top:24px }
 .sorular h2 { font-family:var(--f-metin); font-weight:650; font-size:calc(var(--boyut) * 1.25); margin:0 0 10px }
 .sorular li { font-size:var(--boyut); line-height:1.6; margin-bottom:.5em }
+/* Etkileşimli sohbet soruları: balonlar */
+.sc-acik { font-family:var(--f-ui); color:var(--soluk); font-size:15px; margin:0 0 14px }
+.sc-balonlar { display:grid; gap:10px; justify-items:start }
+.sc-balon { max-width:min(94%,60ch); background:var(--ornek-zemin); border-radius:16px 16px 16px 4px; padding:10px 14px; font-size:var(--boyut); line-height:1.55; animation:sc-gir .2s ease-out }
+.sc-balon.soru { max-width:100%; background:var(--cilt); color:var(--kagit); border-radius:16px; padding:12px 16px 14px; font-family:var(--f-metin); font-weight:600 }
+.sc-no { display:block; font:700 12px/1.2 var(--f-ui); letter-spacing:.06em; text-transform:uppercase; color:var(--varak); margin-bottom:6px }
+.sc-balon.ben { justify-self:end; background:var(--kart); border:2px solid var(--cilt); border-radius:16px 16px 4px 16px; font-family:var(--f-ui); font-weight:650 }
+.sc-balon.sonra { max-width:100%; background:none; border-left:4px solid var(--varak); border-radius:0; padding:2px 0 2px 12px; font-weight:650 }
+.sc-alt { margin-top:14px; scroll-margin-bottom:110px }
+.sc-cevaplar { display:grid; gap:8px }
+.sc-cevap { font:650 16px/1.35 var(--f-ui); text-align:left; border:2px solid var(--cilt); background:var(--kart); color:var(--metin); border-radius:14px 14px 4px 14px; padding:11px 14px; cursor:pointer }
+.sc-cevap:hover { background:var(--ornek-zemin) }
+.sc-liste { margin-top:18px; font-family:var(--f-ui); font-size:15px; color:var(--soluk) }
+.sc-liste summary { cursor:pointer }
+.sc-liste ol { margin-top:8px }
+.sc-liste li { font-size:15px }
+@keyframes sc-gir { from { opacity:0; transform:translateY(6px) } to { opacity:1; transform:none } }
+@media (prefers-reduced-motion: reduce) { .sc-balon { animation:none } }
 
 /* Sohbet planı: dersin başında açılıp kapanan kutu */
 .plan { margin:14px 0 22px; background:var(--kart); border:1px solid var(--cizgi); border-radius:14px; padding:4px 16px 14px }
