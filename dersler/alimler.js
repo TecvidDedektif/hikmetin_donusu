@@ -33,7 +33,8 @@ RISALE.alimler = [
     eserler: [
       { id: 'sozler', ad: 'Sözler', kitap: 'Sözler', tanit: 'İman hakikatlerini temsil ve hikâyelerle anlatan risaleler.', nl: { ad: 'Sözler (De Woorden)', tanit: 'Verhandelingen die de geloofswaarheden uitleggen met vergelijkingen en verhalen.' } },
       { id: 'gencler-hasir', ad: 'Gençlerle Haşir', alt: 'Onuncu Söz’den', grup: 'Gençlerle Haşir', tanit: 'Haşir Risalesi’ni gençlerle, günlük hayattan örneklerle konuşuyoruz: her biri bir saatlik sohbet.', nl: { ad: 'De Wederopstanding met jongeren', alt: 'Uit het Tiende Woord', tanit: 'We bespreken de Verhandeling over de Wederopstanding met jongeren, met voorbeelden uit het dagelijks leven: elk een gesprek van een uur.' } },
-      { id: 'mektubat', ad: 'Mektûbât', kitap: 'Mektûbât', tanit: 'Talebelerinin sorularına cevap olarak yazılmış mektuplar.', nl: { ad: 'Mektûbât (De Brieven)', tanit: 'Brieven, geschreven als antwoord op de vragen van zijn leerlingen.' } }
+      { id: 'mektubat', ad: 'Mektûbât', kitap: 'Mektûbât', tanit: 'Talebelerinin sorularına cevap olarak yazılmış mektuplar.', nl: { ad: 'Mektûbât (De Brieven)', tanit: 'Brieven, geschreven als antwoord op de vragen van zijn leerlingen.' } },
+      { id: 'lemalar', ad: 'Lem’alar', kitap: 'Lem’alar', tanit: 'Sabır, ihlâs, iktisat ve hastalık gibi hayatın içinden konular: kalbe şifa olan parıltılar.', nl: { ad: 'Lem’alar (De Flitsen)', tanit: 'Onderwerpen uit het leven zelf, zoals geduld, oprechtheid, matigheid en ziekte: flitsen die het hart genezen.' } }
     ]
   },
   {
