@@ -883,6 +883,8 @@ body.aciklama-gizli .aciklama.giris-ozet { display:block }
 .bolum.parca .bolum-araclar [data-paylas] { display:none }
 .bolum.parca.dinleniyor::before { top:10px }
 .kaynaklar { margin-top:28px; padding:14px 16px; border:1px solid var(--cizgi); border-radius:14px; font-size:14px; color:var(--soluk) }
+.tam-metin { margin:24px 0 0; text-align:center }
+.tam-metin .dugme { display:inline-block; text-decoration:none }
 .kaynaklar b { display:block; color:var(--metin); margin-bottom:4px }
 
 /* Arapça ibarenin Latin harfli okunuşu (sohbette rahat okumak için) */

@@ -77,6 +77,7 @@ sw.js, manifest.webmanifest  internetsiz çalışma ve kurulum
    Anlamı daha önce bir derste yazılmış kelimede boş parantez yeter: `tenvir (())`. Anlam lügatten gelir; hiçbir derste olmayan kelimeleri `dersler/lugat.js` dosyasına yaz.
    Anlamı sayfada göstermek ve sesli okumada okutmak istemezsen başına `~` koy: `kayıtlarla ((~sınırlarla))`, `tenvir ((~))`. Kelime lügatte ve kelime kartlarında yine çıkar. Derslerde anlamlar sadece gerçekten zor kelimelerde ve dersteki ilk geçişte görünür; diğerleri böyle gizlidir. Birini göstermek için `~` işaretini sil.
 3. `dersler/liste.js` dosyasına yeni dersin adını ekle.
+   Derste metnin sadece bir kısmı okunuyorsa, tamamının adresini `tamMetin: { ad: '...', url: 'https://...' }` ile ver; bölümlerin altında düğme olarak görünür.
 4. İstersen derse bir sohbet planı ekle (`plan`): bir açılış sorusu, iki üç ana nokta (her birinde tek cümlelik mesaj, kısa bir hikâye ve metindeki bölümün numarası) ve bir kapanış. Plan, ders sayfasının başında açılıp kapanan bir kutuda görünür. Örnek: `dersler/yirmi-altinci-mektup-4-1.js`.
 
 ## Pekiştirme ve şekil eklemek (isteğe bağlı)

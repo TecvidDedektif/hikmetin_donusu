@@ -600,6 +600,9 @@ window.RISALE = {
     var kaynaklar = d.kaynaklar && d.kaynaklar.length
       ? '<aside class="kaynaklar"><b>' + T('Bu derste faydalanılan sohbetler') + '</b>' + d.kaynaklar.map(function (k) { return '<div>' + esc(k) + '</div>'; }).join('') + '</aside>'
       : '';
+    // Metnin tamamına bağlantı: tamMetin: { ad, url } (derste sadece kısa parçalar okunuyorsa)
+    var tamMetin = d.tamMetin && /^https:\/\//.test(d.tamMetin.url)
+      ? '<p class="tam-metin"><a class="dugme" href="' + esc(d.tamMetin.url) + '" target="_blank" rel="noopener">' + esc(d.tamMetin.ad) + ' ↗</a></p>' : '';
     // Sohbet soruları: dersler/soru/<ders>.js varsa etkileşimli (soru, cevap seç, karşılık), yoksa düz liste
     var sc = R.soruCevap[d.id];
     var sorular = sc && sc.length
@@ -620,7 +623,7 @@ window.RISALE = {
       '<nav class="icindekiler-kap" aria-label="Bölümler"><ul class="icindekiler">' + icindekiler + '</ul></nav></header>' +
       (kilitVar(d) ? '<div class="kilit-serit">' + KILIT_SVG + '<span>' + T('Bu ders arkadaşlara kilitli, bu telefonda açık.') + '</span><button type="button" class="kucuk" id="tekrar-kilitle">' + T('Tekrar kilitle') + '</button></div>' : '') +
       (dil === 'nl' && d.dil !== 'nl' ? '<p class="cevrilmedi" lang="nl">' + T('Bu dersin Hollandacası henüz hazır değil; aşağıda Türkçesi var.') + '</p>' : '') +
-      hataKutusu() + plan + gencler + bolumler + sorular + kaynaklar +
+      hataKutusu() + plan + gencler + bolumler + tamMetin + sorular + kaynaklar +
       '<p class="alt-not">' + T('Kelime anlamları ve açıklamalar sohbet hazırlığı içindir; asıl metin esastır.') + '</p>';
 
     if (R.pekistir) R.pekistir.bagla(govde, d);

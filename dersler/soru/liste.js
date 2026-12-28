@@ -9,4 +9,8 @@ RISALE.soruListe([
   'birinci-mektup-1',
   'dilin-afetleri-1',
   'siyer-13',
+  'birinci-lema',
+  'ikinci-lema-1',
+  'ikinci-lema-2',
+  'ikinci-lema-3',
 ]);
