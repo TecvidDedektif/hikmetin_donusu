@@ -22,6 +22,7 @@ RISALE.liste([
   'nasil-dayandin-ya-resulallah',
   'onuncu-soz-1',
   'gencler-hasir-1',
+  'gencler-asa-1',
   'dilin-afetleri-0',
   'dilin-afetleri-1',
   'dilin-afetleri-2',
