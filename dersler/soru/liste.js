@@ -13,4 +13,5 @@ RISALE.soruListe([
   'ikinci-lema-1',
   'ikinci-lema-2',
   'ikinci-lema-3',
+  'gencler-asa-1',
 ]);
