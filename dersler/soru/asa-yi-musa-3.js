@@ -1,4 +1,4 @@
-/* Asâ-yı Mûsâ 3: Darağacı mı, Terhis Tezkeresi mi? · sohbet soruları */
+/* Darağacı mı, Terhis Tezkeresi mi? · sohbet soruları */
 RISALE.soruCevapEkle('asa-yi-musa-3', [
   {
     soru: 'Ölümü düşündüğünde içinde en çok ne var?',

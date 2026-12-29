@@ -728,6 +728,8 @@ body.oyun .cubuk { display:none }
 .dersler > h2 { display:flex; align-items:baseline; gap:8px; font-family:var(--f-metin); font-weight:650; font-size:22px; margin:0 0 10px }
 .dersler > h2 small { font:650 13px var(--f-ui); color:var(--soluk) }
 .ders-liste { background:var(--kart); border:1px solid var(--cizgi); border-radius:18px; overflow:hidden }
+.kisim-bas { font-size:.95rem; font-weight:600; color:var(--alim, #1f4a40); margin:1.4rem .3rem .55rem; letter-spacing:.01em }
+.kisim-bas:first-of-type { margin-top:.4rem }
 .ders-kart { position:relative; display:block; padding:16px 18px 16px 24px; text-decoration:none; color:inherit }
 .ders-kart + .ders-kart { border-top:1px solid var(--cizgi) }
 .ders-kart::before { content:''; position:absolute; left:0; top:16px; bottom:16px; width:4px; border-radius:0 4px 4px 0; background:var(--cilt); opacity:.85 }

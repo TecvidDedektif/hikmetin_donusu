@@ -1,4 +1,4 @@
-/* Asâ-yı Mûsâ 2: Yirmi Dört Saatin Bir Saati · sohbet soruları */
+/* Yirmi Dört Saatin Bir Saati · sohbet soruları */
 RISALE.soruCevapEkle('asa-yi-musa-2', [
   {
     soru: 'Beş vakit namaz günde bir saat bile tutmuyor. Seni en çok hangi vakit zorluyor?',

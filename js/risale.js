@@ -49,7 +49,7 @@ window.RISALE = {
     'Ana sayfa': 'Startpagina', 'Ara': 'Zoek', 'Lügat': 'Woorden', 'Tekrar': 'Herhaal', 'Oyun': 'Spel',
     'Âlimlerin eserlerinden dersler. Metni oku, sesli dinle, günlük hayata taşı.': 'Lessen uit de werken van geleerden. Lees de tekst, luister en neem het mee in je dagelijks leven.',
     'Kaldığın dersten devam et': 'Ga verder waar je gebleven was', 'Okumaya başla': 'Begin met lezen',
-    'Yeni eklenenler': 'Nieuw toegevoegd', 'Âlimler': 'Geleerden', 'ders': 'lessen', 'Eserleri': 'Werken', 'Dersler': 'Lessen',
+    'Yeni eklenenler': 'Nieuw toegevoegd', 'Âlimler': 'Geleerden', 'ders': 'lessen', 'Eserleri': 'Werken', 'Dersler': 'Lessen', 'Diğer dersler': 'Overige lessen', 'Sohbetler': 'Gesprekken',
     'dk dinleme': 'min luisteren', 'Sohbet hazırlıklarım': 'Mijn voorbereidingen', 'Notlarım': 'Mijn notities',
     'notun var.': 'notities.', 'Henüz notun yok.': 'Je hebt nog geen notities.',
     'Notlar sadece bu telefonda durur. Telefon değiştirmeden ya da tarayıcıyı temizlemeden önce yedek al.': 'Notities staan alleen op deze telefoon. Maak een back-up voordat je van telefoon wisselt of je browser leegmaakt.',
@@ -376,8 +376,8 @@ window.RISALE = {
     }).join('');
     govde.innerHTML = '<div class="ana alim-sayfa"><header class="alim-bas" style="--alim:' + esc(a.renk) + '">' +
       '<span class="alim-ar" lang="ar" dir="rtl">' + esc(a.ar) + '</span><h1>' + esc(a.ad) + '</h1>' +
-      '<p class="alim-lakap">' + esc(L(a, 'lakap')) + ' · ' + esc(a.omur) + '</p><p class="alim-tanit">' + esc(L(a, 'tanit')) + '</p></header>' +
-      '<section class="dersler"><h2>' + T('Eserleri') + '</h2><div class="eser-liste">' + eserHtml + '</div></section></div>';
+      '<p class="alim-lakap">' + esc(L(a, 'lakap')) + (a.omur ? ' · ' + esc(a.omur) : '') + '</p><p class="alim-tanit">' + esc(L(a, 'tanit')) + '</p></header>' +
+      '<section class="dersler"><h2>' + T(a.eserBaslik || 'Eserleri') + '</h2><div class="eser-liste">' + eserHtml + '</div></section></div>';
   }
   function eserSayfasi(id) {
     var e = null, a = null;
@@ -387,9 +387,22 @@ window.RISALE = {
     ustCiz('<a class="geri" href="#/alim/' + esc(a.id) + '">‹ ' + esc(a.ad) + '</a>');
     cubuk.hidden = true;
     var ids = eserDersleri(e);
-    govde.innerHTML = '<div class="ana eser-sayfa"><header class="eser-bas" style="--alim:' + esc(a.renk) + '"><small>' + esc(a.ad) + '</small>' +
+    govde.innerHTML = '<div class="ana eser-sayfa" style="--alim:' + esc(a.renk) + '"><header class="eser-bas"><small>' + esc(a.ad) + '</small>' +
       '<h1>' + esc(L(e, 'ad')) + '</h1>' + (L(e, 'alt') ? '<p class="eser-altbas">' + esc(L(e, 'alt')) + '</p>' : '') + '<p>' + esc(L(e, 'tanit') || '') + '</p></header>' +
-      '<section class="dersler"><h2>' + T('Dersler') + ' <small>' + ids.length + '</small></h2><div class="ders-liste">' + ids.map(dersKarti).join('') + '</div></section></div>';
+      '<section class="dersler"><h2>' + T('Dersler') + ' <small>' + ids.length + '</small></h2>' + kisimliListe(e, ids) + '</section></div>';
+  }
+  // Eserin kısımları varsa dersler kitabın kendi sırasıyla, başlık başlık; kısmı yazılmayanlar sonda
+  function kisimliListe(e, ids) {
+    if (!e.kisimlar || !e.kisimlar.length) return '<div class="ders-liste">' + ids.map(dersKarti).join('') + '</div>';
+    var kalan = ids.slice(), html = '';
+    e.kisimlar.forEach(function (k) {
+      var kids = (k.dersler || []).filter(function (id) { return ids.indexOf(id) >= 0; });
+      if (!kids.length) return;
+      kids.forEach(function (id) { kalan.splice(kalan.indexOf(id), 1); });
+      html += '<h3 class="kisim-bas">' + esc(L(k, 'ad')) + '</h3><div class="ders-liste">' + kids.map(dersKarti).join('') + '</div>';
+    });
+    if (kalan.length) html += '<h3 class="kisim-bas">' + T('Diğer dersler') + '</h3><div class="ders-liste">' + kalan.map(dersKarti).join('') + '</div>';
+    return html;
   }
 
   // ---------- Ana sayfa ----------

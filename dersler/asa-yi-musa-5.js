@@ -1,5 +1,5 @@
 /* ============================================================
-   DERS: Asâ-yı Mûsâ 5: Dünya Savaşından Büyük Dava
+   DERS: Dördüncü Mesele: Dünya Savaşından Büyük Dava
 
    Asâ-yı Mûsâ dizisi (normal Risale dersi). Metin eRisale’den, sayfalar eRisale’ye göre.
    Açıklama ve örnek her satırda değil, her konunun sonunda.
@@ -11,7 +11,7 @@ RISALE.dersEkle({
  "id": "asa-yi-musa-5",
  "kitap": "Asâ-yı Mûsâ",
  "baski": "sayfalar eRisale’ye göre",
- "baslik": "Asâ-yı Mûsâ 5: Dünya Savaşından Büyük Dava",
+ "baslik": "Dördüncü Mesele: Dünya Savaşından Büyük Dava",
  "ozet": "Dördüncü Mesele: İkinci Dünya Savaşı sürerken herkes radyo başında, Üstad ise hiç sormuyor. İç içe daireler, büyük dairenin cazibesi, zulme taraftar olmak, dünya kadar ebedî bir mülkün davası ve o davayı kazandıran avukat.",
  "kilit": {
   "kod": "7nel3thx56",
