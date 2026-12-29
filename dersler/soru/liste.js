@@ -17,4 +17,5 @@ RISALE.soruListe([
   'asa-yi-musa-1',
   'asa-yi-musa-2',
   'asa-yi-musa-3',
+  'asa-yi-musa-5',
 ]);
