@@ -5,6 +5,9 @@
    - Eserde "grup" yazıyorsa, o gruptaki dersler o esere gider.
    - Yoksa "kitap" alanı aynı olan dersler gider.
    Yeni âlim eklemek için listeye bir öğe daha yaz; renk, kartın rengidir.
+   kisimlar: eser sayfasında dersleri kitabın kendi sırasıyla, başlık başlık gösterir
+   (ör. Birinci Mektup, Yirmi Altıncı Mektup). Yeni bir ders eklenince id’sini doğru kısma yaz;
+   hiçbir kısma yazılmayan ders sayfanın sonunda “Diğer dersler” altında çıkar, kaybolmaz.
    ============================================================ */
 
 RISALE.alimler = [
@@ -31,12 +34,27 @@ RISALE.alimler = [
     tanit: 'Kur’ân’ın iman hakikatlerini bu asrın insanına anlatan Risale-i Nur Külliyatı’nın müellifi. Eserlerinde imanı akla ve kalbe birlikte hitap ederek, temsillerle anlatır.',
     nl: { tanit: 'Schrijver van de Risale-i Nur, die de geloofswaarheden van de Koran uitlegt aan de mens van deze tijd. Hij spreekt verstand en hart tegelijk aan en werkt met vergelijkingen en verhalen.' },
     eserler: [
-      { id: 'sozler', ad: 'Sözler', kitap: 'Sözler', tanit: 'İman hakikatlerini temsil ve hikâyelerle anlatan risaleler.', nl: { ad: 'Sözler (De Woorden)', tanit: 'Verhandelingen die de geloofswaarheden uitleggen met vergelijkingen en verhalen.' } },
-      { id: 'gencler-hasir', ad: 'Gençlerle Haşir', alt: 'Onuncu Söz’den', grup: 'Gençlerle Haşir', tanit: 'Haşir Risalesi’ni gençlerle, günlük hayattan örneklerle konuşuyoruz: her biri bir saatlik sohbet.', nl: { ad: 'De Wederopstanding met jongeren', alt: 'Uit het Tiende Woord', tanit: 'We bespreken de Verhandeling over de Wederopstanding met jongeren, met voorbeelden uit het dagelijks leven: elk een gesprek van een uur.' } },
-      { id: 'gencler-asa', ad: 'Gençlerle Asâ-yı Mûsâ', alt: 'Meyve Risalesi’nden', grup: 'Gençlerle Asâ-yı Mûsâ', tanit: 'Meyve Risalesi’ni gençlerle, telefondan okula hayatın içinden örneklerle konuşuyoruz: her biri bir saatlik sohbet.', nl: { ad: 'De Staf van Mozes met jongeren', alt: 'Uit de Verhandeling over de Vrucht', tanit: 'We bespreken de Verhandeling over de Vrucht met jongeren, met voorbeelden uit het leven, van de telefoon tot school: elk een gesprek van een uur.' } },
-      { id: 'mektubat', ad: 'Mektûbât', kitap: 'Mektûbât', tanit: 'Talebelerinin sorularına cevap olarak yazılmış mektuplar.', nl: { ad: 'Mektûbât (De Brieven)', tanit: 'Brieven, geschreven als antwoord op de vragen van zijn leerlingen.' } },
-      { id: 'asa-yi-musa', ad: 'Asâ-yı Mûsâ', kitap: 'Asâ-yı Mûsâ', tanit: 'Denizli hapsinin meyvesi ve imanın kesin delilleri: karanlığı yaran asa.', nl: { ad: 'Asâ-yı Mûsâ (De Staf van Mozes)', tanit: 'De vrucht van de gevangenis van Denizli en de sluitende bewijzen van het geloof: de staf die de duisternis doorklieft.' } },
-      { id: 'lemalar', ad: 'Lem’alar', kitap: 'Lem’alar', tanit: 'Sabır, ihlâs, iktisat ve hastalık gibi hayatın içinden konular: kalbe şifa olan parıltılar.', nl: { ad: 'Lem’alar (De Flitsen)', tanit: 'Onderwerpen uit het leven zelf, zoals geduld, oprechtheid, matigheid en ziekte: flitsen die het hart genezen.' } }
+      { id: 'sozler', ad: 'Sözler', kitap: 'Sözler', tanit: 'İman hakikatlerini temsil ve hikâyelerle anlatan risaleler.', nl: { ad: 'Sözler (De Woorden)', tanit: 'Verhandelingen die de geloofswaarheden uitleggen met vergelijkingen en verhalen.' },
+        kisimlar: [
+          { ad: 'Onuncu Söz · Haşir Risalesi', nl: { ad: 'Het Tiende Woord · De Wederopstanding' }, dersler: ['onuncu-soz-1'] }
+        ] },
+      { id: 'mektubat', ad: 'Mektûbât', kitap: 'Mektûbât', tanit: 'Talebelerinin sorularına cevap olarak yazılmış mektuplar.', nl: { ad: 'Mektûbât (De Brieven)', tanit: 'Brieven, geschreven als antwoord op de vragen van zijn leerlingen.' },
+        kisimlar: [
+          { ad: 'Birinci Mektup', nl: { ad: 'De Eerste Brief' }, dersler: ['birinci-mektup-1', 'birinci-mektup-2'] },
+          { ad: 'Yirmi Altıncı Mektup · Üçüncü Mebhas', nl: { ad: 'De Zesentwintigste Brief · Derde Onderwerp' }, dersler: ['yirmi-altinci-mektup-3-5', 'yirmi-altinci-mektup-3-6', 'yirmi-altinci-mektup-3-7'] },
+          { ad: 'Yirmi Altıncı Mektup · Dördüncü Mebhas', nl: { ad: 'De Zesentwintigste Brief · Vierde Onderwerp' }, dersler: ['yirmi-altinci-mektup-4-1', 'yirmi-altinci-mektup-4-2', 'yirmi-altinci-mektup-4-3'] },
+          { ad: 'Yirmi Sekizinci Mektup · Şükür Risalesi', nl: { ad: 'De Achtentwintigste Brief · Over dankbaarheid' }, dersler: ['yirmi-sekizinci-mektup-5'] }
+        ] },
+      { id: 'lemalar', ad: 'Lem’alar', kitap: 'Lem’alar', tanit: 'Sabır, ihlâs, iktisat ve hastalık gibi hayatın içinden konular: kalbe şifa olan parıltılar.', nl: { ad: 'Lem’alar (De Flitsen)', tanit: 'Onderwerpen uit het leven zelf, zoals geduld, oprechtheid, matigheid en ziekte: flitsen die het hart genezen.' },
+        kisimlar: [
+          { ad: 'Birinci Lem’a', nl: { ad: 'De Eerste Flits' }, dersler: ['birinci-lema'] },
+          { ad: 'İkinci Lem’a', nl: { ad: 'De Tweede Flits' }, dersler: ['ikinci-lema-1', 'ikinci-lema-2', 'ikinci-lema-3'] }
+        ] },
+      { id: 'asa-yi-musa', ad: 'Asâ-yı Mûsâ', kitap: 'Asâ-yı Mûsâ', tanit: 'Okullular ve öğretmenler için derlenen kitap: Birinci kısmı Denizli hapsinin meyvesi Meyve Risalesi, ikinci kısmı imanın kesin delilleri Hüccetullâhi’l-Bâliğa.', nl: { ad: 'Asâ-yı Mûsâ (De Staf van Mozes)', tanit: 'Een bundel voor scholieren en leraren: het eerste deel is de Verhandeling over de Vrucht uit de gevangenis van Denizli, het tweede deel de sluitende bewijzen van het geloof.' },
+        kisimlar: [
+          { ad: 'Mukaddemât', nl: { ad: 'Inleidingen' }, dersler: ['asa-yi-musa-1'] },
+          { ad: 'Birinci Kısım · Meyve Risalesi', nl: { ad: 'Eerste deel · De Verhandeling over de Vrucht' }, dersler: ['asa-yi-musa-2', 'asa-yi-musa-3', 'asa-yi-musa-5'] }
+        ] }
     ]
   },
   {
@@ -64,6 +82,21 @@ RISALE.alimler = [
     nl: { lakap: 'Ghawth al-A’zam', tanit: 'Een groot rechtsgeleerde en geestelijk leraar die jarenlang in Bagdad preekte en les gaf. Zijn toespraken spreken rechtstreeks tot het hart: hij begint met “Mijn zoon!” en spreekt over geduld, godsvertrouwen en oprechtheid.' },
     eserler: [
       { id: 'fethur-rabbani', ad: 'Fethu’r-Rabbânî', alt: 'Bağdat sohbetleri', grup: 'Geylânî – Fethu’r-Rabbânî', tanit: 'Şeyh’in Bağdat’ta yaptığı 62 sohbet. Arapça aslından kendi çevirimiz.', nl: { alt: 'Toespraken in Bagdad', tanit: 'De 62 toespraken van de sjeik in Bagdad. Onze eigen vertaling uit het Arabisch.' } }
+    ]
+  },
+  {
+    id: 'sohbet-odasi',
+    ad: 'Mecit Kardeşin Sohbet Odası',
+    ar: 'مَجْلِسُ الصُّحْبَةِ',
+    lakap: 'Gençlerle sohbetler',
+    omur: '',
+    renk: '#6b4a2b',
+    eserBaslik: 'Sohbetler',
+    tanit: 'Ailemizin gençleriyle hafta sonu sohbetleri: Risale-i Nur’dan bir konu, bir saatlik sohbet, telefondan okula hayatın içinden örnekler. Kodla açılır.',
+    nl: { ad: 'De gesprekskamer van broeder Mecit', lakap: 'Gesprekken met jongeren', tanit: 'Weekendgesprekken met de jongeren uit onze familie: een onderwerp uit de Risale-i Nur, een gesprek van een uur, voorbeelden uit het leven, van de telefoon tot school. Opent met een code.' },
+    eserler: [
+      { id: 'gencler-hasir', ad: 'Gençlerle Haşir', alt: 'Onuncu Söz’den', grup: 'Gençlerle Haşir', tanit: 'Haşir Risalesi’ni gençlerle, günlük hayattan örneklerle konuşuyoruz: her biri bir saatlik sohbet.', nl: { ad: 'De Wederopstanding met jongeren', alt: 'Uit het Tiende Woord', tanit: 'We bespreken de Verhandeling over de Wederopstanding met jongeren, met voorbeelden uit het dagelijks leven: elk een gesprek van een uur.' } },
+      { id: 'gencler-asa', ad: 'Gençlerle Asâ-yı Mûsâ', alt: 'Meyve Risalesi’nden', grup: 'Gençlerle Asâ-yı Mûsâ', tanit: 'Meyve Risalesi’ni gençlerle, telefondan okula hayatın içinden örneklerle konuşuyoruz: her biri bir saatlik sohbet.', nl: { ad: 'De Staf van Mozes met jongeren', alt: 'Uit de Verhandeling over de Vrucht', tanit: 'We bespreken de Verhandeling over de Vrucht met jongeren, met voorbeelden uit het leven, van de telefoon tot school: elk een gesprek van een uur.' } }
     ]
   }
 ];

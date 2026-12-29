@@ -1,4 +1,4 @@
-/* Asâ-yı Mûsâ 1: Karanlığı Yaran Asa · sohbet soruları */
+/* Karanlığı Yaran Asa · sohbet soruları */
 RISALE.soruCevapEkle('asa-yi-musa-1', [
   {
     soru: 'Bugün gençleri ve okulluları imandan en çok uzaklaştıran şey sence ne?',

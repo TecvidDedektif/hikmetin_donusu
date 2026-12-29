@@ -1,5 +1,5 @@
 /* ============================================================
-   DERS: Asâ-yı Mûsâ 2: Yirmi Dört Saatin Bir Saati
+   DERS: Birinci Mesele: Yirmi Dört Saatin Bir Saati
 
    Asâ-yı Mûsâ dizisi (normal Risale dersi). Metin eRisale’den, sayfalar eRisale’ye göre.
    Açıklama ve örnek her satırda değil, her konunun sonunda.
@@ -11,7 +11,7 @@ RISALE.dersEkle({
  "id": "asa-yi-musa-2",
  "kitap": "Asâ-yı Mûsâ",
  "baski": "sayfalar eRisale’ye göre",
- "baslik": "Asâ-yı Mûsâ 2: Yirmi Dört Saatin Bir Saati",
+ "baslik": "Birinci Mesele: Yirmi Dört Saatin Bir Saati",
  "ozet": "Birinci Mesele: Allah bize her gün yirmi dört saat sermaye veriyor. Yirmi üçünü bu kısa hayata verip bir saati beş vakit namaza vermezsek ne kaybederiz? Piyango temsili ve bin dindar ile on namazsız.",
  "kilit": {
   "kod": "i16s4ciykx",

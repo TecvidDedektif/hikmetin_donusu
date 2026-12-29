@@ -1,4 +1,4 @@
-/* Asâ-yı Mûsâ 5: Dünya Savaşından Büyük Dava · sohbet soruları */
+/* Dünya Savaşından Büyük Dava · sohbet soruları */
 RISALE.soruCevapEkle('asa-yi-musa-5', [
   {
     soru: 'Büyük dairenin cazibesi seni en çok nerede yakalıyor?',

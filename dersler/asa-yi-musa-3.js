@@ -1,5 +1,5 @@
 /* ============================================================
-   DERS: Asâ-yı Mûsâ 3: Darağacı mı, Terhis Tezkeresi mi?
+   DERS: İkinci Mesele: Darağacı mı, Terhis Tezkeresi mi?
 
    Asâ-yı Mûsâ dizisi (normal Risale dersi). Metin eRisale’den, sayfalar eRisale’ye göre.
    Açıklama ve örnek her satırda değil, her konunun sonunda.
@@ -11,7 +11,7 @@ RISALE.dersEkle({
  "id": "asa-yi-musa-3",
  "kitap": "Asâ-yı Mûsâ",
  "baski": "sayfalar eRisale’ye göre",
- "baslik": "Asâ-yı Mûsâ 3: Darağacı mı, Terhis Tezkeresi mi?",
+ "baslik": "İkinci Mesele: Darağacı mı, Terhis Tezkeresi mi?",
  "ozet": "İkinci Mesele: Ölüm kesin ve dünya bir gecelik bir han. Ölüm ya ebedî idamdır ya terhis tezkeresi; kabir ya dipsiz kuyu ya bir bahçeye açılan kapı. Hapishanedeki darağaçları, zehirli tatlılar ve musibetten intikam almak.",
  "kilit": {
   "kod": "ia6v5mzjyi",

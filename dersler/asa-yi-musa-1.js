@@ -1,5 +1,5 @@
 /* ============================================================
-   DERS: Asâ-yı Mûsâ 1: Karanlığı Yaran Asa
+   DERS: Mukaddemât ve Meyve’ye Giriş: Karanlığı Yaran Asa
 
    Asâ-yı Mûsâ dizisi (normal Risale dersi). Metin eRisale’den, sayfalar eRisale’ye göre.
    Açıklama ve örnek her satırda değil, her konunun sonunda.
@@ -11,7 +11,7 @@ RISALE.dersEkle({
  "id": "asa-yi-musa-1",
  "kitap": "Asâ-yı Mûsâ",
  "baski": "sayfalar eRisale’ye göre",
- "baslik": "Asâ-yı Mûsâ 1: Karanlığı Yaran Asa",
+ "baslik": "Mukaddemât ve Meyve’ye Giriş: Karanlığı Yaran Asa",
  "ozet": "Kitaba giriş: Bu kitap kimin için yazıldı, Risale-i Nur hangi felsefeye tokat vurur, “Asâ-yı Mûsâ” ismi nereden geliyor ve bir hapishane nasıl okula döner?",
  "kilit": {
   "kod": "20v5rg6fg10",
