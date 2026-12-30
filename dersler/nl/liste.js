@@ -7,4 +7,5 @@
 
 RISALE.nlListe([
   'dilin-afetleri-0',
+  'gencler-ozel-1',
 ]);
