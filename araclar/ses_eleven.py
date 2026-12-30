@@ -86,7 +86,7 @@ def seslendir(ayar, metin, onceki, sonraki):
         else:
             govde = {'text': metin, 'model_id': ayar['model']}
             if ayar['dil']:
-                govde['language_code'] = 'tr'
+                govde['language_code'] = 'nl' if ayar['dil'] == 'nl' else 'tr'
             if onceki:
                 govde['previous_text'] = onceki
             if sonraki:
@@ -118,6 +118,10 @@ def seslendir(ayar, metin, onceki, sonraki):
     return {'pcm': pcm, 'kel': kel, 'bas': bas, 'son': min(son, len(pcm) / 2 / SR), 'yeni': yeni, 'harf': len(metin)}
 
 
+def akisli(d):
+    return any(b.get('akis') for b in d['bolumler'])
+
+
 def ders_isleri(d):
     """Her iki kipin senaryosu ve seslendirilecek benzersiz paragraflar (bağlamıyla)."""
     # ses_kipleri: ['ozet'] olan derste (metni Mecit okur) sadece açıklamalar seslendirilir
@@ -125,6 +129,9 @@ def ders_isleri(d):
     kipler = {k: S.senaryo(d, k, sapka=True) for k in istenen}
     # bağlam (önceki/sonraki paragraf) şekil anlatımları olmadan kurulur; böylece önceden üretilenler önbellekten gelir
     sira = [p for _, tur, paras in kipler[istenen[0]] if tur != 'sekil' for _, p in paras]
+    if akisli(d):                                        # iki ses: bağlam sadece aynı sesin paragraflarından
+        yon = S.akis_yonlendirme(d, sapka=True)[0]
+        sira = [p for p in sira if p not in yon]
     isler = {}
     for kip in istenen:
         for _, _, paras in kipler[kip]:
@@ -140,7 +147,7 @@ def ders_isleri(d):
     return kipler, isler
 
 
-def kip_kur(ders_id, kip, senaryo, sesler, hedef):
+def kip_kur(ders_id, kip, senaryo, sesler, hedef, bekle=()):
     parcalar, kisimlar, par, toplam = [], [], [], 0      # toplam: örnek sayısı
 
     def bos(sn):
@@ -159,7 +166,7 @@ def kip_kur(ders_id, kip, senaryo, sesler, hedef):
                             't': [int(round((t0 + z) * 100)) for z in s['bas']], 'e': int(round((t0 + s['son']) * 100))})
             parcalar.append(s['pcm'])
             toplam += len(s['pcm']) // 2
-            bos(0.35 if (i < len(paras) - 1 and len(p) < 60) else 0.6)
+            bos(2.0 if p in bekle else 0.35 if (i < len(paras) - 1 and len(p) < 60 and tur != 'akis') else 0.6)
         bos(0.7)
     with tempfile.TemporaryDirectory() as tmp:
         wav = os.path.join(tmp, 'k.wav')
@@ -213,20 +220,31 @@ def main():
     ayar = {'ses': cfg['ses'], 'model': model, 'dil': dil}
     ayar_metin = dict(ayar, ses=cfg['metin_ses']) if cfg.get('metin_ses') else None
 
-    def metin_paralari(kipler):
-        """Risale metninin kendi paragrafları (başlık ve "Metin." etiketi hariç)."""
+    def metin_paralari(kipler, d):
+        """Okuyucunun paragrafları: Risale metni (başlık ve "Metin." etiketi hariç); düz sohbette başlıklar ve yönlendirmeler."""
+        if akisli(d):
+            return S.akis_yonlendirme(d, sapka=True)[0]
         return {p for _, tur, paras in kipler.get('tam', []) if tur == 'metin' for pi, p in paras if pi is not None}
 
     def ayar_al(p, metinler):
         return ayar_metin if (ayar_metin and p in metinler) else ayar
+
+    def dile_gore(d, a, alan):
+        """Hollandaca derste ses, isteğe yazılan <alan>_nl olabilir; dil zorlaması nl olur."""
+        if not a or d.get('dil') != 'nl':
+            return a
+        return dict(a, ses=cfg.get(alan + '_nl') or a['ses'], dil='nl' if a['dil'] else False)
+    ana, okuyucu = ayar, ayar_metin
 
     # kredi denetimi (önbellekte olanlar sayılmaz)
     def onbellekte(a, p, ob):
         k = hashlib.sha1(json.dumps([a['ses'], a['model'], a['dil'], p, ob[0], ob[1]]).encode()).hexdigest()
         return os.path.exists(os.path.join(ONBELLEK, k + '.json'))
     gerek = 0
-    for _, (kp, iss) in isler.items():
-        mt = metin_paralari(kp)
+    for d in dersler:
+        kp, iss = isler[d['id']]
+        ayar, ayar_metin = dile_gore(d, ana, 'ses'), dile_gore(d, okuyucu, 'metin_ses')
+        mt = metin_paralari(kp, d)
         gerek += sum(len(p) for p, ob in iss.items() if not onbellekte(ayar_al(p, mt), p, ob))
     print('Seslendirilecek harf: %d' % gerek)
     if cfg.get('en_fazla') and gerek > cfg['en_fazla']:
@@ -243,7 +261,9 @@ def main():
 
     for d in dersler:
         kipler, iss = isler[d['id']]
-        mt = metin_paralari(kipler)
+        ayar, ayar_metin = dile_gore(d, ana, 'ses'), dile_gore(d, okuyucu, 'metin_ses')
+        mt = metin_paralari(kipler, d)
+        bekle = S.akis_yonlendirme(d, sapka=True)[1] if akisli(d) else ()
         print('== %s: %d paragraf (%d tanesi okuyucuda)' % (d['id'], len(iss), len(mt) if ayar_metin else 0), flush=True)
         sesler, harcanan = {}, 0
         with cf.ThreadPoolExecutor(max_workers=3) as hav:
@@ -261,7 +281,7 @@ def main():
             if kip == 'ozet' and len(kipler[kip]) <= 1:      # açıklaması olmayan ders (sohbet hazırlığı): özet kipi yok
                 continue
             hedef = os.path.join(KOK, 'ses', '%s-%s.mp3' % (d['id'], kip))
-            sonuc['kipler'][kip] = kip_kur(d['id'], kip, kipler[kip], sesler, hedef)
+            sonuc['kipler'][kip] = kip_kur(d['id'], kip, kipler[kip], sesler, hedef, bekle)
             print('  %s: %.1f dk, %.1f MB' % (kip, sonuc['kipler'][kip]['sure'] / 60, os.path.getsize(hedef) / 1048576))
         sonuc['ver'] = hashlib.md5(''.join(k['dosya'] for k in sonuc['kipler'].values()).encode()).hexdigest()[:8]
         with open(os.path.join(KOK, 'ses', d['id'] + '.json'), 'w', encoding='utf-8') as f:

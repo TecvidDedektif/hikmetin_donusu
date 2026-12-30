@@ -117,6 +117,8 @@ Kelime anlamları ve açıklamalar sohbet hazırlığı içindir; okumadan önce
 
 "Gençler İçin Özel Sohbet" rafındaki sohbetlerde Risale metni ve şekil yoktur; bölümlerde `akis` listesi olur. Listede düz yazı konuşmadır; `{ yap }`, `{ sor }`, `{ bekle }`, `{ anahtar }`, `{ ayet, okunus, meal }`, `{ kopya }` ise anlatana gösterilen kutulardır. Metin iki dilde yan yana `araclar/gencler/yap_ozel1.py` içinde yazılıdır; orada değiştirip `python3 araclar/gencler/yap_ozel1.py KOD` ile yeniden üret. Yeni sohbet için o dosyayı örnek al.
 
+Seslendirmede (`ses_eleven.py`) sohbeti ana ses anlatır, başlıkları ve yönlendirmeleri `metin_ses` okur. Oynatıcıda iki kayıt çıkar: "Yönlendirmeli" ve "Sadece sohbet". Hatırlatma satırları, Arapça ve kopyalanacak mesaj okunmaz. Hollandacası için `dersler` listesine `gencler-ozel-1-nl` yaz (metin `dersler/nl/` içinden gelir); istenirse `ses_nl` ve `metin_ses_nl` ile başka sesler verilir.
+
 ## Dersi kilitlemek
 
 Hazırlanan bir dersi arkadaşlara kapalı tutmak için ders dosyasına bir satır yazılır:

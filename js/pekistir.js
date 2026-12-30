@@ -258,8 +258,8 @@
     var bit = l.filter(function (e) { return tamam(e.id); }).length;
     var dk = dinle && R.ses.sure ? Math.max(1, Math.round(R.ses.sure(d.id) / 60)) : 0;
     return '<div class="ders-islem">' +
-      (dinle ? '<button type="button" class="dugme dinle-dugme" data-dinle="' + esc(d.id) + '"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> Dinle' +
-        (dk ? '<small>' + dk + ' dk</small>' : '') + '</button>' : '') +
+      (dinle ? '<button type="button" class="dugme dinle-dugme" data-dinle="' + esc(d.id) + '"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> ' + (d.dil === 'nl' ? 'Luister' : 'Dinle') +
+        (dk ? '<small>' + dk + (d.dil === 'nl' ? ' min' : ' dk') + '</small>' : '') + '</button>' : '') +
       (l.length ? '<a class="dugme ana-dugme" href="#/' + esc(d.id) + '/pekistir">Pekiştir <span class="rozet-acik">' + bit + '/' + l.length + '</span></a>' : '') +
       (k ? '<a class="dugme" href="#/' + esc(d.id) + '/kart">Kart modu</a>' : '') + oyun + (ek || '') + '</div>';
   }
