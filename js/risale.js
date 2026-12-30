@@ -352,7 +352,7 @@ window.RISALE = {
       // derste okunan bölüm dil değişince de ekranda aynı yerde kalsın
       var y = window.pageYOffset, bl = document.querySelectorAll('#govde .bolum'), bi = -1, ofs = 0;
       for (var i = 0; i < bl.length; i++) { var r = bl[i].getBoundingClientRect(); if (r.bottom > 90) { bi = i; ofs = r.top; break; } }
-      dilUygula(); acikDers = null; yonlendir();
+      dilUygula(); if (R.ses && R.ses.dilDegisti) R.ses.dilDegisti(); acikDers = null; yonlendir();
       var yeni = bi >= 0 ? document.querySelectorAll('#govde .bolum')[bi] : null;
       function yerineKoy() { window.scrollTo(0, yeni ? yeni.getBoundingClientRect().top + window.pageYOffset - ofs : y); }
       yerineKoy();

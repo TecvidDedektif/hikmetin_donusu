@@ -26,14 +26,15 @@
 
   // düz sohbet (akis): konuşma + "şimdi yap" yönlendirmeleri ya da sadece konuşma
   var KIP_AD_AKIS = { tam: 'Yönlendirmeli', ozet: 'Sadece sohbet' };
-  function kipAdi(k) { var d = R.dersler[id]; return (d && d.bolumler.some(function (b) { return b.akis; }) ? KIP_AD_AKIS : KIP_AD)[k]; }
+  var KIP_AD_AKIS_NL = { tam: 'Met aanwijzingen', ozet: 'Alleen het verhaal' };
+  function kipAdi(k) { var d = R.dersler[id]; return (d && d.dil === 'nl' ? KIP_AD_AKIS_NL : d && d.bolumler.some(function (b) { return b.akis; }) ? KIP_AD_AKIS : KIP_AD)[k]; }
 
   var kayit = K.oku('risale-ses', { kip: 'tam', hiz: 1, konum: {}, takip: true, ekran: true, kucuk: true });
   // Eski düğme ("Tam"/"Özet") yanlışlıkla Özet'te bırakılmış olabilir: bir kere Risale + açıklama'ya dön
   if (kayit.surum !== 2) { kayit.kip = 'tam'; kayit.surum = 2; K.yaz('risale-ses', kayit); }
   var ses = new Audio();
   ses.preload = 'metadata';
-  var id = null, kip = 'tam', surukleme = false, sonKayit = 0, uykuIndeks = 0, uykuZamani = null, sonBolum = null, degisiyor = false;
+  var id = null, sid = null, kip = 'tam', surukleme = false, sonKayit = 0, uykuIndeks = 0, uykuZamani = null, sonBolum = null, degisiyor = false;
   var ayrinti = {}, harita = null, cur = { p: -1, w: -2 }, takipDurakla = 0, bekleZamani = 0, anim = 0, kaydirmaKilidi = 0, sonKurma = 0, kare = 0;
   var BEKLE = 5000;                    // elle kaydırdıktan kaç ms sonra takip kendiliğinden geri döner
   var el = {};
@@ -50,8 +51,10 @@
     var s = sn % 60, d = Math.floor(sn / 60) % 60, sa = Math.floor(sn / 3600);
     return (sa ? sa + ':' + ('0' + d).slice(-2) : d) + ':' + ('0' + s).slice(-2);
   }
+  // Kayıt anahtarı: Hollandaca sayfada "<ders>-nl" kaydı (araclar/ses_uret.py ders_oku), Türkçede dersin kendisi
+  function sesId(dersId) { return R.dersler[dersId] && R.dersler[dersId].dil === 'nl' ? dersId + '-nl' : dersId; }
   function ders() { return R.dersler[id]; }
-  function kipVeri() { return veri[id] && veri[id].kipler[kip]; }
+  function kipVeri() { return veri[sid] && veri[sid].kipler[kip]; }
   function sureToplam() { return (ses.duration && isFinite(ses.duration)) ? ses.duration : (kipVeri() ? kipVeri().sure : 0); }
 
   // ---------- Zaman çizelgesi ----------
@@ -73,7 +76,7 @@
   }
   function bolumAdi(b) {
     var d = ders();
-    return b < 0 ? 'Giriş: ' + d.baslik : (d.bolumler[b] ? d.bolumler[b].baslik : 'Bölüm ' + (b + 1));
+    return b < 0 ? (d.dil === 'nl' ? 'Begin: ' : 'Giriş: ') + d.baslik : (d.bolumler[b] ? d.bolumler[b].baslik : 'Bölüm ' + (b + 1));
   }
 
   // ---------- Arayüz ----------
@@ -149,7 +152,7 @@
     function fonaHaber(c) { try { document.dispatchEvent(new CustomEvent('risale-ders-sesi', { detail: { caliyor: c } })); } catch (e) {} }
     ses.addEventListener('play', function () { fonaHaber(true); durumYaz(); kareBaslat(); ekranIste(); });
     ses.addEventListener('pause', function () { fonaHaber(false); durumYaz(); if (!ses.ended) konumKaydet(true); takipGuncelle(); ekranBirak(); });
-    ses.addEventListener('ended', function () { fonaHaber(false); if (id) { kayit.konum[id + ':' + kip] = 0; K.yaz('risale-ses', kayit); } durumYaz(); ekranBirak(); });
+    ses.addEventListener('ended', function () { fonaHaber(false); if (id) { kayit.konum[sid + ':' + kip] = 0; K.yaz('risale-ses', kayit); } durumYaz(); ekranBirak(); });
     ses.addEventListener('seeked', function () { takipGuncelle(); });
     document.addEventListener('visibilitychange', function () { if (!document.hidden) { kareBaslat(); ekranIste(); } });
     // Sayfayı kendin kaydırırsan takip, son dokunuştan BEKLE ms sonra kendiliğinden geri döner
@@ -199,12 +202,12 @@
     el.uyku.textContent = UYKU[uykuIndeks] ? 'Uyku ' + UYKU[uykuIndeks] + ' dk' : 'Uyku';
     el.uyku.setAttribute('aria-label', UYKU[uykuIndeks] ? 'Uyku zamanlayıcısı: ' + UYKU[uykuIndeks] + ' dakika sonra durdur' : 'Uyku zamanlayıcısı kapalı');
     el.kipler.querySelectorAll('[data-kip]').forEach(function (b) {
-      var var_ = !!(veri[id] && veri[id].kipler[b.dataset.kip]);
+      var var_ = !!(veri[sid] && veri[sid].kipler[b.dataset.kip]);
       b.hidden = !var_;
       b.textContent = kipAdi(b.dataset.kip);
       b.setAttribute('aria-checked', String(b.dataset.kip === kip));
     });
-    var kesin = ayrinti[id] !== false;
+    var kesin = ayrinti[sid] !== false;
     el.takip.hidden = !kesin;
     el.takip.textContent = !kayit.takip ? 'Takip kapalı' : (bekliyor() ? 'Takibe dön' : 'Takip');
     el.takip.className = 'kucuk oyn-takip' + (kayit.takip ? (bekliyor() ? ' bekle' : ' acik') : '');
@@ -240,7 +243,7 @@
     var simdi = Date.now();
     if (!id || degisiyor || (!zorla && simdi - sonKayit < 5000)) return;
     sonKayit = simdi;
-    kayit.konum[id + ':' + kip] = Math.floor(ses.currentTime || 0);
+    kayit.konum[sid + ':' + kip] = Math.floor(ses.currentTime || 0);
     K.yaz('risale-ses', kayit);
   }
 
@@ -373,7 +376,7 @@
   }
 
   function haritaKur() {
-    var ay = ayrinti[id], kv = ay && ay.kipler && ay.kipler[kip];
+    var ay = ayrinti[sid], kv = ay && ay.kipler && ay.kipler[kip];
     if (!kv || !kv.par) return null;
     var par = [], ilk = null;
     kv.par.forEach(function (x) {
@@ -584,7 +587,7 @@
   // Kaydı yükler. baslangic verilmezse bu telefonda kalınan yerden başlar.
   function yukle(yeniKip, baslangic) {
     kip = yeniKip; kayit.kip = kip; K.yaz('risale-ses', kayit);
-    var k = kipVeri(), konum = baslangic != null ? baslangic : (kayit.konum[id + ':' + kip] || 0);
+    var k = kipVeri(), konum = baslangic != null ? baslangic : (kayit.konum[sid + ':' + kip] || 0);
     if (baslangic == null && (konum <= 5 || konum >= k.sure - 5)) konum = 0;
     degisiyor = true; sonBolum = null;
     ses.src = k.dosya;
@@ -600,12 +603,12 @@
   }
 
   function kipSec(yeni) {
-    if (!id || yeni === kip || !veri[id].kipler[yeni]) return;
+    if (!id || yeni === kip || !veri[sid].kipler[yeni]) return;
     var b = kisimBul(ses.currentTime || 0).b, caliyor = !ses.paused;
     konumKaydet(true);
     ses.pause();
     // aynı bölümden devam: yeni kayıtta bu bölümün (yoksa sonraki bölümün) başı
-    var hedef = veri[id].kipler[yeni].kisimlar.filter(function (x) { return x.b >= b; })[0];
+    var hedef = veri[sid].kipler[yeni].kisimlar.filter(function (x) { return x.b >= b; })[0];
     yukle(yeni, hedef ? hedef.bas : 0);
     if (caliyor) calis();
     if (!el.liste.hidden) listeCiz();
@@ -634,7 +637,7 @@
   }
 
   function ac(dersId, istenenKip, baslangic) {
-    if (!veri[dersId] || !R.dersler[dersId]) return;
+    if (!R.dersler[dersId] || !veri[sesId(dersId)]) return;
     kur();
     if (id === dersId && !el.kok.hidden) {                                     // zaten açık
       if (istenenKip && istenenKip !== kip) { konumKaydet(true); ses.pause(); yukle(istenenKip, baslangic || 0); if (!el.liste.hidden) listeCiz(); }
@@ -643,11 +646,11 @@
       return;
     }
     if (id) { konumKaydet(true); ses.pause(); }          // başka bir ders dinleniyorduysa yerini sakla
-    id = dersId;
+    id = dersId; sid = sesId(dersId);
     clearTimeout(bekleZamani); takipDurakla = 0; harita = null; cur = { p: -1, w: -2 };
-    ayrintiYukle(dersId);
-    var kipler = Object.keys(veri[id].kipler);
-    yukle(istenenKip && veri[id].kipler[istenenKip] ? istenenKip : kipler.indexOf(kayit.kip) >= 0 ? kayit.kip : kipler[0], baslangic);
+    ayrintiYukle(sid);
+    var kipler = Object.keys(veri[sid].kipler);
+    yukle(istenenKip && veri[sid].kipler[istenenKip] ? istenenKip : kipler.indexOf(kayit.kip) >= 0 ? kayit.kip : kipler[0], baslangic);
     el.kok.hidden = false;
     document.body.classList.add('ses-acik');
     el.liste.hidden = true; el.bolumler.setAttribute('aria-expanded', 'false');
@@ -705,7 +708,7 @@
     document.querySelectorAll('.bolum.dinleniyor').forEach(function (x) { x.classList.remove('dinleniyor'); });
     if (uykuZamani) { clearTimeout(uykuZamani); uykuZamani = null; uykuIndeks = 0; }
     if ('mediaSession' in navigator) navigator.mediaSession.metadata = null;
-    id = null; harita = null;
+    id = null; sid = null; harita = null;
   }
 
   // Başka sayfaya gidip dönünce işaret yeniden konsun
@@ -716,7 +719,7 @@
   function cipGizle() { if (cip && !cip.hidden) cip.hidden = true; cipHedef = null; clearTimeout(cipZamani); }
   function dokunulan(e) {
     var m = location.hash.match(/^#\/([^/]+)(?:\/\d+)?$/), dersId = m && m[1];
-    if (!dersId || !veri[dersId] || !R.dersler[dersId] || R.dersler[dersId].dil === 'nl' || !e.target.closest) return null;
+    if (!dersId || !R.dersler[dersId] || !veri[sesId(dersId)] || !e.target.closest) return null;
     if (e.target.closest('a, button, input, textarea, select, label, summary, .not, .not-kutu, .pekistir, .bolum-araclar')) return null;
     var sel = window.getSelection && window.getSelection();
     if (sel && !sel.isCollapsed && String(sel).trim()) return null;
@@ -753,12 +756,12 @@
   }
   // dokunulan yerdeki kelimenin kayıttaki zamanı (bulunamazsa paragrafın ya da bölümün başı)
   function buradan(h) {
-    var v = veri[h.ders];
+    var sh = sesId(h.ders), v = veri[sh];
     if (!v) return;
     var istenen = h.tur === 'metin' || h.tur === 'baslik' || !v.kipler[kip] ? 'tam' : (id === h.ders && !(el.kok && el.kok.hidden) ? kip : kayit.kip);
     if (!v.kipler[istenen]) istenen = v.kipler.tam ? 'tam' : Object.keys(v.kipler)[0];
-    ayrintiYukle(h.ders, function () {
-      var ay = ayrinti[h.ders], kv = ay && ay.kipler && ay.kipler[istenen], t = null;
+    ayrintiYukle(sh, function () {
+      var ay = ayrinti[sh], kv = ay && ay.kipler && ay.kipler[istenen], t = null;
       var x = kv && kv.par && kv.par.filter(function (p) { return p.b === h.b && p.p === h.tur && p.i === h.i; })[0];
       if (x && x.t.length) {
         t = x.t[0] / 100;
@@ -804,14 +807,15 @@
   window.addEventListener('hashchange', function () {
     cipGizle();
     var m = location.hash.match(/^#\/([^/]+)\/(\d+)$/);
-    if (m && veri[m[1]] && R.dersler[m[1]]) setTimeout(function () { baslikCipi(m[1], Number(m[2])); }, 300);
+    if (m && R.dersler[m[1]] && veri[sesId(m[1])]) setTimeout(function () { baslikCipi(m[1], Number(m[2])); }, 300);
     if (!id) return;
     setTimeout(function () { if (sonBolum !== null) vurgula(sonBolum); takipGuncelle(); }, 0);
   });
 
   R.ses = {
-    var: function (dersId) { return !!veri[dersId] && !(R.dersler[dersId] && R.dersler[dersId].dil === 'nl'); },
-    sure: function (dersId) { return veri[dersId] ? veri[dersId].kipler.tam ? veri[dersId].kipler.tam.sure : 0 : 0; },
+    var: function (dersId) { return !!veri[sesId(dersId)]; },
+    sure: function (dersId) { var v = veri[sesId(dersId)] || veri[dersId]; return v && v.kipler.tam ? v.kipler.tam.sure : 0; },
+    dilDegisti: function () { if (id && sid !== sesId(id) && (veri[id + '-nl'])) kapat(); },   // iki dilde kaydı olan derste öteki dilin sesi susar
     ac: ac,
     duraklat: function () { if (!ses.paused) ses.pause(); },
     kapat: function () { kapat(); },   // oynatıcıyı kapatır, sarı vurguyu temizler

@@ -86,7 +86,7 @@ def seslendir(ayar, metin, onceki, sonraki):
         else:
             govde = {'text': metin, 'model_id': ayar['model']}
             if ayar['dil']:
-                govde['language_code'] = 'tr'
+                govde['language_code'] = 'nl' if ayar['dil'] == 'nl' else 'tr'
             if onceki:
                 govde['previous_text'] = onceki
             if sonraki:
@@ -229,6 +229,13 @@ def main():
     def ayar_al(p, metinler):
         return ayar_metin if (ayar_metin and p in metinler) else ayar
 
+    def dile_gore(d, a, alan):
+        """Hollandaca derste ses, isteğe yazılan <alan>_nl olabilir; dil zorlaması nl olur."""
+        if not a or d.get('dil') != 'nl':
+            return a
+        return dict(a, ses=cfg.get(alan + '_nl') or a['ses'], dil='nl' if a['dil'] else False)
+    ana, okuyucu = ayar, ayar_metin
+
     # kredi denetimi (önbellekte olanlar sayılmaz)
     def onbellekte(a, p, ob):
         k = hashlib.sha1(json.dumps([a['ses'], a['model'], a['dil'], p, ob[0], ob[1]]).encode()).hexdigest()
@@ -236,6 +243,7 @@ def main():
     gerek = 0
     for d in dersler:
         kp, iss = isler[d['id']]
+        ayar, ayar_metin = dile_gore(d, ana, 'ses'), dile_gore(d, okuyucu, 'metin_ses')
         mt = metin_paralari(kp, d)
         gerek += sum(len(p) for p, ob in iss.items() if not onbellekte(ayar_al(p, mt), p, ob))
     print('Seslendirilecek harf: %d' % gerek)
@@ -253,6 +261,7 @@ def main():
 
     for d in dersler:
         kipler, iss = isler[d['id']]
+        ayar, ayar_metin = dile_gore(d, ana, 'ses'), dile_gore(d, okuyucu, 'metin_ses')
         mt = metin_paralari(kipler, d)
         bekle = S.akis_yonlendirme(d, sapka=True)[1] if akisli(d) else ()
         print('== %s: %d paragraf (%d tanesi okuyucuda)' % (d['id'], len(iss), len(mt) if ayar_metin else 0), flush=True)

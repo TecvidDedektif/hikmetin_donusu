@@ -47,6 +47,12 @@ AR = '؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿'
 # Ders dosyasını oku (JS veri dosyası; node ile açılır)
 # ---------------------------------------------------------------
 def ders_oku(ders_id):
+    """Ders verisi. "<ders>-nl" kimliği, dersin Hollandaca çevirisini (dersler/nl/<ders>.js) okur; sonuçta dil='nl' olur."""
+    if ders_id.endswith('-nl'):
+        dosya = os.path.join(KOK, 'dersler', 'nl', ders_id[:-3] + '.js')
+        js = ("const fs=require('fs');let D;global.RISALE={ceviriEkle(d){D=d}};"
+              "eval(fs.readFileSync(process.argv[1],'utf8'));process.stdout.write(JSON.stringify(D));")
+        return dict(json.loads(subprocess.check_output(['node', '-e', js, dosya])), id=ders_id, dil='nl')
     dosya = os.path.join(KOK, 'dersler', ders_id + '.js')
     if not os.path.exists(dosya):
         sys.exit('Ders dosyası yok: ' + dosya)
@@ -115,12 +121,14 @@ def norm(w):
     return re.sub(r'[^a-z0-9]', '', ''.join(c for c in w if unicodedata.category(c) != 'Mn'))
 
 
-def akis_konus(t, sapka=False):
+def akis_konus(t, sapka=False, dil='tr'):
     """Düz sohbet (akis) paragrafı: "1–2 dakika" -> "bir iki dakika"; ek kesmesi ("NL'ye") ve tırnaklar kalır
     (başkasının sözü olduğu tonlamadan anlaşılsın)."""
     sayi = 'sıfır bir iki üç dört beş altı yedi sekiz dokuz'.split()
     t = re.sub(r'\b(\d)\s*–\s*(\d)\b', lambda m: sayi[int(m[1])] + ' ' + sayi[int(m[2])], t)
-    t = t.replace('Kur’ân', 'Kurân')
+    t = t.replace('Kur’ân', 'Kurân').replace(' (s.a.v.)', ', sallallâhu aleyhi ve sellem,')
+    if dil == 'nl':                                      # "’s nachts", "zo’n"; salavat parantez içinde olsa da okunur
+        t = t.replace(' (vrede zij met hem)', ', vrede zij met hem,').replace('’', "'")
     t = re.sub(r'(?<=\w)’(?=\w)', "'", t)
     t = konus(t.replace('“', '\ue000').replace('”', '\ue001'), sapka)
     t = re.sub('([.?!]\ue001)\\.$', r'\1', t)
@@ -141,7 +149,7 @@ def akis_senaryo(d, kip, sapka=False):
                 t = o
             else:
                 t = o.get('sor') or o.get('meal') or ((o.get('yap') or o.get('bekle')) if kip == 'tam' else '')
-            t = akis_konus(t, sapka) if t else ''
+            t = akis_konus(t, sapka, d.get('dil', 'tr')) if t else ''
             if t:
                 paras.append((i, t))
         if paras:
@@ -156,7 +164,7 @@ def akis_yonlendirme(d, sapka=False):
         hepsi.add(konus(b['baslik'], sapka))
         for o in b.get('akis') or []:
             if isinstance(o, dict) and (o.get('yap') or o.get('bekle')):
-                t = akis_konus(o.get('yap') or o.get('bekle'), sapka)
+                t = akis_konus(o.get('yap') or o.get('bekle'), sapka, d.get('dil', 'tr'))
                 hepsi.add(t)
                 if o.get('bekle'):
                     bekle.add(t)
