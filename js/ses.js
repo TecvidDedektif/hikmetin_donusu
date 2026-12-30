@@ -20,9 +20,13 @@
 
   var HIZLAR = [0.85, 1, 1.15, 1.3, 1.5, 1.75];
   var UYKU = [0, 10, 20, 30];
-  var ETIKET = { baslik: 'Giriş', metin: 'Risale metni', aciklama: 'Açıklama', sekil: 'Şekil', ornek: 'Günlük hayattan örnek' };
+  var ETIKET = { baslik: 'Giriş', metin: 'Risale metni', aciklama: 'Açıklama', sekil: 'Şekil', ornek: 'Günlük hayattan örnek', akis: 'Sohbet' };
   // tam: Risale metni + açıklama + örnek;  ozet: sadece açıklama + örnek (metin okunmaz)
   var KIP_AD = { tam: 'Risale + açıklama', ozet: 'Sadece açıklama' };
+
+  // düz sohbet (akis): konuşma + "şimdi yap" yönlendirmeleri ya da sadece konuşma
+  var KIP_AD_AKIS = { tam: 'Yönlendirmeli', ozet: 'Sadece sohbet' };
+  function kipAdi(k) { var d = R.dersler[id]; return (d && d.bolumler.some(function (b) { return b.akis; }) ? KIP_AD_AKIS : KIP_AD)[k]; }
 
   var kayit = K.oku('risale-ses', { kip: 'tam', hiz: 1, konum: {}, takip: true, ekran: true, kucuk: true });
   // Eski düğme ("Tam"/"Özet") yanlışlıkla Özet'te bırakılmış olabilir: bir kere Risale + açıklama'ya dön
@@ -197,6 +201,7 @@
     el.kipler.querySelectorAll('[data-kip]').forEach(function (b) {
       var var_ = !!(veri[id] && veri[id].kipler[b.dataset.kip]);
       b.hidden = !var_;
+      b.textContent = kipAdi(b.dataset.kip);
       b.setAttribute('aria-checked', String(b.dataset.kip === kip));
     });
     var kesin = ayrinti[id] !== false;
@@ -286,6 +291,7 @@
     if (!s) return null;
     if (tur === 'metin') { var m = s.querySelector('.metin'), pr = m && m.children[i]; return pr ? pr.querySelector('p') : null; }
     if (tur === 'sekil') return s.querySelector('figure.sekil');
+    if (tur === 'akis') { var ak = s.querySelector('.akis'), o = ak && ak.children[i]; return !o ? null : o.matches('p') ? o : o.querySelector('p:last-of-type'); }
     var kap = s.querySelector(tur === 'aciklama' ? '.aciklama' : '.ornek');
     return kap ? (kap.querySelectorAll(':scope > p')[i] || null) : null;
   }
@@ -716,11 +722,12 @@
     if (sel && !sel.isCollapsed && String(sel).trim()) return null;
     var bolum = e.target.closest('section.bolum[id^="b"]');
     if (!bolum) return null;
-    var b = Number(bolum.id.slice(1)), p = e.target.closest('figure.sekil, .metin p, .aciklama > p, .ornek > p, .bolum > h2');
+    var b = Number(bolum.id.slice(1)), p = e.target.closest('figure.sekil, .metin p, .aciklama > p, .ornek > p, .akis p, .bolum > h2');
     if (!p || !bolum.contains(p)) return null;
     var tur, i = 0;
     if (p.matches('h2')) tur = 'baslik';                       // bölüm başlığı: bölümün başından, Risale metniyle
     else if (p.matches('figure.sekil')) tur = 'sekil';
+    else if (p.closest('.akis')) { tur = 'akis'; i = Array.prototype.indexOf.call(p.closest('.akis').children, p.closest('.akis > *')); }
     else if (p.closest('.metin')) { tur = 'metin'; var kap = p.closest('.metin'); i = Array.prototype.indexOf.call(kap.children, p.closest('.metin > *')); }
     else { tur = p.parentElement.classList.contains('ornek') ? 'ornek' : 'aciklama'; i = Array.prototype.indexOf.call(p.parentElement.querySelectorAll(':scope > p'), p); }
     var node = null, off = 0;
