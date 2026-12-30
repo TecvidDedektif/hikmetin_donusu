@@ -25,6 +25,7 @@ RISALE.liste([
   // Sohbet hazırlıkları (ders dosyasında grup alanı olanlar ana sayfada kendi başlıkları altında durur)
   'nasil-dayandin-ya-resulallah',
   'onuncu-soz-1',
+  'gencler-ozel-1',
   'gencler-hasir-1',
   'gencler-asa-1',
   'dilin-afetleri-0',

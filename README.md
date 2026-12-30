@@ -113,6 +113,10 @@ pekistir: {
 
 Kelime anlamları ve açıklamalar sohbet hazırlığı içindir; okumadan önce bilen birine göstermek iyi olur.
 
+## Düz sohbet (gençler)
+
+"Gençler İçin Özel Sohbet" rafındaki sohbetlerde Risale metni ve şekil yoktur; bölümlerde `akis` listesi olur. Listede düz yazı konuşmadır; `{ yap }`, `{ sor }`, `{ bekle }`, `{ anahtar }`, `{ ayet, okunus, meal }`, `{ kopya }` ise anlatana gösterilen kutulardır. Metin iki dilde yan yana `araclar/gencler/yap_ozel1.py` içinde yazılıdır; orada değiştirip `python3 araclar/gencler/yap_ozel1.py KOD` ile yeniden üret. Yeni sohbet için o dosyayı örnek al.
+
 ## Dersi kilitlemek
 
 Hazırlanan bir dersi arkadaşlara kapalı tutmak için ders dosyasına bir satır yazılır:

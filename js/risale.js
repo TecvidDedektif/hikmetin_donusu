@@ -60,6 +60,7 @@ window.RISALE = {
     'Not yaz': 'Notitie', 'Paylaş': 'Delen', 'Sohbet için sorular': 'Vragen voor het gesprek', 'Soruyu oku, sana en yakın cevabı seç.': 'Lees de vraag en kies het antwoord dat het dichtst bij jou ligt.', 'Soruları liste hâlinde gör': 'Bekijk de vragen als lijst', 'Soru': 'Vraag', 'Sonraki soru': 'Volgende vraag', 'Baştan başla': 'Opnieuw beginnen', 'Bu derste faydalanılan sohbetler': 'Bronnen van deze les',
     'Kelime anlamları ve açıklamalar sohbet hazırlığı içindir; asıl metin esastır.': 'De woordverklaringen en uitleg zijn een hulp; de oorspronkelijke tekst is leidend.',
     'Sohbet modu': 'Voorleesmodus', 'Sohbet modundan çık': 'Voorleesmodus sluiten', 'Takip': 'Meelezen',
+    'Şimdi yap': 'Nu doen', 'Sor': 'Vraag', 'Bekle': 'Wacht', 'Hatırlatma': 'Steekwoorden', 'Kopyala': 'Kopiëren', 'Kopyalandı': 'Gekopieerd',
     'Anlam': 'Betekenis', 'Örnek': 'Voorbeeld', 'Yazıyı küçült': 'Tekst kleiner', 'Yazıyı büyüt': 'Tekst groter',
     'Bu ders arkadaşlara kilitli, bu telefonda açık.': 'Deze les is op slot voor anderen, op deze telefoon open.', 'Tekrar kilitle': 'Weer op slot',
     'Bu dersin Hollandacası henüz hazır değil; aşağıda Türkçesi var.': 'Deze les is nog niet in het Nederlands vertaald; hieronder staat de Turkse tekst.',
@@ -353,7 +354,10 @@ window.RISALE = {
       for (var i = 0; i < bl.length; i++) { var r = bl[i].getBoundingClientRect(); if (r.bottom > 90) { bi = i; ofs = r.top; break; } }
       dilUygula(); acikDers = null; yonlendir();
       var yeni = bi >= 0 ? document.querySelectorAll('#govde .bolum')[bi] : null;
-      window.scrollTo(0, yeni ? yeni.getBoundingClientRect().top + window.pageYOffset - ofs : y);
+      function yerineKoy() { window.scrollTo(0, yeni ? yeni.getBoundingClientRect().top + window.pageYOffset - ofs : y); }
+      yerineKoy();
+      // Ekran dışındaki bölümlerin boyu ancak yaklaşınca kesinleşir; yer kaymasın diye birkaç kare daha düzelt
+      var kez = 0; (function duzelt() { if (kez++ < 6) requestAnimationFrame(function () { yerineKoy(); duzelt(); }); })();
     });
   }
   function hataKutusu() {
@@ -535,11 +539,25 @@ window.RISALE = {
       (n ? '<span class="etiket">Notum</span><p>' + esc(n).replace(/\n/g, '<br>') + '</p>' : '') + '</div>';
   }
 
+  // Düz sohbet bölümü (akis): konuşma paragrafları ile yapılacaklar aynı akışta.
+  // Öğe: 'metin' | { yap } | { sor } | { bekle } | { anahtar } | { ayet, okunus, meal } | { kopya }
+  var AKIS_AD = { yap: 'Şimdi yap', sor: 'Sor', bekle: 'Bekle', anahtar: 'Hatırlatma' };
+  function akisCiz(liste) {
+    return '<div class="akis">' + liste.map(function (o) {
+      if (typeof o === 'string') return '<p>' + esc(o) + '</p>';
+      if (o.ayet) return '<div class="akis-ayet"><p class="ar" lang="ar" dir="rtl">' + esc(o.ayet) + '</p><p class="akis-okunus" lang="tr">' + esc(o.okunus).replace(/-/g, '\u2011') + '</p><p>' + esc(o.meal) + '</p></div>';
+      if (o.kopya) return '<div class="akis-kopya"><p>' + esc(o.kopya) + '</p><button type="button" class="kucuk" data-kopya>' + T('Kopyala') + '</button></div>';
+      var k = Object.keys(AKIS_AD).filter(function (x) { return o[x]; })[0];
+      return k ? '<div class="akis-is ' + k + '"><span class="etiket">' + T(AKIS_AD[k]) + '</span><p>' + esc(o[k]) + '</p></div>' : '';
+    }).join('') + '</div>';
+  }
+
   function dersSayfasi(d) {
     document.title = d.baslik + ' · Hikmetin Dönüşü';
-    var dEser = eserBul(d);
-    ustCiz(dEser ? '<a class="geri" href="#/eser/' + esc(dEser.id) + '">‹ ' + esc(L(dEser, 'ad')) + '</a>' : '<a class="geri" href="#/">‹ Ana sayfa</a>', true);
+    var dEser = eserBul(d), akisli = d.bolumler.some(function (b) { return b.akis; });
+    ustCiz(dEser ? '<a class="geri" href="#/eser/' + esc(dEser.id) + '">‹ ' + esc(L(dEser, 'ad')) + '</a>' : '<a class="geri" href="#/">‹ Ana sayfa</a>', !akisli);
     cubuk.hidden = false;
+    document.body.classList.toggle('akisli', akisli);
     yaz('risale-son', { id: d.id });
 
     var icindekiler = d.bolumler.map(function (b, i) {
@@ -557,16 +575,18 @@ window.RISALE = {
       return (b.sayfa ? '<div class="sayfa-cizgi" aria-label="Sayfa ' + esc(b.sayfa) + '">' + esc(b.sayfa) + '</div>' : '') +
         '<section class="bolum' + (b.alt ? ' alt' : '') + (b.giris ? ' giris' : '') + (b.parca ? ' parca' : '') + '" id="b' + bi + '">' +
         (b.parca ? '' : '<h2>' + esc(b.baslik) + '</h2>') +
+        (b.sure ? '<p class="akis-sure">' + esc(b.sure) + '</p>' : '') +
+        (b.akis ? akisCiz(b.akis) : '') +
         (metin ? '<div class="metin">' + metin + '</div>' : '') +
         (b.aciklama ? '<div class="aciklama' + (b.giris ? ' giris-ozet' : '') + '"><span class="etiket">' + T(b.giris ? 'Önce kısaca' : 'Açıklama') + '</span>' + b.aciklama.map(function (p) { return '<p>' + kaynakSatiri(arapca(esc(p))) + '</p>'; }).join('') + '</div>' : '') +
         (R.sekil && b.sekil ? R.sekil.ciz(b.sekil) : '') +
         (b.ornek ? '<div class="ornek"><span class="etiket">' + T('Günlük hayattan') + '</span>' + b.ornek.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' : '') +
         (b.mecitNotu ? '<details class="mecit-notu" open><summary>' + T('Mecit kardeşin notu') + '</summary>' + b.mecitNotu.map(function (p) { return '<p>' + kaynakSatiri(arapca(esc(p))) + '</p>'; }).join('') + '</details>' : '') +
         (R.pekistir ? R.pekistir.bolumKutusu(d, b, bi) : '') +
-        '<div class="bolum-araclar">' +
+        (b.akis ? '' : '<div class="bolum-araclar">' +
           '<button type="button" class="kucuk" data-not-yaz="' + bi + '">' + T('Not yaz') + '</button>' +
           '<button type="button" class="kucuk" data-paylas="' + bi + '">' + T('Paylaş') + '</button>' +
-        '</div>' +
+        '</div>') +
         '</section>';
     }).join('');
 
@@ -628,7 +648,7 @@ window.RISALE = {
       ? '<section class="sorular"><h2>' + T('Sohbet için sorular') + '</h2><ol>' + d.sorular.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></section>'
       : '';
 
-    var sohbetDugme = (R.takip ? R.takip.dugme() : '') + '<button type="button" class="dugme" id="sohbet-ac">' + T('Sohbet modu') + '</button>';
+    var sohbetDugme = (R.takip && !akisli ? R.takip.dugme() : '') + '<button type="button" class="dugme" id="sohbet-ac">' + T('Sohbet modu') + '</button>';
     var islem = R.pekistir ? R.pekistir.islemSatiri(d, sohbetDugme) : '<div class="ders-islem">' + sohbetDugme + '</div>';
     govde.lang = d.dil === 'nl' ? 'nl' : 'tr';
     govde.innerHTML = '<header class="ders-bas"><div class="ders-bant"><small>' + esc(d.kitap) + (d.baski ? '<span>' + esc(d.baski) + '</span>' : '') + '</small><h1>' + esc(d.baslik) + '</h1>' +
@@ -637,8 +657,15 @@ window.RISALE = {
       (kilitVar(d) ? '<div class="kilit-serit">' + KILIT_SVG + '<span>' + T('Bu ders arkadaşlara kilitli, bu telefonda açık.') + '</span><button type="button" class="kucuk" id="tekrar-kilitle">' + T('Tekrar kilitle') + '</button></div>' : '') +
       (dil === 'nl' && d.dil !== 'nl' ? '<p class="cevrilmedi" lang="nl">' + T('Bu dersin Hollandacası henüz hazır değil; aşağıda Türkçesi var.') + '</p>' : '') +
       hataKutusu() + plan + gencler + bolumler + tamMetin + sorular + kaynaklar +
-      '<p class="alt-not">' + T('Kelime anlamları ve açıklamalar sohbet hazırlığı içindir; asıl metin esastır.') + '</p>';
+      (akisli ? '' : '<p class="alt-not">' + T('Kelime anlamları ve açıklamalar sohbet hazırlığı içindir; asıl metin esastır.') + '</p>');
 
+    govde.querySelectorAll('[data-kopya]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = b.parentElement.querySelector('p');
+        function sec() { var a = document.createRange(); a.selectNodeContents(p); var s = getSelection(); s.removeAllRanges(); s.addRange(a); }
+        if (navigator.clipboard) navigator.clipboard.writeText(p.textContent).then(function () { b.textContent = T('Kopyalandı'); }, sec); else sec();
+      });
+    });
     if (R.pekistir) R.pekistir.bagla(govde, d);
     if (sc && sc.length) soruCevapKur(govde.querySelector('.sc'), sc);
     govde.querySelectorAll('[data-genc-dil]').forEach(function (b) {

@@ -1003,3 +1003,31 @@ body.takip-acik .buradan { display:none !important }
 @keyframes fon-nabiz { 50% { transform:scale(1.12) } }
 @media (prefers-reduced-motion:reduce) { .fon-dugme[aria-pressed=true] svg { animation:none } }
 @media (max-width:420px) { .fon-dugme { width:30px; margin-left:2px } }
+
+/* ---------- Düz sohbet (akis): konuşma metni + yapılacaklar ----------
+   Konuşma sade okunur; yapılacaklar kutuda durur ki anlatırken göz hemen bulsun. */
+.akis p { font:400 var(--boyut)/1.7 var(--f-metin); color:var(--metin); margin:0 0 .9em }
+.akis-sure { font:600 14px var(--f-ui); color:var(--varak-yazi); margin:-4px 0 14px }
+.akis-is { border-radius:12px; padding:10px 14px 11px; margin:0 0 1.05em; background:var(--kart); border:1px solid var(--cizgi-2) }
+.akis-is p { font:500 calc(var(--boyut) * .92)/1.5 var(--f-ui); margin:2px 0 0 }
+.akis-is .etiket { color:var(--soluk) }
+.akis-is.yap { background:color-mix(in srgb, var(--varak) 16%, var(--kart)); border-color:color-mix(in srgb, var(--varak) 60%, var(--kart)) }
+.akis-is.yap .etiket { color:var(--varak-yazi) }
+.akis-is.sor { background:color-mix(in srgb, var(--anlam) 9%, var(--kart)); border-color:color-mix(in srgb, var(--anlam) 40%, var(--kart)) }
+.akis-is.sor .etiket { color:var(--anlam) }
+.akis-is.sor p { font-weight:650 }
+.akis-is.bekle { border-style:dashed; background:transparent }
+.akis-is.bekle p { color:var(--soluk) }
+.akis-is.anahtar { border:0; background:transparent; padding:0 }
+.akis-is.anahtar p { font-weight:700; color:var(--metin) }
+.akis-ayet { margin:4px 0 1.2em; padding:14px 16px 4px; border-radius:14px; background:var(--kart); border:1px solid color-mix(in srgb, var(--varak) 45%, var(--cizgi)) }
+.akis-ayet .ar { font:400 calc(var(--boyut) * 1.5)/2 var(--f-ar); text-align:right }
+.akis-ayet .akis-okunus { font:600 calc(var(--boyut) * .92)/1.55 var(--f-ui) }
+.akis-kopya { border:1px solid var(--cizgi-2); border-radius:14px; padding:14px 16px; background:var(--kart) }
+body.akisli .cubuk .anahtarlar { visibility:hidden }
+/* Anlatırken: üst satırdan sadece TR/NL düğmesi kalır, "Takip" düğmesi çıkmaz */
+body.sohbet.akisli .takip-sabit { display:none !important }
+body.sohbet.akisli .ust { display:block; transform:none; position:fixed; top:calc(10px + env(safe-area-inset-top,0px)); left:10px; right:auto; width:auto; background:none; border:0; box-shadow:none; backdrop-filter:none; padding:0; z-index:20 }
+body.sohbet.akisli .ust .kap { padding:0; margin:0; min-height:0; height:auto; display:block }
+body.sohbet.akisli .ust .geri, body.sohbet.akisli .ust-baglanti > :not(.dil-dugme) { display:none }
+body.sohbet.akisli .ust .dil-dugme { background:var(--kart) }
