@@ -1,0 +1,16 @@
+Modeller: eleven_v4, eleven_v4_turbo, eleven_v3, eleven_v3_conversational, eleven_multilingual_v2, eleven_flash_v2_5, eleven_turbo_v2_5, eleven_turbo_v2, eleven_flash_v2, eleven_english_sts_v2, eleven_multilingual_sts_v2, eleven_voice_changer_v2
+Seçilen model: eleven_v4 (dil zorlama: evet)
+Seslendirilecek harf: 12553
+Kalan kredi: 121000
+== gencler-ozel-1: 103 paragraf (38 tanesi okuyucuda)
+  20/103 paragraf hazır
+  40/103 paragraf hazır
+  60/103 paragraf hazır
+  80/103 paragraf hazır
+  100/103 paragraf hazır
+  103/103 paragraf hazır
+  tam: 19.3 dk, 6.6 MB
+  ozet: 16.5 dk, 5.7 MB
+  harcanan: 12553 harf
+Bitti.
+success 2026-12-30T20:46:02Z run=52836151142
