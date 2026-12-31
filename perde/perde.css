@@ -1,0 +1,88 @@
+/* Projektör sayfası (perde/): görünüm */
+@font-face { font-family:'Literata'; font-weight:200 900; src:url(../fonts/literata-latin-wght-normal.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2212 }
+@font-face { font-family:'Literata'; font-weight:200 900; src:url(../fonts/literata-latin-ext-wght-normal.woff2) format('woff2'); unicode-range:U+0100-02BA,U+1E00-1E9F }
+@font-face { font-family:'Figtree'; font-weight:300 900; src:url(../fonts/figtree-latin-wght-normal.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2212 }
+@font-face { font-family:'Figtree'; font-weight:300 900; src:url(../fonts/figtree-latin-ext-wght-normal.woff2) format('woff2'); unicode-range:U+0100-02BA,U+1E00-1E9F }
+@font-face { font-family:'Amiri'; font-weight:400; src:url(../fonts/amiri-arabic-400-normal.woff2) format('woff2') }
+
+:root { --gece:#0b1a24; --gece2:#13303d; --isik:#ffc857; --kagit:#f6eedd; --murekkep:#1c2b33; --su:#5cc3c9; --gurultu:#ff7a59; --yazi:#fdf8ec; --soluk:#a9bfc6 }
+* { box-sizing:border-box }
+html,body { margin:0; height:100%; overflow:hidden; background:var(--gece); color:var(--yazi); font-family:'Figtree',system-ui,sans-serif; -webkit-user-select:none; user-select:none }
+#su,#sahne,#sessiz,#siyah { position:fixed; inset:0; width:100%; height:100% }
+#su { opacity:0; transition:opacity 1.4s }
+#su.acik { opacity:1 }
+#sahne { overflow:visible; touch-action:none }
+body.gizle-fare { cursor:none }
+
+/* Yazılar */
+.bas { font:600 60px 'Literata',Georgia,serif; fill:var(--yazi) }
+.buyuk { font:600 112px 'Literata',Georgia,serif; fill:var(--yazi) }
+.orta { font:600 64px 'Literata',Georgia,serif; fill:var(--yazi) }
+.yazi { font:600 42px 'Figtree',sans-serif; fill:var(--yazi) }
+.kucuk { font:600 34px 'Figtree',sans-serif; fill:var(--yazi) }
+.koyu { fill:var(--murekkep) }
+.altin { fill:var(--isik) }
+.soluk { fill:var(--soluk) }
+.mer { text-anchor:middle }
+.ar { font:400 92px 'Amiri',serif; fill:var(--yazi); text-anchor:middle; direction:rtl }
+
+/* Adım adım görünen parçalar */
+.sahne-g { opacity:0; transition:opacity .8s }
+.sahne-g.acik { opacity:1 }
+.sahne-g:not(.acik) { pointer-events:none }
+.e { opacity:0; transition:opacity .9s ease var(--g,0s), transform 1s cubic-bezier(.2,.8,.2,1) var(--g,0s); transform-box:fill-box; transform-origin:center }
+.e.alttan { transform:translateY(40px) }
+.e.buyu { transform:scale(.4) }
+.e.var { opacity:1; transform:none }
+.e:not(.var) { transition-delay:0s; transition-duration:.5s; pointer-events:none }
+.ciz { stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 1.8s ease var(--g,0s) }
+.var > .ciz, .ciz.var { stroke-dashoffset:0 }
+.hizli * , .hizli { transition:none !important }
+
+.dugme { cursor:pointer }
+.dugme circle { fill:transparent; stroke:var(--soluk); stroke-width:3 }
+.dugme:hover circle { stroke:var(--isik) }
+.kart { cursor:grab; touch-action:none }
+
+@keyframes nefes { 50% { opacity:.35 } }
+@keyframes nabiz { 0%,100% { transform:scale(1) } 50% { transform:scale(1.12) } }
+@keyframes kay { to { transform:translateY(-640px) } }
+@keyframes yagmur { to { transform:translate(-60px,300px) } }
+@keyframes kum { to { stroke-dashoffset:-24 } }
+@keyframes dalga { 0% { opacity:.9; transform:scale(.55) } 100% { opacity:0; transform:scale(1.35) } }
+@keyframes zipla { 50% { transform:translateY(-7px) } }
+@keyframes suzul { 50% { transform:translateY(-14px) } }
+.nefes { animation:nefes 3.6s ease-in-out infinite }
+.nabiz { animation:nabiz 2.4s ease-in-out infinite; transform-box:fill-box; transform-origin:center }
+.suzul { animation:suzul 5s ease-in-out infinite }
+
+/* Sessizlik: perde kararır, ortada çok hafif bir ışık kalır */
+#sessiz { background:#020507; opacity:0; pointer-events:none; transition:opacity 1.6s; display:grid; place-items:center }
+#sessiz.acik { opacity:1 }
+#sessiz i { width:16px; height:16px; border-radius:50%; background:#ffc857; opacity:.55; box-shadow:0 0 46px 16px #ffc85733; animation:nefes 5s ease-in-out infinite }
+#siyah { background:#000; opacity:0; pointer-events:none; transition:opacity .4s; z-index:3 }
+#siyah.acik { opacity:1 }
+#no { position:fixed; right:18px; bottom:12px; font:600 18px 'Figtree',sans-serif; color:#fff; opacity:.35; z-index:2 }
+
+/* Düğmeler: fare kımıldayınca çıkar */
+#cubuk { position:fixed; left:50%; bottom:16px; transform:translate(-50%,90px); display:flex; gap:6px; align-items:center; padding:8px; border-radius:14px; background:#07121aee; transition:transform .25s; z-index:4; max-width:calc(100vw - 24px); overflow-x:auto }
+#cubuk.acik, #cubuk:focus-within { transform:translate(-50%,0) }
+#cubuk button { min-width:44px; height:44px; padding:0 12px; border:0; border-radius:9px; background:transparent; color:var(--yazi); font:600 17px 'Figtree',sans-serif; cursor:pointer; white-space:nowrap }
+#cubuk button:hover, #cubuk button[aria-current="true"] { background:#ffffff22 }
+#liste { display:flex }
+button:focus-visible, input:focus-visible { outline:3px solid var(--isik); outline-offset:2px }
+
+#kapi { position:fixed; inset:0; display:grid; place-items:center; background:var(--gece); z-index:5; padding:20px; overflow:auto }
+#kapi[hidden], #hazir[hidden], #kilit[hidden] { display:none }
+#kapi form, #hazir { width:min(440px,100%); display:grid; gap:14px }
+#kapi h1 { font:600 40px 'Literata',serif; margin:0 }
+#kapi label { font-size:18px; color:var(--soluk) }
+#kod { font:600 34px 'Figtree',sans-serif; letter-spacing:.4em; padding:12px 16px; border-radius:12px; border:2px solid #3a5663; background:#0f2430; color:var(--yazi); width:100%; -webkit-text-security:disc }
+#durum { min-height:1.4em; margin:0; color:var(--gurultu); font-size:18px }
+#hazir ul { margin:4px 0 0; padding:0; list-style:none; font-size:18px; line-height:1.7; color:var(--soluk) }
+#hazir b { color:var(--yazi) }
+.dil-sec { display:flex; gap:8px }
+.dil-sec button { flex:1; height:50px; border-radius:12px; border:2px solid #3a5663; background:transparent; color:var(--yazi); font:600 19px 'Figtree',sans-serif; cursor:pointer }
+.dil-sec button[aria-pressed="true"] { border-color:var(--isik); color:var(--isik) }
+#basla { height:62px; border:0; border-radius:14px; background:var(--isik); color:#1c1503; font:700 22px 'Figtree',sans-serif; cursor:pointer }
+#internet { margin:0; font-size:16px; color:var(--soluk) }

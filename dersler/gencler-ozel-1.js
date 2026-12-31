@@ -32,7 +32,10 @@ RISALE.dersEkle({
     {
      "yap": "Tablette yukarıdan NL’ye bas, sonra “Sohbet modu”nu aç. Ekran kararmaz."
     }
-   ]
+   ],
+   "perde": {
+    "3": "Projektör varsa laptopta perde/ sayfasını aç, kodunu yaz, dilini seç. Perde olmayacaksa bu kutuları yukarıdan gizle."
+   }
   },
   {
    "baslik": "Kâğıt",
@@ -59,6 +62,11 @@ RISALE.dersEkle({
      "yap": "Kimse konuşmazsa önce sen kendi kâğıdını oku. Kâğıtlar ters çevrilip önlerinde kalsın."
     }
    ],
+   "perde": {
+    "0": "1. şekle geç: boş kâğıt.",
+    "5": "İlerlet: 1, 2, 3 yazılır.",
+    "7": "İlerlet: iç içe altı daire çizilir. Gençler de kâğıdın boş yarısına çizsin. Ne olduklarını söyleme, merak etsinler."
+   },
    "sure": "0–6. dakika"
   },
   {
@@ -84,6 +92,15 @@ RISALE.dersEkle({
     "Peygamber Efendimiz (s.a.v.) bunu on dört asır önce tek cümleyle söylemiş: “İki nimet var ki insanların çoğu onlarda aldanır: sağlık ve boş vakit.” (Buhârî) Aldanmak ne demek? Elindeki çok değerli bir şeyi çok ucuza satmak. Satıyorsun ama sattığının farkında bile değilsin.",
     "Şunu bilin: Telefona kızmıyorum. Mesele telefon da değil zaten. Bakın, neden değil…"
    ],
+   "perde": {
+    "0": "İlerlet, 2. şekil: telefon.",
+    "4": "İlerlet: perde kararır.",
+    "5": "İlerlet: üç şeye kaç dakika?",
+    "6": "İlerlet: perde kararır.",
+    "7": "İlerlet: yılda 60 gün. Başka bir saat için laptopta yukarı ve aşağı ok.",
+    "8": "İlerlet: on yılda ne kadar?",
+    "9": "İlerlet: sağlık ve boş vakit."
+   },
    "sure": "6–10. dakika"
   },
   {
@@ -104,6 +121,10 @@ RISALE.dersEkle({
     },
     "Ama siz şu an tam o yaştasınız. Benim geri alamadığım yıllar sizin elinizde. Ben buraya size hocalık yapmaya gelmedim. Biraz geç uyanmış bir abiniz olarak geldim."
    ],
+   "perde": {
+    "0": "İlerlet, 3. şekil: gece, 1984.",
+    "7": "İlerlet: gün ağarır."
+   },
    "sure": "10–13. dakika"
   },
   {
@@ -135,6 +156,14 @@ RISALE.dersEkle({
      "bekle": "10 saniye sus."
     }
    ],
+   "perde": {
+    "0": "İlerlet, 4. şekil: radyo.",
+    "6": "İlerlet: durgun göl. Bir daha: taş düşer, halkalar açılır.",
+    "7": "Her halkada bir kere ilerlet: kalp, beden, ev, arkadaşlar, ülke, dünya (6 kere).",
+    "8": "İlerlet: kalp parlar, dünya söner.",
+    "13": "İlerlet: örnek bir gencin kartları halkalara düşer, kalp boş kalır. Şimdi gençler kendi kartlarını kendi dairelerine dizsin.",
+    "14": "İlerlet: perde kararır."
+   },
    "sure": "13–20. dakika"
   },
   {
@@ -160,6 +189,14 @@ RISALE.dersEkle({
     "Bunu ben uydurmuyorum. Sahabeden Hanzala bir gün çok üzgün. “Ben münafık oldum galiba” diyor. Neden? “Peygamberimizin yanındayken cenneti sanki gözümle görüyorum. Eve gidince eşimle, çocuklarımla, işimle uğraşıyorum, unutuyorum.” Hz. Ebû Bekir ne diyor biliyor musunuz? “Bana da öyle oluyor.” Beraber Efendimize gidiyorlar. O da onları azarlamıyor. “Bir saat öyle, bir saat böyle” diyor. (Müslim)",
     "Yani senden melek olman beklenmiyor. Bekleneni söyleyeyim: O “bir saat”i de unutma. Yirmi dört saatin içinde kalbine de bir yer ayır."
    ],
+   "perde": {
+    "0": "İlerlet, 5. şekil: bitmeyen kaydırma.",
+    "3": "İlerlet: stadyum.",
+    "4": "İlerlet: ışıklar söner, bir şehir.",
+    "5": "İlerlet: yorumlar.",
+    "9": "İlerlet: beş dakika, on dakika, üç saat.",
+    "12": "İlerlet: yirmi dört saat."
+   },
    "sure": "20–27. dakika"
   },
   {
@@ -188,6 +225,16 @@ RISALE.dersEkle({
      "bekle": "2 dakika dinle. Hiçbir cevabı düzeltme, sadece teşekkür et."
     }
    ],
+   "perde": {
+    "0": "İlerlet, 6. şekil: mahkeme kapısı.",
+    "2": "İlerlet: küçük bahçe.",
+    "3": "İlerlet: çiftlik. Bir daha: bütün dünya.",
+    "5": "İlerlet: okul, iş, sonsuz hayat.",
+    "8": "İlerlet: kapalı hediye.",
+    "9": "İlerlet: hediye açılır.",
+    "10": "İlerlet: yağmurlu kavşak.",
+    "12": "İlerlet: soru perdeye gelir."
+   },
    "sure": "27–33. dakika"
   },
   {
@@ -216,6 +263,15 @@ RISALE.dersEkle({
     },
     "Allah zamana yemin ediyor. Ve ziyandan kurtulanları sayarken “birbirlerine” diyor. Yani bu iş tek başına olmuyor. Bugün burada yaptığımız tam olarak bu: birbirimize hatırlatmak."
    ],
+   "perde": {
+    "0": "İlerlet, 7. şekil: telefon.",
+    "2": "İlerlet: defter.",
+    "3": "Her “Yazıldı”da bir kere ilerlet (3 kere).",
+    "4": "İlerlet: gri satırlar altına döner.",
+    "7": "İlerlet: perde kararır.",
+    "8": "İlerlet: kum saati.",
+    "9": "Her âyette bir kere ilerlet (3 kere)."
+   },
    "sure": "33–38. dakika"
   },
   {
@@ -238,6 +294,12 @@ RISALE.dersEkle({
     "O savaşta hiç haber sormayan âlimi merak eden varsa, bugünkü fikirlerin çoğunu onun kitabından aldım. Bana sorsun, anlatayım.",
     "Birinizin canı sıkkınsa, bir derdi varsa, bana her zaman gelebilir. Sohbet günü olması gerekmez. Allah hepinizden razı olsun. Hadi, çay soğumasın."
    ],
+   "perde": {
+    "0": "İlerlet, 8. şekil: on dakika.",
+    "4": "İlerlet: soru kutusu.",
+    "7": "İlerlet: iki yolcu.",
+    "9": "İlerlet: kapanış."
+   },
    "sure": "38–45. dakika"
   },
   {

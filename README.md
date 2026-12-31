@@ -119,6 +119,10 @@ Kelime anlamları ve açıklamalar sohbet hazırlığı içindir; okumadan önce
 
 Seslendirmede (`ses_eleven.py`) sohbeti ana ses anlatır, başlıkları ve yönlendirmeleri `metin_ses` okur. Oynatıcıda iki kayıt çıkar: "Yönlendirmeli" ve "Sadece sohbet". Hatırlatma satırları, Arapça ve kopyalanacak mesaj okunmaz. Hollandacası için `dersler` listesine `gencler-ozel-1-nl` yaz (metin `dersler/nl/` içinden gelir); istenirse `ses_nl` ve `metin_ses_nl` ile başka sesler verilir. İlk sohbetin Hollandacasında anlatan Celil, okuyucu Bram.
 
+### Perde (projektör)
+
+`perde/` ayrı bir sayfadır: laptoptan projektöre verilir, sadece başlık ve şekil gösterir, sohbetin metni orada bulunmaz. Kodu dersle aynı ama kilidi ayrıdır (`gencler-ozel-1-perde`). `perde.js` motor, `omrun.js` ilk sohbetin sahneleri. Tablette ne zaman ilerletileceğini `yap_ozel1.py` içindeki `P(...)` satırları söyler; bunlar `bolumler[].perde` olarak yazılır ve ses takibinin sırasını bozmaz. Bir sahneye adım eklersen `P(...)` satırlarını da düzelt.
+
 ## Dersi kilitlemek
 
 Hazırlanan bir dersi arkadaşlara kapalı tutmak için ders dosyasına bir satır yazılır:

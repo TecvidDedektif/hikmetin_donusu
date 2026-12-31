@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Perde · Hikmetin Dönüşü</title>
+<link rel="stylesheet" href="perde.css">
+<link rel="icon" href="../ikon/ikon-192.png">
+<meta name="theme-color" content="#0b1a24">
+</head>
+<body>
+<!-- Projektör sayfası: sadece başlık ve şekil. Sohbetin metni bu klasörde bulunmaz. -->
+<canvas id="su" aria-hidden="true"></canvas>
+<svg id="sahne" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img"></svg>
+<div id="sessiz" aria-hidden="true"><i></i></div>
+<div id="siyah" aria-hidden="true"></div>
+<div id="no" aria-hidden="true"></div>
+
+<nav id="cubuk" aria-label="Perde düğmeleri">
+  <button type="button" data-is="geri" aria-label="Geri">‹</button>
+  <button type="button" data-is="ileri" aria-label="İleri">›</button>
+  <span id="liste"></span>
+  <button type="button" data-is="siyah">Karart</button>
+  <button type="button" data-is="dil" id="dil">NL</button>
+  <button type="button" data-is="tam">Tam ekran</button>
+</nav>
+
+<div id="kapi">
+  <form id="kilit" autocomplete="off" novalidate>
+    <h1>Perde</h1>
+    <label for="kod">Kodunu yaz</label>
+    <input id="kod" type="text" inputmode="numeric" maxlength="4" autocomplete="off" spellcheck="false">
+    <p id="durum" role="status"></p>
+  </form>
+  <div id="hazir" hidden>
+    <h1>Perde hazır</h1>
+    <div class="dil-sec" role="group" aria-label="Perde dili"><button type="button" data-dil="tr">Türkçe</button><button type="button" data-dil="nl">Nederlands</button></div>
+    <button type="button" id="basla">Tam ekran başlat</button>
+    <ul>
+      <li><b>İleri:</b> boşluk, sağ ok, kumanda ya da ekrana dokun</li>
+      <li><b>Geri:</b> sol ok</li>
+      <li><b>Karart:</b> B</li>
+      <li><b>Şekle atla:</b> 1–8, başa dön: 0</li>
+    </ul>
+    <p id="internet"></p>
+  </div>
+</div>
+<noscript>Bu sayfa için JavaScript açık olmalı.</noscript>
+<script src="perde.js"></script>
+<script src="omrun.js"></script>
+</body>
+</html>
