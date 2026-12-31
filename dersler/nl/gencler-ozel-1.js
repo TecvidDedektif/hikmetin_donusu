@@ -27,7 +27,10 @@ RISALE.ceviriEkle({
     {
      "yap": "Druk op je tablet bovenaan op NL en zet daarna de “Voorleesmodus” aan. Je scherm blijft dan aan."
     }
-   ]
+   ],
+   "perde": {
+    "3": "Met een beamer: open op de laptop perde/ , vul je code in en kies de taal. Geen beamer? Verberg deze kaders hierboven."
+   }
   },
   {
    "baslik": "Het papier",
@@ -54,6 +57,11 @@ RISALE.ceviriEkle({
      "yap": "Zegt niemand iets? Lees dan eerst je eigen papier voor. Laat iedereen het papier omgekeerd voor zich leggen."
     }
    ],
+   "perde": {
+    "0": "Ga naar beeld 1: leeg papier.",
+    "5": "Verder: 1, 2, 3 verschijnt.",
+    "7": "Verder: zes kringen worden getekend. Laat ze die ook op hun papier tekenen. Zeg nog niet waarvoor."
+   },
    "sure": "minuut 0–6"
   },
   {
@@ -79,6 +87,15 @@ RISALE.ceviriEkle({
     "De Profeet (vrede zij met hem) zei het veertien eeuwen geleden in één zin: “Er zijn twee gunsten waarin veel mensen zich laten bedriegen: gezondheid en vrije tijd.” (Bukhari) Wat betekent dat, je laten bedriegen? Dat je iets heel kostbaars veel te goedkoop verkoopt. En dat je het niet eens doorhebt.",
     "Begrijp me goed: ik ben niet boos op je telefoon. Het gaat ook helemaal niet om de telefoon. Ik zal je vertellen waarom niet."
    ],
+   "perde": {
+    "0": "Verder, beeld 2: de telefoon.",
+    "4": "Verder: het scherm wordt donker.",
+    "5": "Verder: hoeveel minuten voor de drie dingen?",
+    "6": "Verder: het scherm wordt donker.",
+    "7": "Verder: 60 dagen per jaar. Ander aantal uren: pijl omhoog of omlaag op de laptop.",
+    "8": "Verder: hoeveel in tien jaar?",
+    "9": "Verder: gezondheid en vrije tijd."
+   },
    "sure": "minuut 6–10"
   },
   {
@@ -99,6 +116,10 @@ RISALE.ceviriEkle({
     },
     "Maar jullie zijn nu precies zo oud. De jaren die ik niet terugkrijg, hebben jullie nog in handen. Ik ben hier niet als jullie leraar. Ik ben hier als een abi die een beetje laat wakker is geworden."
    ],
+   "perde": {
+    "0": "Verder, beeld 3: nacht, 1984.",
+    "7": "Verder: het wordt licht."
+   },
    "sure": "minuut 10–13"
   },
   {
@@ -130,6 +151,14 @@ RISALE.ceviriEkle({
      "bekle": "Wees 10 seconden stil."
     }
    ],
+   "perde": {
+    "0": "Verder, beeld 4: de radio.",
+    "6": "Verder: het stille meer. Nog eens: de steen valt en de kringen verschijnen.",
+    "7": "Bij elke kring één keer verder: hart, lichaam, thuis, vrienden, land, wereld (6 keer).",
+    "8": "Verder: het hart licht op, de wereld dooft.",
+    "13": "Verder: kaartjes van iemands dag vallen in de kringen, het hart blijft leeg. Laat ze nu hun eigen kaartjes leggen.",
+    "14": "Verder: het scherm wordt donker."
+   },
    "sure": "minuut 13–20"
   },
   {
@@ -155,6 +184,14 @@ RISALE.ceviriEkle({
     "Dit verzin ik niet zelf. Hanzala, een metgezel van de Profeet, was op een dag erg verdrietig. Hij zei: “Ik ben bang dat ik een huichelaar ben.” Waarom? “Als ik bij de Profeet ben, is het alsof ik het paradijs voor me zie. Maar thuis ben ik bezig met mijn vrouw, mijn kinderen en mijn werk, en dan vergeet ik het.” En weet je wat Abu Bakr zei? “Dat heb ik ook.” Ze gingen samen naar de Profeet (vrede zij met hem). Hij werd niet boos. Hij zei: “Er is een tijd voor dit en een tijd voor dat.” (Muslim)",
     "Niemand verwacht dus dat je een engel bent. Wat wel van je gevraagd wordt: vergeet dat ene uur niet. Maak in je vierentwintig uur ook een plekje vrij voor je hart."
    ],
+   "perde": {
+    "0": "Verder, beeld 5: eindeloos scrollen.",
+    "3": "Verder: het stadion.",
+    "4": "Verder: de lichten gaan uit, een stad.",
+    "5": "Verder: de reacties.",
+    "9": "Verder: vijf minuten, tien minuten, drie uur.",
+    "12": "Verder: vierentwintig uur."
+   },
    "sure": "minuut 20–27"
   },
   {
@@ -183,6 +220,16 @@ RISALE.ceviriEkle({
      "bekle": "Luister 2 minuten. Verbeter geen enkel antwoord, bedank alleen."
     }
    ],
+   "perde": {
+    "0": "Verder, beeld 6: de rechtbank.",
+    "2": "Verder: het tuintje.",
+    "3": "Verder: de boerderij. Nog eens: de hele wereld.",
+    "5": "Verder: school, werk, een leven zonder einde.",
+    "8": "Verder: het dichte cadeau.",
+    "9": "Verder: het cadeau gaat open.",
+    "10": "Verder: het kruispunt in de regen.",
+    "12": "Verder: de vraag komt in beeld."
+   },
    "sure": "minuut 27–33"
   },
   {
@@ -211,6 +258,15 @@ RISALE.ceviriEkle({
     },
     "Allah zweert bij de tijd. En als Hij vertelt wie er geen verlies lijden, zegt Hij: “elkaar”. Dit doe je dus niet in je eentje. En dat is precies wat we hier vandaag doen: elkaar eraan herinneren."
    ],
+   "perde": {
+    "0": "Verder, beeld 7: de telefoon.",
+    "2": "Verder: het boek.",
+    "3": "Bij elk “opgeschreven” één keer verder (3 keer).",
+    "4": "Verder: de grijze regels worden goud.",
+    "7": "Verder: het scherm wordt donker.",
+    "8": "Verder: de zandloper.",
+    "9": "Bij elk vers één keer verder (3 keer)."
+   },
    "sure": "minuut 33–38"
   },
   {
@@ -233,6 +289,12 @@ RISALE.ceviriEkle({
     "En ben je benieuwd wie die geleerde was die nooit naar het nieuws vroeg? Veel van wat ik vandaag vertelde, komt uit zijn boek. Vraag het me gerust, dan vertel ik je meer.",
     "En zit je ergens mee? Dan kun je altijd bij me terecht, ook als er geen sohbet is. Moge Allah tevreden zijn over jullie allemaal. Kom, de thee wordt koud."
    ],
+   "perde": {
+    "0": "Verder, beeld 8: tien minuten.",
+    "4": "Verder: de vragendoos.",
+    "7": "Verder: de twee reizigers.",
+    "9": "Verder: het slot."
+   },
    "sure": "minuut 38–45"
   },
   {

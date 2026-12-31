@@ -294,7 +294,7 @@
     if (!s) return null;
     if (tur === 'metin') { var m = s.querySelector('.metin'), pr = m && m.children[i]; return pr ? pr.querySelector('p') : null; }
     if (tur === 'sekil') return s.querySelector('figure.sekil');
-    if (tur === 'akis') { var ak = s.querySelector('.akis'), o = ak && ak.children[i]; return !o ? null : o.matches('p') ? o : o.querySelector('p:last-of-type'); }
+    if (tur === 'akis') { var ak = s.querySelector('.akis'), o = ak && ak.querySelectorAll(':scope > :not(.perde)')[i]; return !o ? null : o.matches('p') ? o : o.querySelector('p:last-of-type'); }
     var kap = s.querySelector(tur === 'aciklama' ? '.aciklama' : '.ornek');
     return kap ? (kap.querySelectorAll(':scope > p')[i] || null) : null;
   }
@@ -726,11 +726,12 @@
     var bolum = e.target.closest('section.bolum[id^="b"]');
     if (!bolum) return null;
     var b = Number(bolum.id.slice(1)), p = e.target.closest('figure.sekil, .metin p, .aciklama > p, .ornek > p, .akis p, .bolum > h2');
+    if (p && p.closest('.perde')) return null;
     if (!p || !bolum.contains(p)) return null;
     var tur, i = 0;
     if (p.matches('h2')) tur = 'baslik';                       // bölüm başlığı: bölümün başından, Risale metniyle
     else if (p.matches('figure.sekil')) tur = 'sekil';
-    else if (p.closest('.akis')) { tur = 'akis'; i = Array.prototype.indexOf.call(p.closest('.akis').children, p.closest('.akis > *')); }
+    else if (p.closest('.akis')) { tur = 'akis'; i = Array.prototype.indexOf.call(p.closest('.akis').querySelectorAll(':scope > :not(.perde)'), p.closest('.akis > *')); }
     else if (p.closest('.metin')) { tur = 'metin'; var kap = p.closest('.metin'); i = Array.prototype.indexOf.call(kap.children, p.closest('.metin > *')); }
     else { tur = p.parentElement.classList.contains('ornek') ? 'ornek' : 'aciklama'; i = Array.prototype.indexOf.call(p.parentElement.querySelectorAll(':scope > p'), p); }
     var node = null, off = 0;

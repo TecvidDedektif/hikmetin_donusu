@@ -1031,3 +1031,10 @@ body.sohbet.akisli .ust { display:block; transform:none; position:fixed; top:cal
 body.sohbet.akisli .ust .kap { padding:0; margin:0; min-height:0; height:auto; display:block }
 body.sohbet.akisli .ust .geri, body.sohbet.akisli .ust-baglanti > :not(.dil-dugme) { display:none }
 body.sohbet.akisli .ust .dil-dugme { background:var(--kart) }
+/* Tablette: projektör sayfasını (perde/) ne zaman ilerleteceğini söyleyen ince satır */
+.akis-is.perde { display:flex; gap:10px; align-items:baseline; padding:7px 12px; background:color-mix(in srgb, #1f7f8c 12%, var(--kart)); border-color:color-mix(in srgb, #1f7f8c 45%, var(--kart)) }
+.akis-is.perde .etiket { flex:none; color:color-mix(in srgb, #1f7f8c 70%, var(--metin)) }
+.akis-is.perde p { margin:0; font-size:calc(var(--boyut) * .84) }
+.akis-is.perde a { color:inherit; overflow-wrap:anywhere }
+body.perdesiz .akis-is.perde { display:none }
+.perde-goster { margin:0 0 14px }

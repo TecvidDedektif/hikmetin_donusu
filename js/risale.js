@@ -60,7 +60,7 @@ window.RISALE = {
     'Not yaz': 'Notitie', 'Paylaş': 'Delen', 'Sohbet için sorular': 'Vragen voor het gesprek', 'Soruyu oku, sana en yakın cevabı seç.': 'Lees de vraag en kies het antwoord dat het dichtst bij jou ligt.', 'Soruları liste hâlinde gör': 'Bekijk de vragen als lijst', 'Soru': 'Vraag', 'Sonraki soru': 'Volgende vraag', 'Baştan başla': 'Opnieuw beginnen', 'Bu derste faydalanılan sohbetler': 'Bronnen van deze les',
     'Kelime anlamları ve açıklamalar sohbet hazırlığı içindir; asıl metin esastır.': 'De woordverklaringen en uitleg zijn een hulp; de oorspronkelijke tekst is leidend.',
     'Sohbet modu': 'Voorleesmodus', 'Sohbet modundan çık': 'Voorleesmodus sluiten', 'Takip': 'Meelezen',
-    'Şimdi yap': 'Nu doen', 'Sor': 'Vraag', 'Bekle': 'Wacht', 'Hatırlatma': 'Steekwoorden', 'Kopyala': 'Kopiëren', 'Kopyalandı': 'Gekopieerd',
+    'Şimdi yap': 'Nu doen', 'Perde': 'Scherm', 'Perde kutularını gizle': 'Schermkaders verbergen', 'Perde kutularını göster': 'Schermkaders tonen', 'Sor': 'Vraag', 'Bekle': 'Wacht', 'Hatırlatma': 'Steekwoorden', 'Kopyala': 'Kopiëren', 'Kopyalandı': 'Gekopieerd',
     'Anlam': 'Betekenis', 'Örnek': 'Voorbeeld', 'Yazıyı küçült': 'Tekst kleiner', 'Yazıyı büyüt': 'Tekst groter',
     'Bu ders arkadaşlara kilitli, bu telefonda açık.': 'Deze les is op slot voor anderen, op deze telefoon open.', 'Tekrar kilitle': 'Weer op slot',
     'Bu dersin Hollandacası henüz hazır değil; aşağıda Türkçesi var.': 'Deze les is nog niet in het Nederlands vertaald; hieronder staat de Turkse tekst.',
@@ -542,14 +542,19 @@ window.RISALE = {
   // Düz sohbet bölümü (akis): konuşma paragrafları ile yapılacaklar aynı akışta.
   // Öğe: 'metin' | { yap } | { sor } | { bekle } | { anahtar } | { ayet, okunus, meal } | { kopya }
   var AKIS_AD = { yap: 'Şimdi yap', sor: 'Sor', bekle: 'Bekle', anahtar: 'Hatırlatma' };
-  function akisCiz(liste) {
-    return '<div class="akis">' + liste.map(function (o) {
+  // perde: { sıra: 'yazı' } = o paragraftan önce "perdeyi ilerlet" kutusu (projektör sayfası perde/). akis sırasını bozmaz; ses takibi akis sırasına bakar.
+  function perdeCiz(y) {
+    return y ? '<div class="akis-is perde"><span class="etiket">' + T('Perde') + '</span><p>' + esc(y).replace('perde/', '<a href="perde/" target="_blank" rel="noopener">tecviddedektif.github.io/hikmetin_donusu/perde</a>') + '</p></div>' : '';
+  }
+  function akisCiz(liste, perde) {
+    return '<div class="akis">' + liste.map(function (o, i) { return perdeCiz(perde && perde[i]) + parcaCiz(o); }).join('') + '</div>';
+    function parcaCiz(o) {
       if (typeof o === 'string') return '<p>' + esc(o) + '</p>';
       if (o.ayet) return '<div class="akis-ayet"><p class="ar" lang="ar" dir="rtl">' + esc(o.ayet) + '</p><p class="akis-okunus" lang="tr">' + esc(o.okunus).replace(/-/g, '\u2011') + '</p><p>' + esc(o.meal) + '</p></div>';
       if (o.kopya) return '<div class="akis-kopya"><p>' + esc(o.kopya) + '</p><button type="button" class="kucuk" data-kopya>' + T('Kopyala') + '</button></div>';
       var k = Object.keys(AKIS_AD).filter(function (x) { return o[x]; })[0];
       return k ? '<div class="akis-is ' + k + '"><span class="etiket">' + T(AKIS_AD[k]) + '</span><p>' + esc(o[k]) + '</p></div>' : '';
-    }).join('') + '</div>';
+    }
   }
 
   function dersSayfasi(d) {
@@ -576,7 +581,8 @@ window.RISALE = {
         '<section class="bolum' + (b.alt ? ' alt' : '') + (b.giris ? ' giris' : '') + (b.parca ? ' parca' : '') + '" id="b' + bi + '">' +
         (b.parca ? '' : '<h2>' + esc(b.baslik) + '</h2>') +
         (b.sure ? '<p class="akis-sure">' + esc(b.sure) + '</p>' : '') +
-        (b.akis ? akisCiz(b.akis) : '') +
+        (bi === 0 && b.perde ? '<button type="button" class="kucuk perde-goster" id="perde-goster"></button>' : '') +
+        (b.akis ? akisCiz(b.akis, b.perde) : '') +
         (metin ? '<div class="metin">' + metin + '</div>' : '') +
         (b.aciklama ? '<div class="aciklama' + (b.giris ? ' giris-ozet' : '') + '"><span class="etiket">' + T(b.giris ? 'Önce kısaca' : 'Açıklama') + '</span>' + b.aciklama.map(function (p) { return '<p>' + kaynakSatiri(arapca(esc(p))) + '</p>'; }).join('') + '</div>' : '') +
         (R.sekil && b.sekil ? R.sekil.ciz(b.sekil) : '') +
@@ -659,6 +665,11 @@ window.RISALE = {
       hataKutusu() + plan + gencler + bolumler + tamMetin + sorular + kaynaklar +
       (akisli ? '' : '<p class="alt-not">' + T('Kelime anlamları ve açıklamalar sohbet hazırlığı içindir; asıl metin esastır.') + '</p>');
 
+    var pg = document.getElementById('perde-goster');
+    if (pg) {
+      var pgYaz = function () { var k = !oku('risale-perde', {}).gizli; document.body.classList.toggle('perdesiz', !k); pg.textContent = T(k ? 'Perde kutularını gizle' : 'Perde kutularını göster'); };
+      pg.addEventListener('click', function () { yaz('risale-perde', { gizli: !oku('risale-perde', {}).gizli }); pgYaz(); }); pgYaz();
+    }
     govde.querySelectorAll('[data-kopya]').forEach(function (b) {
       b.addEventListener('click', function () {
         var p = b.parentElement.querySelector('p');
