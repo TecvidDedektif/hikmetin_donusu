@@ -135,12 +135,133 @@
     e.preventDefault();
   });
   var zaman;
-  document.addEventListener('mousemove', function () {
+  document.addEventListener('mousemove', function (e) {
+    if (kum && (e.buttons || Date.now() - son < 500)) return;   // kumanda fareyi oynatınca düğmeler çıkmasın
     document.body.classList.remove('gizle-fare'); if (acik) $('cubuk').classList.add('acik');
     clearTimeout(zaman); zaman = setTimeout(function () { $('cubuk').classList.remove('acik'); if (acik) document.body.classList.add('gizle-fare'); }, 2200);
   });
   function uyanik() { if (acik && navigator.wakeLock && document.visibilityState === 'visible') navigator.wakeLock.request('screen').catch(function () {}); }
   document.addEventListener('visibilitychange', uyanik);
+
+  // ---------- Kumanda: her düğmenin laptopa gönderdiği işaret öğrenilir ----------
+  // İmza: "t:AudioVolumeUp" (tuş), "w:asagi" (tekerlek), "f:0:yukari" (basılı kaydırma), "f:0:tik", "f:0:cift"
+  // Kayıt: { ileri, geri, siyah } ya da tek işaretli kumanda için { tek } (bir basış ileri, iki hızlı basış geri)
+  var kum = null, adim = '', gecici = {}, ayni = 0, liste = [], topZaman = 0, bekZaman = 0, son = 0, sonTeker = 0, yut = 0, tekZaman = 0, tikZaman = 0, bas = null;
+  try { kum = JSON.parse(oku('perde-kumanda')); } catch (e) {}
+  var AD = { 't:AudioVolumeUp': 'ses aç', 't:AudioVolumeDown': 'ses kıs', 't:AudioVolumeMute': 'sesi kapat', tik: 'tıklama', cift: 'çift tıklama', yukari: 'yukarı kaydırma', asagi: 'aşağı kaydırma', sol: 'sola kaydırma', sag: 'sağa kaydırma' };
+  function imzaAdi(z) { var p = z.split(':'); return AD[z] || (p[0] === 't' ? p.slice(1).join(':') + ' tuşu' : p[0] === 'w' ? 'tekerlek ' + (p[1] === 'asagi' ? 'aşağı' : p[1] === 'yukari' ? 'yukarı' : p[1]) : AD[p[2]] + (p[1] === '0' ? '' : ' (' + p[1] + ')')); }
+  function yon(x, y) { return Math.abs(x) > Math.abs(y) ? (x > 0 ? 'sag' : 'sol') : (y > 0 ? 'asagi' : 'yukari'); }
+  function dinliyor() { return adim === 'dene' || (acik && !!kum); }
+  function ogreniyor() { return !!adim && adim !== 'dene'; }
+  function calistir(is) {
+    $('cubuk').classList.remove('acik'); if (acik) document.body.classList.add('gizle-fare');
+    if (adim === 'dene') { var d = $('tanit-sonuc'); d.textContent = { ileri: 'İLERİ ›', geri: '‹ GERİ', siyah: 'KARART' }[is]; d.classList.remove('vur'); d.getBoundingClientRect(); d.classList.add('vur'); return; }
+    if (is === 'ileri') ileri(); else if (is === 'geri') geri(); else { siyah = !siyah; ciz(); }
+  }
+  // true: bu işaret kumandadan geldi, sayfanın normal davranışı çalışmasın
+  function kumanda(z) {
+    var n = Date.now(), is = null;
+    if (kum.tek) { if (kum.tek === z) is = 'tek'; } else is = ['ileri', 'geri', 'siyah'].filter(function (k) { return kum[k] === z; })[0];
+    if (!is) return n - son < 250;   // aynı basışın arkasından gelen ikinci işaret
+    son = n;
+    if (is !== 'tek') calistir(is);
+    else if (tekZaman) { clearTimeout(tekZaman); tekZaman = 0; calistir('geri'); }
+    else tekZaman = setTimeout(function () { tekZaman = 0; calistir('ileri'); }, 420);
+    return true;
+  }
+  function dur(e) { e.preventDefault(); e.stopPropagation(); }
+  window.addEventListener('keydown', function (e) {
+    if (!ogreniyor() && !dinliyor()) return;
+    if (adim && e.key === 'Escape') { dur(e); return tanitKapat(); }
+    if (/^(Shift|Control|Alt|Meta|AltGraph)$/.test(e.key)) return;
+    var z = 't:' + (e.ctrlKey ? 'Ctrl+' : '') + (e.altKey ? 'Alt+' : '') + (e.key && e.key !== 'Unidentified' ? e.key : e.code || 'no ' + e.keyCode);
+    if (ogreniyor()) { if (e.target.closest && e.target.closest('#tanit button') && /^(Tab|Enter| )$/.test(e.key)) return; dur(e); if (!e.repeat) topla(z); return; }
+    if (e.repeat) { if ([kum.ileri, kum.geri, kum.siyah, kum.tek].indexOf(z) >= 0) dur(e); return; }
+    if (kumanda(z)) dur(e);
+  }, true);
+  window.addEventListener('wheel', function (e) {
+    if (!ogreniyor() && !dinliyor()) return;
+    var z = 'w:' + yon(e.deltaX, e.deltaY), n = Date.now(), yeni = n - sonTeker > 220;
+    sonTeker = n; e.preventDefault();
+    if (ogreniyor()) topla(z); else if (yeni) kumanda(z);
+  }, { passive: false, capture: true });
+  window.addEventListener('pointerdown', function (e) {
+    bas = null; if (!ogreniyor() && !dinliyor()) return;
+    var h = e.target.closest ? e.target : document.body;
+    if (h.closest('#tanit button')) return;
+    bas = { x: e.clientX, y: e.clientY, b: e.button, kart: !!h.closest('.kart'), dugme: !!h.closest('#cubuk, .dugme') };
+  }, true);
+  function birak(e) {
+    if (!bas) return;
+    var b = bas, x = e.clientX - b.x, y = e.clientY - b.y, kaydi = Math.max(Math.abs(x), Math.abs(y)) > 24, z = 'f:' + b.b + ':' + (kaydi ? yon(x, y) : 'tik');
+    bas = null;
+    if (ogreniyor()) { yut = Date.now() + 400; return topla(z); }
+    if (!dinliyor() || b.kart || (b.dugme && !kaydi)) return;
+    var cift = 'f:' + b.b + ':cift', ogr = [kum.ileri, kum.geri, kum.siyah, kum.tek];
+    if (!kaydi && ogr.indexOf(cift) >= 0) {   // çift tıklama öğrenildiyse tek tıklama biraz bekler
+      yut = Date.now() + 300;
+      if (tikZaman) { clearTimeout(tikZaman); tikZaman = 0; kumanda(cift); }
+      else tikZaman = setTimeout(function () { tikZaman = 0; if (!kumanda(z) && b.b === 0) calistir('ileri'); }, 340);
+    } else if (kumanda(z) || kaydi) yut = Date.now() + 300;
+  }
+  window.addEventListener('pointerup', birak, true);
+  window.addEventListener('pointercancel', birak, true);
+  window.addEventListener('click', function (e) { if (Date.now() < yut && !(e.target.closest && e.target.closest('#tanit button'))) { yut = 0; dur(e); } }, true);
+  ['contextmenu', 'mousedown', 'mouseup', 'auxclick'].forEach(function (t) {
+    window.addEventListener(t, function (e) { if ((ogreniyor() || dinliyor()) && (t === 'contextmenu' || e.button > 0)) e.preventDefault(); }, true);
+  });
+
+  // Öğretme ekranı
+  function topla(z) {
+    liste.push(z); clearTimeout(topZaman); clearTimeout(bekZaman);
+    topZaman = setTimeout(function () {
+      var l = liste, bul = function (r) { return l.filter(function (q) { return r.test(q); })[0]; }; liste = [];
+      var tik = l.filter(function (q) { return /:tik$/.test(q); });
+      ogren(bul(/^t:/) || bul(/^w:/) || bul(/^f:.*:(yukari|asagi|sol|sag)$/) || (tik.length > 1 ? tik[0].replace('tik', 'cift') : tik[0]));
+    }, 550);
+  }
+  function ogren(z) {
+    if (!ogreniyor()) return;
+    var ad = imzaAdi(z);
+    if (adim === 'ileri') { gecici = { ileri: z }; ayni = 0; return tanitAdim('geri', 'İleri düğmesi tamam (' + ad + ').'); }
+    if (z === gecici.ileri || (adim === 'siyah' && z === gecici.geri)) {
+      ayni++;
+      tanitAdim(adim, 'Bu düğme de aynı işareti gönderdi (' + ad + '). ' + (adim === 'siyah' ? 'Başka düğme yoksa atla.' : 'Başka bir düğmeye bas.'));
+      $('tanit-tek').hidden = !(adim === 'geri' && ayni > 1);
+      return;
+    }
+    gecici[adim] = z; ayni = 0;
+    if (adim === 'geri') tanitAdim('siyah', 'Geri düğmesi tamam (' + ad + ').'); else dene('Karartma düğmesi tamam (' + ad + ').');
+  }
+  function tanitAdim(k, not) {
+    adim = k; liste = [];
+    $('tanit').hidden = false; document.activeElement.blur();
+    $('tanit-bas').textContent = { ileri: 'İleri için kullanacağın düğmeye bir kere bas', geri: 'Şimdi geri için kullanacağın düğmeye bas', siyah: 'Üçüncü düğme perdeyi karartsın mı? Ona bas' }[k];
+    $('tanit-not').textContent = not || ''; $('tanit-sonuc').textContent = '';
+    $('tanit-atla').hidden = k !== 'siyah'; $('tanit-tek').hidden = true; $('tanit-kaydet').hidden = $('tanit-bastan').hidden = true;
+    $('tanit-unut').hidden = !(k === 'ileri' && oku('perde-kumanda'));
+    clearTimeout(bekZaman); bekZaman = setTimeout(function () { if (adim === k) $('tanit-not').textContent = 'İşaret gelmedi. Kumanda bu laptopa bağlı mı? Başka bir modu varsa onu dene.'; }, 15000);
+  }
+  function dene(not) {
+    clearTimeout(bekZaman); adim = 'dene'; kum = gecici;
+    $('tanit-bas').textContent = kum.tek ? 'Dene: bir kere bas ileri, iki kere hızlı bas geri' : 'Şimdi düğmeleri sırayla dene';
+    $('tanit-not').textContent = not || ''; $('tanit-sonuc').textContent = '…';
+    $('tanit-atla').hidden = $('tanit-tek').hidden = $('tanit-unut').hidden = true; $('tanit-kaydet').hidden = $('tanit-bastan').hidden = false;
+  }
+  function tanitKapat() {
+    adim = ''; liste = []; bas = null; [topZaman, bekZaman, tekZaman, tikZaman].forEach(clearTimeout); tekZaman = tikZaman = 0;
+    kum = null; try { kum = JSON.parse(oku('perde-kumanda')); } catch (e) {}
+    $('tanit').hidden = true; tanitYazi();
+  }
+  function tanitYazi() { $('tanit-ac').textContent = kum ? 'Kumanda tanıtıldı, yeniden tanıt' : 'Kumandayı tanıt'; }
+  $('tanit-ac').addEventListener('click', function () { tanitAdim('ileri'); });
+  $('tanit-atla').addEventListener('click', function () { dene('Karartma için laptopta B tuşu var.'); });
+  $('tanit-tek').addEventListener('click', function () { gecici = { tek: gecici.ileri }; dene('Bu kumandanın düğmeleri aynı işareti gönderiyor.'); });
+  $('tanit-bastan').addEventListener('click', function () { kum = null; tanitAdim('ileri'); });
+  $('tanit-kaydet').addEventListener('click', function () { yaz('perde-kumanda', JSON.stringify(kum)); tanitKapat(); $('basla').focus(); });
+  $('tanit-unut').addEventListener('click', function () { yaz('perde-kumanda', 'null'); tanitKapat(); });
+  $('tanit-vazgec').addEventListener('click', tanitKapat);
+  tanitYazi();
 
   // SVG içindeki yer (fare ya da parmak)
   P.nokta = function (e) { var p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };

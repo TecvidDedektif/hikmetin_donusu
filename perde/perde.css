@@ -86,3 +86,17 @@ button:focus-visible, input:focus-visible { outline:3px solid var(--isik); outli
 .dil-sec button[aria-pressed="true"] { border-color:var(--isik); color:var(--isik) }
 #basla { height:62px; border:0; border-radius:14px; background:var(--isik); color:#1c1503; font:700 22px 'Figtree',sans-serif; cursor:pointer }
 #internet { margin:0; font-size:16px; color:var(--soluk) }
+
+/* Kumandayı tanıtma */
+#tanit-ac { height:50px; border:2px solid #3a5663; border-radius:12px; background:transparent; color:var(--yazi); font:600 18px 'Figtree',sans-serif; cursor:pointer }
+#tanit { position:fixed; inset:0; z-index:6; background:var(--gece); display:grid; grid-template-rows:1fr auto; padding:24px; text-align:center; touch-action:none }
+#tanit[hidden], #tanit button[hidden] { display:none }
+#tanit > div:first-child { align-self:center; justify-self:center; max-width:900px }
+#tanit h2 { font:600 clamp(28px,4.4vw,54px)/1.25 'Literata',serif; margin:0 0 18px; text-wrap:balance }
+#tanit-not { font-size:clamp(18px,2vw,24px); color:var(--soluk); margin:0; min-height:1.5em }
+#tanit-sonuc { font:700 clamp(48px,9vw,110px)/1.2 'Figtree',sans-serif; color:var(--isik); margin:20px 0 0; min-height:1.2em }
+#tanit-sonuc.vur { animation:vur .35s ease-out }
+@keyframes vur { from { transform:scale(1.25); opacity:.3 } }
+.tanit-alt { display:flex; flex-wrap:wrap; gap:10px; justify-content:center }
+.tanit-alt button { min-height:52px; padding:0 22px; border:2px solid #3a5663; border-radius:12px; background:transparent; color:var(--yazi); font:600 18px 'Figtree',sans-serif; cursor:pointer }
+.tanit-alt #tanit-kaydet, .tanit-alt #tanit-tek { background:var(--isik); border-color:var(--isik); color:#1c1503 }
