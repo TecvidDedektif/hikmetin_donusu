@@ -37,13 +37,29 @@
     <h1>Perde hazır</h1>
     <div class="dil-sec" role="group" aria-label="Perde dili"><button type="button" data-dil="tr">Türkçe</button><button type="button" data-dil="nl">Nederlands</button></div>
     <button type="button" id="basla">Tam ekran başlat</button>
+    <button type="button" id="tanit-ac">Kumandayı tanıt</button>
     <ul>
-      <li><b>İleri:</b> boşluk, sağ ok, kumanda ya da ekrana dokun</li>
+      <li><b>İleri:</b> boşluk, sağ ok ya da ekrana dokun</li>
       <li><b>Geri:</b> sol ok</li>
       <li><b>Karart:</b> B</li>
       <li><b>Şekle atla:</b> 1–8, başa dön: 0</li>
     </ul>
     <p id="internet"></p>
+  </div>
+</div>
+<div id="tanit" hidden>
+  <div>
+    <h2 id="tanit-bas" role="status"></h2>
+    <p id="tanit-not" role="status"></p>
+    <p id="tanit-sonuc" role="status"></p>
+  </div>
+  <div class="tanit-alt">
+    <button type="button" id="tanit-kaydet">Kaydet</button>
+    <button type="button" id="tanit-tek">Hepsi aynı: bir basış ileri, iki basış geri olsun</button>
+    <button type="button" id="tanit-atla">Atla</button>
+    <button type="button" id="tanit-bastan">Baştan</button>
+    <button type="button" id="tanit-unut">Kumandayı unut</button>
+    <button type="button" id="tanit-vazgec">Vazgeç</button>
   </div>
 </div>
 <noscript>Bu sayfa için JavaScript açık olmalı.</noscript>
